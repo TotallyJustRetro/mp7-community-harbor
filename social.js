@@ -11,7 +11,7 @@
     root.id="harborSocial";
     root.className="harbor-social";
     root.hidden=true;
-    root.innerHTML='<div class="hs-shell"><header class="hs-top"><a class="hs-brand" href="#home">⚓ <span>COMMUNITY HARBOR</span></a><div class="hs-top-actions"><button data-tab="search">⌕ Search</button><button data-tab="profile">My profile</button><button class="hs-close" aria-label="Close Harbor">×</button></div></header><div class="hs-layout"><aside class="hs-sidebar"><button class="hs-nav active" data-tab="feed">🏠 <span>Home feed</span></button><button class="hs-nav" data-tab="friends">👥 <span>Friends</span></button><button class="hs-nav" data-tab="search">🔎 <span>Find players</span></button><button class="hs-nav" data-tab="achievements">🏅 <span>Achievements</span></button><button class="hs-nav" data-tab="profile">⭐ <span>My profile</span></button><div class="hs-side-note">A friendly place for creators, players, and builders.</div></aside><main class="hs-main"><div class="hs-page" id="hsPage"><div class="hs-loading">Loading your Harbor…</div></div></main><aside class="hs-right"><section class="hs-card"><div class="hs-card-kicker">YOUR VOYAGE</div><div id="hsMiniProfile"></div></section><section class="hs-card hs-guidelines"><b>Keep the Harbor friendly</b><p>Never post private contact details. Be respectful, report problems, and remember that posts are reviewed before appearing publicly.</p><a href="community-guidelines.html" target="_blank">Community Guidelines ↗</a></section></aside></div></div>';
+    root.innerHTML='<div class="hs-shell"><header class="hs-top"><a class="hs-brand" href="#home">⚓ <span>COMMUNITY HARBOR</span></a><div class="hs-top-actions"><button data-tab="search">⌕ Search</button><button data-tab="profile">My profile</button><button data-action="account-settings">Account settings</button><button class="hs-close" aria-label="Close Harbor">×</button></div></header><div class="hs-layout"><aside class="hs-sidebar"><button class="hs-nav active" data-tab="feed">🏠 <span>Home feed</span></button><button class="hs-nav" data-tab="friends">👥 <span>Friends</span></button><button class="hs-nav" data-tab="search">🔎 <span>Find players</span></button><button class="hs-nav" data-tab="achievements">🏅 <span>Achievements</span></button><button class="hs-nav" data-tab="profile">⭐ <span>My profile</span></button><div class="hs-side-note">A friendly place for creators, players, and builders.</div></aside><main class="hs-main"><div class="hs-page" id="hsPage"><div class="hs-loading">Loading your Harbor…</div></div></main><aside class="hs-right"><section class="hs-card"><div class="hs-card-kicker">YOUR VOYAGE</div><div id="hsMiniProfile"></div></section><section class="hs-card hs-guidelines"><b>Keep the Harbor friendly</b><p>Never post private contact details. Be respectful, report problems, and remember that posts are reviewed before appearing publicly.</p><a href="community-guidelines.html" target="_blank">Community Guidelines ↗</a></section></aside></div></div>';
     document.body.appendChild(root);
     root.addEventListener("click", handleClick);
     root.addEventListener("submit", handleSubmit);
@@ -156,15 +156,17 @@
         feedback.textContent="Comment submitted for review.";
         form.reset();
       } else if(form.dataset.form==="edit"){
+        const username=String(fd.get("username")||"").trim().toLowerCase();
         const display_name=String(fd.get("display_name")||"").trim();
         const bio=String(fd.get("bio")||"").trim();
         const avatar_emoji=String(fd.get("avatar_emoji")||"⭐");
         const profile_theme=String(fd.get("profile_theme")||"sunshine");
+        if(!/^[a-z0-9_]{3,20}$/.test(username)) throw new Error("Username must use 3–20 letters, numbers, or underscores.");
         if(!display_name||display_name.length>24) throw new Error("Display name must be 1–24 characters.");
         if(bio.length>160) throw new Error("Bio must be 160 characters or fewer.");
         if(!avatars.includes(avatar_emoji)) throw new Error("Choose one of the available profile icons.");
         if(!["sunshine","ocean","coral","berry"].includes(profile_theme)) throw new Error("Choose a valid profile color.");
-        const {error}=await client.from("profiles").update({display_name,bio,avatar_emoji,profile_theme}).eq("id",user.id);
+        const {error}=await client.from("profiles").update({username,display_name,bio,avatar_emoji,profile_theme}).eq("id",user.id);
         if(error) throw error;
         const refreshed=await client.from("profiles").select("*").eq("id",user.id).single();
         if(refreshed.error) throw refreshed.error;
@@ -184,6 +186,7 @@
     if(target.dataset.profile) { await renderProfile(target.dataset.profile,false).catch(showError); return; }
     if(target.dataset.action==="refresh") return load().catch(showError);
     if(target.dataset.action==="edit-profile") return renderEditProfile();
+    if(target.dataset.action==="account-settings") { hide(); window.dispatchEvent(new CustomEvent("harbor:account-settings")); return; }
     if(target.dataset.react){
       const postId=target.dataset.react;
       const exists=target.classList.contains("reacted");
@@ -226,7 +229,7 @@
 
   async function renderEditProfile(){
     const p=myProfile;
-    page('<button class="hs-back" data-tab="profile">← Back to profile</button><div class="hs-heading"><h1>Edit your profile</h1><p>Choose a Harbor avatar and tell the crew what you create.</p></div><form class="hs-edit-form" data-form="edit"><label>Profile icon</label><div class="hs-avatar-picker">'+avatars.map(a=>'<label><input type="radio" name="avatar_emoji" value="'+a+'" '+(a===(p.avatar_emoji||"⭐")?"checked":"")+'><span>'+a+'</span></label>').join("")+'</div><label>Display name<input name="display_name" maxlength="24" required value="'+esc(p.display_name)+'"></label><label>Bio<textarea name="bio" maxlength="160">'+esc(p.bio||"")+'</textarea></label><label>Profile color<select name="profile_theme"><option value="sunshine">Sunshine</option><option value="ocean">Ocean</option><option value="coral">Coral</option><option value="berry">Berry</option></select></label><button class="hs-button">Save profile</button><p class="hs-feedback"></p></form>');
+    page('<button class="hs-back" data-tab="profile">← Back to profile</button><div class="hs-heading"><h1>Edit your profile</h1><p>Choose a Harbor avatar and tell the crew what you create.</p></div><form class="hs-edit-form" data-form="edit"><label>Username<input name="username" minlength="3" maxlength="20" required value="'+esc(p.username)+'"></label><label>Profile icon</label><div class="hs-avatar-picker">'+avatars.map(a=>'<label><input type="radio" name="avatar_emoji" value="'+a+'" '+(a===(p.avatar_emoji||"⭐")?"checked":"")+'><span>'+a+'</span></label>').join("")+'</div><label>Display name<input name="display_name" maxlength="24" required value="'+esc(p.display_name)+'"></label><label>Bio<textarea name="bio" maxlength="160">'+esc(p.bio||"")+'</textarea></label><label>Profile color<select name="profile_theme"><option value="sunshine">Sunshine</option><option value="ocean">Ocean</option><option value="coral">Coral</option><option value="berry">Berry</option></select></label><button class="hs-button">Save profile</button><p class="hs-feedback"></p></form>');
     const theme=$('select[name="profile_theme"]',root); if(theme) theme.value=p.profile_theme||"sunshine";
   }
 
