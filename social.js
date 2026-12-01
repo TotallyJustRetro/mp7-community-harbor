@@ -233,8 +233,19 @@
         if(bio.length>160) throw new Error("Bio must be 160 characters or fewer.");
         if(!avatars.includes(avatar_emoji)) throw new Error("Choose one of the available profile icons.");
         if(!["sunshine","ocean","coral","berry"].includes(profile_theme)) throw new Error("Choose a valid profile color.");
-        const {error}=await client.from("profiles").update({username,display_name,bio,avatar_emoji,profile_theme}).eq("id",user.id);
+        const avatarFile=fd.get("avatar_file");
+        const coverFile=fd.get("cover_file");
+        const update={username,display_name,bio,avatar_emoji,profile_theme};
+        const oldAvatar=myProfile.avatar_url||null;
+        const oldCover=myProfile.cover_url||null;
+        if(avatarFile && avatarFile.size) update.avatar_url=await uploadProfileImage(avatarFile,"avatar");
+        else if(fd.get("remove_avatar")==="on") update.avatar_url=null;
+        if(coverFile && coverFile.size) update.cover_url=await uploadProfileImage(coverFile,"cover");
+        else if(fd.get("remove_cover")==="on") update.cover_url=null;
+        const {error}=await client.from("profiles").update(update).eq("id",user.id);
         if(error) throw error;
+        if(update.avatar_url!==undefined && oldAvatar && oldAvatar!==update.avatar_url) await removeOwnProfileImage(oldAvatar);
+        if(update.cover_url!==undefined && oldCover && oldCover!==update.cover_url) await removeOwnProfileImage(oldCover);
         const refreshed=await client.from("profiles").select("*").eq("id",user.id).single();
         if(refreshed.error) throw refreshed.error;
         myProfile=refreshed.data;
@@ -242,7 +253,7 @@
         await renderProfile(user.id,true);
       }
     }catch(error){if(feedback) feedback.textContent=error.message||"Something went wrong.";}
-    finally{if(button){button.disabled=false;button.textContent=form.dataset.form==="post"?"Send post ✦":form.dataset.form==="comment"?"Submit comment":"Search";}}
+    finally{if(button){button.disabled=false;button.textContent=form.dataset.form==="post"?"Post to plaza ✦":form.dataset.form==="comment"?"Submit comment":form.dataset.form==="edit"?"Save player card":"Search";}}
   }
 
   async function handleClick(event){
@@ -333,10 +344,50 @@
 
   async function renderEditProfile(){
     const p=myProfile;
-    page('<button class="hs-back" data-tab="profile">← Back to profile</button><div class="hs-heading"><h1>Edit your profile</h1><p>Choose a Harbor avatar and tell the crew what you create.</p></div><form class="hs-edit-form" data-form="edit"><label>Username<input name="username" minlength="3" maxlength="20" required value="'+esc(p.username)+'"></label><label>Profile icon</label><div class="hs-avatar-picker">'+avatars.map(a=>'<label><input type="radio" name="avatar_emoji" value="'+a+'" '+(a===(p.avatar_emoji||"⭐")?"checked":"")+'><span>'+a+'</span></label>').join("")+'</div><label>Display name<input name="display_name" maxlength="24" required value="'+esc(p.display_name)+'"></label><label>Bio<textarea name="bio" maxlength="160">'+esc(p.bio||"")+'</textarea></label><label>Profile color<select name="profile_theme"><option value="sunshine">Sunshine</option><option value="ocean">Ocean</option><option value="coral">Coral</option><option value="berry">Berry</option></select></label><button class="hs-button">Save profile</button><p class="hs-feedback"></p></form>');
+    page('<button class="hs-back" data-tab="profile">← Back to player card</button><div class="hs-heading"><div><div class="hs-kicker">MAKE IT YOURS</div><h1>Customize your player card</h1><p>Give your profile its own look with a picture and a custom cover.</p></div></div><form class="hs-edit-form hs-edit-card" data-form="edit"><label>Username<input name="username" minlength="3" maxlength="20" required value="'+esc(p.username)+'"></label><label>Display name<input name="display_name" maxlength="24" required value="'+esc(p.display_name)+'"></label><label>Profile picture<input type="file" name="avatar_file" accept="image/png,image/jpeg,image/webp"><small>PNG, JPG, or WebP. We crop it square and optimize it before upload.</small>'+(p.avatar_url?'<img class="hs-edit-preview hs-avatar-preview" src="'+esc(p.avatar_url)+'" alt="Current profile picture"><span class="hs-remove-media"><input type="checkbox" name="remove_avatar"> Remove current picture</span>':'')+'</label><label>Profile background<input type="file" name="cover_file" accept="image/png,image/jpeg,image/webp"><small>Choose a wide image for the banner behind your player card.</small>'+(p.cover_url?'<img class="hs-edit-preview hs-cover-preview" src="'+esc(p.cover_url)+'" alt="Current profile background"><span class="hs-remove-media"><input type="checkbox" name="remove_cover"> Remove current background</span>':'')+'</label><label>About me<textarea name="bio" maxlength="160">'+esc(p.bio||"")+'</textarea><small>160 characters max. Keep personal contact details private.</small></label><label>Profile accent<select name="profile_theme"><option value="sunshine">Sunshine</option><option value="ocean">Ocean</option><option value="coral">Coral</option><option value="berry">Berry</option></select></label><button class="hs-button" type="submit">Save player card ✦</button><p class="hs-feedback"></p><p class="hs-media-note">Images are converted to WebP in your browser before upload. Images only, maximum source size 8 MB each.</p></form>');
     const theme=$('select[name="profile_theme"]',root); if(theme) theme.value=p.profile_theme||"sunshine";
   }
 
+  async function uploadProfileImage(file,kind){
+    const allowed=["image/png","image/jpeg","image/webp"];
+    if(!allowed.includes(file.type)) throw new Error("Choose a PNG, JPG, or WebP image.");
+    if(file.size>8*1024*1024) throw new Error("Each original image must be 8 MB or smaller.");
+    if(typeof createImageBitmap!=="function") throw new Error("This browser cannot prepare profile images. Please use an up-to-date browser.");
+    const bitmap=await createImageBitmap(file);
+    const width=kind==="avatar"?512:1600;
+    const height=kind==="avatar"?512:500;
+    const ratio=width/height;
+    const sourceRatio=bitmap.width/bitmap.height;
+    let sx=0,sy=0,sw=bitmap.width,sh=bitmap.height;
+    if(sourceRatio>ratio){sw=bitmap.height*ratio;sx=(bitmap.width-sw)/2;}
+    else{sh=bitmap.width/ratio;sy=(bitmap.height-sh)/2;}
+    const canvas=document.createElement("canvas");
+    canvas.width=width;canvas.height=height;
+    const context=canvas.getContext("2d");
+    if(!context){bitmap.close();throw new Error("Could not prepare that image.");}
+    context.drawImage(bitmap,sx,sy,sw,sh,0,0,width,height);
+    bitmap.close();
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/webp",0.84));
+    if(!blob) throw new Error("Could not convert that image. Try another one.");
+    const path=user.id+"/"+kind+"-"+Date.now()+"-"+Math.floor(Math.random()*100000)+".webp";
+    const {error}=await client.storage.from("harbor-profile-media").upload(path,blob,{contentType:"image/webp",cacheControl:"3600",upsert:false});
+    if(error){
+      if(/bucket not found|does not exist/i.test(error.message||"")) throw new Error("Profile image storage is not set up yet. Run supabase/community-upgrade.sql in Supabase SQL Editor.");
+      throw error;
+    }
+    return client.storage.from("harbor-profile-media").getPublicUrl(path).data.publicUrl;
+  }
+
+  async function removeOwnProfileImage(url){
+    try{
+      const marker="/storage/v1/object/public/harbor-profile-media/";
+      const i=String(url||"").indexOf(marker);
+      if(i<0) return;
+      const path=decodeURIComponent(String(url).slice(i+marker.length));
+      if(!path.startsWith(user.id+"/")) return;
+      await client.storage.from("harbor-profile-media").remove([path]);
+    }catch(error){console.warn("Old profile image cleanup failed:",error);}
+  }
   const validTabs=["feed","friends","search","achievements","profile","moderation"];
   const requestedTab=window.location.hash.slice(1);
   if(validTabs.includes(requestedTab)) tab=requestedTab;
