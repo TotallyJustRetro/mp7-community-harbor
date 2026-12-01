@@ -6,7 +6,7 @@ Unofficial fan-made community hub for the Mario Party 7 recomp project.
 
 This repository contains a static HTML/CSS/JavaScript website. The board, mod, minigame, and discussion listings are illustrative showcase entries, not real uploads or live discussions.
 
-The account UI now supports Supabase email/password registration, email verification, sign-in, sign-out, password reset, and editable creator profiles. It remains inactive until a Supabase project is configured and the database schema is installed. This is a controlled-testing foundation, not a public community launch. Publishing, downloads, ratings, discussion posting, and user uploads remain disabled.
+The account UI now supports Supabase email/password registration, email verification, sign-in, sign-out, password reset, and editable creator profiles. The Supabase project URL and publishable key are configured, and the profile schema has been installed in the project's database. Account testing still needs Auth URL and email-delivery configuration. This is a controlled-testing foundation, not a public community launch. Publishing, downloads, ratings, discussion posting, and user uploads remain disabled.
 
 ## Publish for free with GitHub Pages
 
