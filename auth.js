@@ -203,7 +203,7 @@
         if (result.data.session) {
           currentUser = result.data.user;
           updateHeader();
-          window.location.href = signInButton?.dataset.afterAuth || "profile.html";
+          window.location.href = signInButton?.dataset.accountUrl || "profile.html";
         } else {
           setView("Check your email!", "✉",
             '<div class="auth-intro"><p>Your registration request was received. Open the verification email and follow its link to confirm your address before signing in.</p>' +
