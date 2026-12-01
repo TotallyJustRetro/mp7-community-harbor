@@ -308,7 +308,7 @@
     const theme=$('select[name="profile_theme"]',root); if(theme) theme.value=p.profile_theme||"sunshine";
   }
 
-  document.addEventListener("harbor:open-social",show);
+  window.addEventListener("harbor:open-social",show);
   window.MP7HarborSocial=Object.freeze({open:show});
   mount();
 })();
