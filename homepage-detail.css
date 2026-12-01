@@ -633,3 +633,15 @@ body.homepage .minigame-section .section.shell{padding-top:18px}
   body.homepage .mini-cruise-trim:before,body.homepage .mini-cruise-trim:after{width:37px;height:22px}
   body.homepage .mini-cruise-trim .trim-stars{min-width:150px;height:31px;font-size:13px;letter-spacing:8px}
 }
+
+
+/* Match the reference hero's wider text plaque and true circular menu icons. */
+body.homepage .hero{
+  grid-template-columns:minmax(0,1.48fr) minmax(0,.96fr);
+  min-height:390px;
+}
+body.homepage .hero-copy{padding-left:25px;padding-right:22px}
+body.homepage .hero-art{min-height:372px}
+@media(max-width:760px){
+  body.homepage .hero{grid-template-columns:1fr;min-height:0}
+}
