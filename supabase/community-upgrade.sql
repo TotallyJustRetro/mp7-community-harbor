@@ -161,8 +161,19 @@ create index if not exists harbor_reports_open_queue_idx
   on public.harbor_reports (review_status, created_at)
   where review_status = 'open';
 
-create unique index if not exists harbor_reports_one_report_per_member_target
-  on public.harbor_reports (reporter_id, target_type, target_id);
+do $
+begin
+  if not exists (
+    select 1
+    from public.harbor_reports
+    group by reporter_id, target_type, target_id
+    having count(*) > 1
+  ) then
+    create unique index if not exists harbor_reports_one_report_per_member_target
+      on public.harbor_reports (reporter_id, target_type, target_id);
+  end if;
+end;
+$;
 
 create or replace function public.harbor_limit_member_reports()
 returns trigger
@@ -173,6 +184,15 @@ as $$
 declare
   recent_reports integer;
 begin
+  if exists (
+    select 1 from public.harbor_reports r
+    where r.reporter_id = new.reporter_id
+      and r.target_type = new.target_type
+      and r.target_id = new.target_id
+  ) then
+    raise exception 'You have already reported this item.';
+  end if;
+
   select count(*) into recent_reports
   from public.harbor_reports r
   where r.reporter_id = new.reporter_id
