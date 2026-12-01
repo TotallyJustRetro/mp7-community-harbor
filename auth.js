@@ -45,7 +45,7 @@
       '<p>The account screens are ready, but this site is not connected to a Supabase project yet. No passwords or account details are being collected.</p>' +
       '<div class="auth-note"><strong>Next setup step</strong><span>Follow the Supabase setup guide in the repository, run the profile-table SQL, and add the project public URL and publishable key to <code>supabase-config.js</code>.</span></div>' +
       '<p class="auth-small">Only the public publishable key belongs in the website. Never add a service-role key, database password, or SMTP secret to this repository.</p>' +
-      '<a class="btn btn-coral auth-full-button" href="https://github.com/TotallyJustRetro/mp7-community-harbor/blob/feature/supabase-account-system/docs/SUPABASE-AUTH-SETUP.md" target="_blank" rel="noopener noreferrer">Open setup guide ↗</a></div>');
+      '<a class="btn btn-coral auth-full-button" href="https://github.com/TotallyJustRetro/mp7-community-harbor/blob/main/docs/SUPABASE-AUTH-SETUP.md" target="_blank" rel="noopener noreferrer">Open setup guide ↗</a></div>');
   }
 
   function showWelcome() {
