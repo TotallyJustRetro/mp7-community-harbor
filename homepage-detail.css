@@ -498,3 +498,138 @@ body.homepage .minigame-section .section.shell{
     margin-right:auto;
   }
 }
+
+
+/* Final reference-specific composition adjustments. */
+body.homepage .hero-art-title{display:none}
+body.homepage .preview-toad{
+  width:44px;
+  height:60px;
+  object-fit:contain;
+  object-position:center bottom;
+  left:13px;
+  bottom:-8px;
+}
+body.homepage .community-toad{
+  top:-61px;
+  width:auto;
+  height:91px;
+  max-width:88px;
+  object-fit:contain;
+  object-position:center bottom;
+  transform:translateX(-50%);
+  filter:drop-shadow(0 4px 0 rgba(54,30,18,.22));
+}
+body.homepage .community-toad svg{display:none}
+
+/* The Board Maker and Mod Dock share one outer screen in the reference. */
+body.homepage .maker-mod-deck.shell{
+  position:relative;
+  width:100%;
+  margin:29px auto 28px;
+  padding:0;
+  overflow:hidden;
+  border:6px solid #fff5cf;
+  border-radius:22px;
+  background:linear-gradient(145deg,#c3eeee,#fff5d8 56%,#e7d8ff);
+  box-shadow:0 0 0 4px #1591ad,0 7px 0 #663b22,0 14px 22px rgba(22,12,8,.2);
+}
+body.homepage .maker-mod-deck .maker-banner{
+  width:100%;
+  margin:0;
+  border:0;
+  border-bottom:5px solid #dfb957;
+  border-radius:0;
+  box-shadow:none;
+}
+body.homepage .maker-mod-deck #mods.section.shell{
+  width:100%;
+  margin:0;
+  padding:18px 20px 22px;
+  border:0;
+  border-radius:0;
+  background:
+    radial-gradient(circle at 14px 14px,rgba(196,148,75,.12) 1px,transparent 1.6px) 0 0/22px 22px,
+    linear-gradient(180deg,#fff8e0,#fff0cb);
+  box-shadow:none;
+}
+body.homepage .maker-mod-deck #mods .section-heading{margin-bottom:12px}
+body.homepage .maker-mod-deck #mods .section-heading h2{font-size:clamp(26px,3vw,34px)}
+body.homepage .maker-mod-deck .mod-card{min-height:142px}
+body.homepage .maker-mod-deck .mod-icon{flex-basis:49px;width:49px;height:49px}
+@media(max-width:760px){
+  body.homepage .maker-mod-deck.shell{margin:23px auto;border-width:4px;border-radius:16px}
+  body.homepage .maker-mod-deck .maker-banner{border-bottom-width:4px}
+  body.homepage .maker-mod-deck #mods.section.shell{padding:15px 12px 17px}
+  body.homepage .preview-toad{width:38px;height:52px;left:4px;bottom:-4px}
+  body.homepage .community-toad{height:75px;top:-49px}
+}
+
+/* Panoramic Minigame Cruise: wood beam, centered star rail, and pencil-line doodles. */
+body.homepage .minigame-section{
+  position:relative;
+  padding-top:43px;
+  background-image:
+    url("assets/backgrounds/minigame-doodles.svg"),
+    radial-gradient(circle at 14px 14px,rgba(255,255,255,.16) 1.5px,transparent 2px),
+    radial-gradient(ellipse at 50% 20%,rgba(79,178,205,.34),transparent 50%),
+    linear-gradient(130deg,#06416b,#075b88 55%,#06395e);
+  background-size:420px 168px,22px 22px,auto,auto;
+  background-repeat:repeat,repeat,no-repeat,no-repeat;
+  background-position:center 42px,left top,center top,center top;
+}
+body.homepage .minigame-section:before,
+body.homepage .minigame-section:after{display:none}
+body.homepage .mini-cruise-trim{
+  position:absolute;
+  top:0;left:0;right:0;
+  z-index:3;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:39px;
+  border-top:4px solid #f4d188;
+  border-bottom:5px solid #694026;
+  background:
+    repeating-linear-gradient(90deg,rgba(49,25,15,.16) 0 2px,transparent 2px 78px),
+    linear-gradient(180deg,#d39a59 0%,#a96c3d 45%,#774326 100%);
+  box-shadow:0 3px 0 rgba(24,13,7,.3);
+}
+body.homepage .mini-cruise-trim:before,
+body.homepage .mini-cruise-trim:after{
+  content:"";
+  position:absolute;
+  top:3px;
+  width:52px;height:28px;
+  border:3px solid #fff0bc;
+  border-radius:50%;
+  background:linear-gradient(145deg,#f9d86e,#c78e37);
+  box-shadow:0 3px 0 #5f381e;
+}
+body.homepage .mini-cruise-trim:before{left:17px}
+body.homepage .mini-cruise-trim:after{right:17px}
+body.homepage .mini-cruise-trim .trim-stars{
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:210px;
+  height:36px;
+  padding:0 20px;
+  border:4px solid #5f361f;
+  border-top:0;
+  border-radius:0 0 23px 23px;
+  background:linear-gradient(180deg,#b87b43,#754222);
+  color:#ffdd60;
+  font-size:17px;
+  letter-spacing:12px;
+  text-shadow:0 2px 0 #74451f;
+}
+body.homepage .minigame-section .section.shell{padding-top:18px}
+@media(max-width:760px){
+  body.homepage .minigame-section{padding-top:35px;background-size:310px 124px,22px 22px,auto,auto}
+  body.homepage .mini-cruise-trim{height:34px}
+  body.homepage .mini-cruise-trim:before,body.homepage .mini-cruise-trim:after{width:37px;height:22px}
+  body.homepage .mini-cruise-trim .trim-stars{min-width:150px;height:31px;font-size:13px;letter-spacing:8px}
+}
