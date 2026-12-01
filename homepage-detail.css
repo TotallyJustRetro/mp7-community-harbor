@@ -1325,3 +1325,239 @@ body.homepage .site-footer{border-top-width:9px}
 @media(prefers-reduced-motion:reduce){
   body.homepage *,body.homepage *:before,body.homepage *:after{scroll-behavior:auto!important;transition:none!important}
 }
+
+
+/* -------------------------------------------------------------------------
+   Second homepage correction: restore MP7 key art and make the supplied
+   character lineup a full, unmistakable feature of the page.
+   ------------------------------------------------------------------------- */
+body.homepage .hero-art{min-height:420px}
+body.homepage .hero-scene{
+  inset:0;
+  left:0;right:0;bottom:0;
+  width:100%;
+  height:100%;
+  max-height:none;
+  padding:0;
+  object-fit:contain;
+  object-position:center;
+  z-index:1;
+}
+body.homepage .hero-art-ribbon{z-index:4}
+body.homepage .hero-sticker{z-index:4}
+body.homepage .art-caption{z-index:4}
+body.homepage .hero-credit{z-index:4}
+
+/* A proper illustrated crew showcase directly beneath the MP7 key-art hero. */
+body.homepage .crew-deck{
+  position:relative;
+  margin-top:25px;
+  padding:23px 25px 20px;
+  overflow:hidden;
+  border:6px solid #fff;
+  border-radius:25px;
+  background:
+    radial-gradient(circle at 16px 16px,rgba(255,255,255,.3) 1.6px,transparent 2.5px) 0 0/28px 28px,
+    linear-gradient(120deg,#087b9c 0%,#0d9eac 54%,#55c9b4 100%);
+  box-shadow:0 0 0 3px #e7c365,0 7px 0 #95633a,0 15px 25px rgba(6,57,77,.16);
+}
+body.homepage .crew-deck:before{
+  content:"";
+  position:absolute;
+  inset:9px;
+  border:2px solid rgba(255,255,255,.55);
+  border-radius:16px;
+  pointer-events:none;
+}
+body.homepage .crew-deck-heading{
+  position:relative;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin:0 5px 14px;
+}
+body.homepage .crew-deck-heading .eyebrow{
+  color:#d5fff2;
+  font-size:9px;
+  letter-spacing:1.7px;
+}
+body.homepage .crew-eyebrow-star{color:#ffe17a;font-size:16px}
+body.homepage .crew-deck-heading h2{
+  margin:3px 0 0;
+  color:#fff;
+  font:1000 clamp(31px,3.7vw,43px)/1 "Baloo 2",sans-serif;
+  letter-spacing:-.5px;
+  text-shadow:0 3px 0 #075d79;
+}
+body.homepage .crew-deck-heading h2 span{color:#ffe27b}
+body.homepage .crew-deck-heading p{
+  margin:6px 0 0;
+  color:#e4fffa;
+  font-size:11px;
+  font-weight:800;
+}
+body.homepage .crew-heading-star{
+  flex:0 0 62px;
+  width:62px;height:62px;
+  object-fit:contain;
+  filter:drop-shadow(0 4px 0 rgba(5,69,87,.38));
+  transform:rotate(9deg);
+}
+body.homepage .crew-lineup-frame{
+  position:relative;
+  z-index:1;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:220px;
+  padding:7px;
+  overflow:hidden;
+  border:5px solid #fff;
+  border-radius:18px;
+  background:linear-gradient(180deg,#d2fff2,#83e1d4);
+  box-shadow:0 5px 0 #086482,0 11px 18px rgba(2,47,70,.22);
+}
+body.homepage .crew-lineup-art{
+  display:block;
+  width:min(100%,980px);
+  height:auto;
+  max-height:460px;
+  object-fit:contain;
+  border-radius:10px;
+}
+body.homepage .crew-lineup-caption{
+  position:absolute;
+  left:15px;bottom:13px;
+  padding:7px 10px;
+  border:2px solid white;
+  border-radius:9px;
+  background:rgba(5,60,84,.88);
+  color:#fff6c9;
+  font-size:8px;
+  font-weight:1000;
+  letter-spacing:1.1px;
+  box-shadow:0 3px 0 rgba(0,0,0,.17);
+}
+body.homepage .crew-lineup-caption i{color:#ffe17a;font-style:normal;margin-left:4px}
+body.homepage .crew-name-tabs{
+  position:relative;
+  z-index:1;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:15px 0 0;
+}
+body.homepage .crew-name{
+  min-width:88px;
+  padding:7px 12px;
+  border:3px solid #fff;
+  border-radius:999px;
+  background:linear-gradient(180deg,#fffdf4,#ffedc2);
+  box-shadow:0 3px 0 rgba(5,62,82,.32);
+  color:#19536b;
+  text-align:center;
+  font-size:8px;
+  font-weight:1000;
+  letter-spacing:1px;
+}
+body.homepage .crew-name:nth-child(2){background:linear-gradient(180deg,#f0fff8,#bdeed4);color:#226a55}
+body.homepage .crew-name:nth-child(3){background:linear-gradient(180deg,#fff0f6,#ffc6d8);color:#9e466a}
+body.homepage .crew-name:nth-child(4){background:linear-gradient(180deg,#fffde8,#ffdf77);color:#78561f}
+body.homepage .crew-name:nth-child(5){background:linear-gradient(180deg,#fff0fb,#ffc6e9);color:#994c83}
+
+/* Give the captain and Bowser panels enough room to read as real character art. */
+body.homepage .captain-deck{
+  grid-template-columns:142px minmax(0,1fr) 318px;
+  gap:18px;
+  min-height:192px;
+  margin-top:24px;
+  padding:13px 16px 12px 8px;
+}
+body.homepage .captain-portrait img{
+  height:177px;
+  max-width:100%;
+  object-fit:contain;
+}
+body.homepage .captain-message h2{font-size:29px}
+body.homepage .bowser-watch{
+  min-height:158px;
+  gap:10px;
+  padding:10px;
+}
+body.homepage .bowser-portrait{
+  flex:0 0 116px;
+  width:116px;height:138px;
+  border-radius:14px;
+  background:linear-gradient(145deg,#ffe19a,#e99c4c);
+}
+body.homepage .bowser-portrait img{
+  width:100%;height:100%;
+  object-fit:contain;
+  transform:none;
+  filter:drop-shadow(0 3px 0 rgba(59,29,21,.2));
+}
+body.homepage .bowser-copy strong{font-size:20px}
+body.homepage .bowser-copy p{font-size:9px}
+
+/* Responsive crew showcase and captain cards. */
+@media(max-width:1120px){
+  body.homepage .crew-deck{padding:19px 18px 17px}
+  body.homepage .crew-lineup-frame{min-height:180px}
+  body.homepage .captain-deck{
+    grid-template-columns:112px minmax(0,1fr);
+    gap:12px;
+  }
+  body.homepage .captain-portrait img{height:165px}
+  body.homepage .bowser-watch{
+    grid-column:1/-1;
+    min-height:132px;
+    justify-content:center;
+  }
+  body.homepage .bowser-portrait{flex-basis:104px;width:104px;height:120px}
+}
+@media(max-width:560px){
+  body.homepage .hero-art{min-height:245px}
+  body.homepage .hero-scene{bottom:0;max-height:none;padding:0 3px}
+  body.homepage .crew-deck{
+    margin-top:16px;
+    padding:16px 10px 13px;
+    border-width:4px;
+    border-radius:18px;
+  }
+  body.homepage .crew-deck-heading{align-items:flex-start;margin:0 3px 10px}
+  body.homepage .crew-deck-heading h2{font-size:29px}
+  body.homepage .crew-deck-heading p{font-size:9px;max-width:255px}
+  body.homepage .crew-heading-star{flex-basis:42px;width:42px;height:42px}
+  body.homepage .crew-lineup-frame{
+    min-height:0;
+    padding:4px;
+    border-width:3px;
+  }
+  body.homepage .crew-lineup-art{width:100%;max-height:none}
+  body.homepage .crew-lineup-caption{
+    left:7px;bottom:7px;
+    padding:5px 6px;
+    font-size:6px;
+    letter-spacing:.5px;
+  }
+  body.homepage .crew-name-tabs{gap:6px;margin-top:10px}
+  body.homepage .crew-name{min-width:67px;padding:6px 8px;font-size:7px}
+  body.homepage .captain-deck{
+    grid-template-columns:82px minmax(0,1fr);
+    gap:8px;
+    margin-top:16px;
+    padding:10px 9px;
+  }
+  body.homepage .captain-portrait img{height:135px}
+  body.homepage .captain-message h2{font-size:21px}
+  body.homepage .captain-message p{font-size:9px}
+  body.homepage .bowser-watch{
+    grid-column:1/-1;
+    min-height:115px;
+    justify-content:flex-start;
+  }
+  body.homepage .bowser-portrait{flex-basis:86px;width:86px;height:100px}
+}
