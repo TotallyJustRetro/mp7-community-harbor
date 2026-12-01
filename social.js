@@ -218,7 +218,7 @@
       } else if(form.dataset.form==="comment"){
         const body=String(fd.get("body")||"").trim();
         if(!body||body.length>240) throw new Error("Comments must be 1–240 characters.");
-        const {error}=await client.from("harbor_comments").insert({post_id:form.dataset.postId,author_id:user.id,body,status:"pending"});
+        const {error}=await client.from("harbor_comments").insert({post_id:form.dataset.postId,author_id:user.id,body,status:"approved"});
         if(error) throw error;
         feedback.textContent="Comment posted.";
         form.reset();
@@ -331,14 +331,24 @@
       return renderFriends().catch(showError);
     }
     if(target.dataset.report){
-      const reason=prompt("Report reason: spam, harassment, inappropriate, privacy, or other");
+      const reason=prompt("Why are you reporting this? Choose spam, harassment, inappropriate, privacy, or other.");
       if(!reason) return;
       const allowed=["spam","harassment","inappropriate","privacy","other"];
       const normalized=reason.trim().toLowerCase();
       if(!allowed.includes(normalized)) return alert("Choose spam, harassment, inappropriate, privacy, or other.");
-      const {error}=await client.from("harbor_reports").insert({reporter_id:user.id,target_type:target.dataset.reportType,target_id:target.dataset.report,reason:normalized});
-      if(error) return showError(error);
-      alert("Thanks. Your report has been submitted for review.");
+      const details=prompt("Optional note for the moderation team (300 characters max).")||"";
+      const {error}=await client.from("harbor_reports").insert({
+        reporter_id:user.id,
+        target_type:target.dataset.reportType,
+        target_id:target.dataset.report,
+        reason:normalized,
+        details:details.slice(0,300)
+      });
+      if(error){
+        if(/duplicate key|unique constraint/i.test(error.message||"")) return alert("You have already reported this item.");
+        return showError(error);
+      }
+      alert("Thanks. Your report has been sent to the moderation team.");
     }
   }
 
