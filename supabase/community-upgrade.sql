@@ -73,6 +73,7 @@ create policy "Members can publish posts immediately"
   );
 
 drop policy if exists "Members can submit comments for review" on public.harbor_comments;
+drop policy if exists "Members can publish comments immediately" on public.harbor_comments;
 create policy "Members can publish comments immediately" on public.harbor_comments
   for insert to authenticated
   with check (
