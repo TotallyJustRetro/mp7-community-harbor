@@ -52,7 +52,7 @@ Add these redirect URLs to the allow list:
 - https://totallyjustretro.github.io/mp7-community-harbor/
 - http://localhost:8000/ (only if you use a local preview server)
 
-The sign-up verification and password-reset emails return to the current Harbor page. If you later change the site's domain, update the Site URL and allowed redirect list.
+The sign-up verification and password-reset emails return to the current Harbor page. If you later change the site's domain, update the Site URL and allowed redirect list. This feature branch uses the expected GitHub Pages URL; after merging, test redirects on the actual published domain.
 
 ## 5. Email settings
 
