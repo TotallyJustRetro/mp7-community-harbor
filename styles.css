@@ -957,3 +957,27 @@ body.hs-open{overflow:hidden}
 .hs-back{border:0;background:none;color:#078797;font-weight:1000;margin-bottom:14px}.hs-comment{display:flex;gap:10px;background:#fff;padding:12px;border-bottom:1px solid #eaf0ed}.hs-comment>div{min-width:0}.hs-comment b,.hs-comment small{display:block}.hs-comment b{font-size:11px}.hs-comment small{font-size:9px;color:#8ba0a4}.hs-comment p{font-size:11px;color:#526f7c;margin:6px 0}.hs-comment-form{margin-top:15px;background:#fff;padding:15px;border-radius:14px}.hs-feedback{font-size:10px;color:#16836f}
 @media(max-width:1000px){.hs-layout{grid-template-columns:175px minmax(0,1fr)}.hs-right{display:none}.hs-main{padding:20px}}
 @media(max-width:650px){.harbor-social{padding:0}.hs-shell{border:0;border-radius:0;min-height:100vh}.hs-top{height:60px;padding:0 12px}.hs-top-actions{gap:4px}.hs-top-actions button{font-size:10px;padding:8px}.hs-layout{display:block;min-height:calc(100vh - 60px)}.hs-sidebar{display:flex;overflow-x:auto;gap:4px;padding:8px;border-right:0;border-bottom:1px solid #d2e8e0}.hs-nav{width:auto;white-space:nowrap;margin:0;padding:9px;font-size:10px}.hs-nav span{display:inline}.hs-side-note{display:none}.hs-main{padding:13px}.hs-heading{align-items:start}.hs-heading h1{font-size:27px}.hs-achievements{grid-template-columns:1fr}.hs-profile-title{align-items:start;flex-direction:column}.hs-profile-buttons{width:100%}.hs-compose-bottom{align-items:stretch}.hs-compose-bottom>span{width:100%;order:3}.hs-compose-bottom .hs-button{flex:1}.hs-stats{gap:12px}}
+
+
+
+/* Owner control room, review queue, and community suspension notice */
+.hs-mod-section{background:#fff;border:1px solid #dcebe6;border-radius:16px;padding:15px;margin:0 0 14px;box-shadow:0 4px 14px #184a4c08}
+.hs-mod-section h2{font:800 17px "Baloo 2",sans-serif;color:#24566b;margin:0 0 12px}
+.hs-mod-list{display:grid;gap:10px}
+.hs-mod-item{border:1px solid #e4eee9;border-radius:12px;padding:12px;background:linear-gradient(145deg,#fff,#fbfefa)}
+.hs-mod-item p{font-size:12px;line-height:1.6;color:#36586a;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}
+.hs-mod-item small,.hs-mod-meta span{font-size:9px;color:#91a2a4}
+.hs-mod-meta{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.hs-mod-meta button{border:0;background:none;padding:0;color:#078797;font:900 10px "Nunito",sans-serif}
+.hs-mod-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.hs-danger{background:linear-gradient(120deg,#d85e68,#b84257);box-shadow:0 3px 0 #8f3245}
+.hs-owner-badge{display:inline-flex!important;width:max-content;background:#fff2c9;color:#906a18!important;padding:4px 8px;border-radius:20px;font-size:8px!important;font-weight:1000;letter-spacing:.8px}
+.hs-ban-reason{text-align:left;background:#fff3df;border:1px solid #f4dfb9;border-radius:12px;padding:12px;margin:15px auto;max-width:520px}
+.hs-ban-reason b{font-size:10px;color:#946e28}.hs-ban-reason p{margin:5px 0 0;color:#765c36;font-size:12px}
+.hs-suspended{max-width:760px;margin:35px auto}
+.hs-suspended .hs-button{margin:4px}
+.hs-suspended .hs-back{display:block;margin:12px auto 0}
+@media(max-width:650px){
+ .hs-mod-meta{align-items:flex-start;flex-direction:column}
+ .hs-mod-actions .hs-button{flex:1}
+}
