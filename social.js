@@ -143,7 +143,7 @@
         form.reset();
         if(feedback) feedback.textContent="Your post is in the moderation queue. It will appear in the feed after review.";
       } else if(form.dataset.form==="search"){
-        const q=String(fd.get("query")||"").trim().replace(/[,%()]/g," ");
+        const q=String(fd.get("query")||"").trim().replace(/[^a-zA-Z0-9_ ]/g," ");
         if(q.length<2) throw new Error("Enter at least two characters.");
         const {data,error}=await client.from("profiles").select("id,username,display_name,avatar_emoji,bio").or('username.ilike.%'+q+'%,display_name.ilike.%'+q+'%').neq("id",user.id).limit(25);
         if(error) throw error;
@@ -155,6 +155,22 @@
         if(error) throw error;
         feedback.textContent="Comment submitted for review.";
         form.reset();
+      } else if(form.dataset.form==="edit"){
+        const display_name=String(fd.get("display_name")||"").trim();
+        const bio=String(fd.get("bio")||"").trim();
+        const avatar_emoji=String(fd.get("avatar_emoji")||"⭐");
+        const profile_theme=String(fd.get("profile_theme")||"sunshine");
+        if(!display_name||display_name.length>24) throw new Error("Display name must be 1–24 characters.");
+        if(bio.length>160) throw new Error("Bio must be 160 characters or fewer.");
+        if(!avatars.includes(avatar_emoji)) throw new Error("Choose one of the available profile icons.");
+        if(!["sunshine","ocean","coral","berry"].includes(profile_theme)) throw new Error("Choose a valid profile color.");
+        const {error}=await client.from("profiles").update({display_name,bio,avatar_emoji,profile_theme}).eq("id",user.id);
+        if(error) throw error;
+        const refreshed=await client.from("profiles").select("*").eq("id",user.id).single();
+        if(refreshed.error) throw refreshed.error;
+        myProfile=refreshed.data;
+        renderMini();
+        await renderProfile(user.id,true);
       }
     }catch(error){if(feedback) feedback.textContent=error.message||"Something went wrong.";}
     finally{if(button){button.disabled=false;button.textContent=form.dataset.form==="post"?"Send post ✦":form.dataset.form==="comment"?"Submit comment":"Search";}}
