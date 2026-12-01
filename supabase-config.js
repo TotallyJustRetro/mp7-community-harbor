@@ -1,2 +1,7 @@
-/* Public browser configuration only. Never place service-role or secret keys here. */
-window.MP7_SUPABASE_CONFIG = { url: "", publishableKey: "" };
+/* Public browser configuration only. These values are safe to expose when RLS is configured.
+   Never put a service-role key, secret API key, database password, or SMTP
+   credential in this file. Follow docs/SUPABASE-AUTH-SETUP.md before filling it in. */
+window.MP7_SUPABASE_CONFIG = {
+  url: "",
+  publishableKey: ""
+};
