@@ -281,3 +281,201 @@ body.homepage .footer-links a:hover{color:#ffdf72}
  body.homepage .newsletter-form{grid-template-columns:1fr}
  body.homepage .newsletter-form small{grid-column:1}
 }
+
+
+/* Final proportion pass against the supplied reference boards. */
+body.homepage{background-size:100% 1000px}
+body.homepage .hero{min-height:390px}
+body.homepage .hero-art{min-height:372px}
+body.homepage .hero-copy{padding:25px 22px 21px 25px}
+body.homepage .hero-title{font-size:clamp(30px,3.25vw,45px)}
+body.homepage .dock-preview-banner{min-height:50px;margin-top:12px;margin-bottom:12px}
+body.homepage .dock-preview-banner strong{font-size:12px}
+body.homepage .section.shell{padding:23px 23px 25px}
+body.homepage .board-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+body.homepage .thumb{height:156px}
+body.homepage .card-body{padding:11px}
+body.homepage .creation-card:before{width:42px;height:42px;top:-6px;left:-5px}
+body.homepage .card-body h3{font-size:18px}
+body.homepage .card-body p{font-size:9px;min-height:39px}
+body.homepage .btn.btn-card{min-height:34px;font-size:8px}
+
+/* The minigame cruise is intentionally wider than the content panels above it. */
+body.homepage .minigame-section{
+  width:calc(100% - 28px);
+  max-width:1900px;
+  margin:32px auto 28px;
+  padding:22px 0 26px;
+  border-width:7px;
+  border-radius:24px;
+}
+body.homepage .minigame-section .section.shell{
+  width:100%;
+  max-width:none;
+  padding:20px clamp(20px,3.1vw,52px) 12px;
+}
+body.homepage .minigame-section .section-heading h2{font-size:clamp(34px,4vw,52px)}
+body.homepage .minigame-grid{gap:18px}
+body.homepage .mini-card{
+  border-width:5px;
+  border-radius:21px;
+  box-shadow:0 6px 0 #0a2d4b,0 12px 18px rgba(0,0,0,.23);
+}
+body.homepage .mini-art{height:clamp(180px,14vw,252px)}
+body.homepage .mini-art strong{font-size:clamp(21px,2.3vw,31px)}
+body.homepage .mini-info{padding:12px 14px;min-height:67px}
+body.homepage .mini-info h3{font-size:clamp(15px,1.2vw,19px)}
+body.homepage .mini-info small{font-size:9px}
+body.homepage .mini-info .pill{font-size:9px;padding:7px 9px}
+body.homepage .minigame-section:before,
+body.homepage .minigame-section:after{top:7px;font-size:26px;letter-spacing:12px}
+
+/* Match the community mockup: a Toad host over the lavender-and-aqua panel,
+   with Toadette overlapping the creator showcase at the right edge. */
+body.homepage .community-section{
+  margin-top:38px;
+  padding-top:34px;
+  border:6px solid #fff7e1;
+  background:linear-gradient(135deg,#e7dcff 0%,#f2eaff 48%,#d3f4ee 100%);
+  box-shadow:0 0 0 4px #168dad,0 7px 0 #65402a,0 14px 23px rgba(17,10,5,.22);
+}
+body.homepage .community-section:before{
+  content:"";
+  position:absolute;
+  inset:7px;
+  border:2px solid rgba(255,255,255,.9);
+  border-radius:14px;
+  pointer-events:none;
+}
+body.homepage .community-toad{
+  position:absolute;
+  z-index:7;
+  top:-55px;
+  left:50%;
+  width:78px;
+  height:86px;
+  transform:translateX(-50%);
+  filter:drop-shadow(0 4px 0 rgba(54,30,18,.22));
+}
+body.homepage .community-toad svg{display:block;width:100%;height:100%}
+body.homepage .community-section .section-heading{
+  position:relative;
+  z-index:2;
+  align-items:center;
+  margin:0 0 13px;
+}
+body.homepage .community-section .section-heading h2{
+  color:#e35254;
+  font-size:clamp(29px,3.3vw,39px);
+  -webkit-text-stroke:1px #23445a;
+  text-shadow:0 2px #fff,0 4px rgba(54,30,18,.15);
+}
+body.homepage .community-section .section-heading h2 span{color:#efa62e}
+body.homepage .community-section .section-heading p{font-size:10px}
+body.homepage .community-section .section-heading .text-link{
+  background:linear-gradient(180deg,#fff1b4,#f6d577);
+  box-shadow:0 3px #b58a38;
+  color:#6b4b22;
+}
+body.homepage .community-grid{position:relative;z-index:2;grid-template-columns:minmax(0,1.5fr) minmax(235px,.86fr);gap:13px}
+body.homepage .discussion-panel{
+  border:5px solid #fff;
+  border-radius:17px;
+  background:linear-gradient(180deg,#fff9e5,#fff0d2);
+  box-shadow:0 4px 0 #9c8cc2,0 7px 13px rgba(59,35,65,.13);
+}
+body.homepage .panel-head h3{font-size:18px;color:#5d456f}
+body.homepage .discussion-row{
+  min-height:48px;
+  border:2px solid #ead9b4;
+  border-radius:11px;
+  margin:6px 0;
+  padding:6px 9px;
+  background:linear-gradient(180deg,#fff9e9,#ffefcf);
+  box-shadow:0 2px 0 rgba(113,77,44,.12);
+}
+body.homepage .discussion-avatar{width:35px;height:35px;flex-basis:35px;font-size:10px}
+body.homepage .discussion-text b{font-size:10px;color:#3d3b46}
+body.homepage .discussion-text small{font-size:8px}
+body.homepage .discussion-replies{min-width:35px;background:#bfe9f2;color:#285975;box-shadow:0 2px #6ca4b8}
+body.homepage .discussion-panel>.btn{min-height:35px;padding:8px 13px;font-size:9px}
+body.homepage .creator-panel{
+  min-height:220px;
+  padding:17px 93px 16px 17px;
+  border:5px solid #fff;
+  border-radius:18px;
+  background:
+    radial-gradient(circle at 12px 12px,rgba(255,255,255,.18) 1.5px,transparent 2px) 0 0/22px 22px,
+    linear-gradient(145deg,#ffe493,#f6b04e 70%,#ed7b50);
+  box-shadow:0 5px 0 #a86b37,0 8px 14px rgba(54,29,12,.16);
+}
+body.homepage .creator-panel .creator-badge{width:43px;height:43px;font-size:23px}
+body.homepage .creator-panel .eyebrow{font-size:9px;color:#875028}
+body.homepage .creator-panel h3{font-size:26px;line-height:.98}
+body.homepage .creator-panel p{font-size:9px;max-width:220px}
+body.homepage .creator-panel .btn-coral{position:relative;z-index:4;min-height:36px;padding:8px 11px}
+body.homepage .creator-toadette{
+  position:absolute;
+  z-index:3;
+  right:-7px;
+  bottom:0;
+  width:auto;
+  height:158px;
+  max-width:43%;
+  object-fit:contain;
+  object-position:right bottom;
+  filter:drop-shadow(0 4px 0 rgba(71,37,23,.2));
+}
+body.homepage .creator-doodle{z-index:1;right:8px;bottom:6px;color:#fff7cf;font-size:20px}
+
+/* Harbor dispatch is an inset mint panel, followed by the wave footer. */
+body.homepage .newsletter{
+  width:min(990px,calc(100% - 40px));
+  min-height:80px;
+  margin:17px auto 25px;
+  padding:13px 18px;
+  border:5px solid #fff;
+  border-radius:18px;
+  background:linear-gradient(100deg,#b5ebd9,#e9f5c6 54%,#ffe8ad);
+  box-shadow:0 0 0 4px #28a6a8,0 6px 0 #68432c,0 10px 15px rgba(0,0,0,.15);
+}
+body.homepage .newsletter-star{width:52px;height:52px;flex-basis:52px}
+body.homepage .newsletter h2{font-size:25px}
+body.homepage .newsletter-form input{min-height:38px;font-size:10px}
+body.homepage .newsletter-form .btn-gold{min-height:38px;padding:8px 14px;font-size:9px}
+body.homepage .site-footer{
+  border-top:0;
+  padding-top:27px;
+  background:
+    radial-gradient(circle at 17px 15px,rgba(255,255,255,.12) 1.5px,transparent 2px) 0 0/29px 29px,
+    linear-gradient(180deg,#0a4262,#062d4b);
+}
+body.homepage .site-footer:before{
+  top:-2px;
+  height:28px;
+  border-top:5px solid #cda34d;
+  background:
+    radial-gradient(ellipse 34px 20px at 34px 0,#45b8ca 0 98%,transparent 100%) 0 0/68px 28px repeat-x;
+}
+body.homepage .footer-inner{padding-top:13px;padding-bottom:14px}
+
+/* Small screens retain the same elements, but side-character cutouts are hidden. */
+@media(max-width:760px){
+ body.homepage .hero{min-height:0}
+ body.homepage .hero-art{min-height:285px}
+ body.homepage .minigame-section{width:calc(100% - 18px);padding:12px 0 17px}
+ body.homepage .minigame-section .section.shell{padding:14px 10px 7px}
+ body.homepage .mini-art{height:180px}
+ body.homepage .community-section{padding-top:28px}
+ body.homepage .community-toad{top:-43px;width:61px;height:70px}
+ body.homepage .community-grid{grid-template-columns:1fr}
+ body.homepage .creator-panel{min-height:200px;padding-right:105px}
+ body.homepage .creator-toadette{height:144px}
+}
+@media(max-width:430px){
+ body.homepage .community-section{padding-top:25px}
+ body.homepage .community-toad{top:-38px;width:52px;height:60px}
+ body.homepage .creator-panel{padding-right:85px}
+ body.homepage .creator-toadette{height:125px}
+ body.homepage .mini-info{padding:8px}
+}
