@@ -36,10 +36,11 @@ body.homepage .ocean-noise::after {
 }
 body.homepage .ocean-noise::before { left: 0; }
 body.homepage .ocean-noise::after { right: 0; }
-body.homepage > :not(.ocean-noise):not(.modal-backdrop) {
+body.homepage > :not(.ocean-noise):not(.modal-backdrop):not(.toast) {
   position: relative;
   z-index: 1;
 }
+body.homepage .site-header { position: sticky; }
 body.homepage .top-ribbon {
   border-bottom: 4px solid #d6a66d;
   box-shadow: 0 3px 0 rgba(52,31,20,.45);
