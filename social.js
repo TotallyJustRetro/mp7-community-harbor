@@ -57,7 +57,9 @@
   }
 
   function renderMini(){
-    $("#hsMiniProfile",root).innerHTML='<div class="hs-mini">'+avatarMarkup(myProfile,"hs-avatar")+'<div><b>'+esc(myProfile.display_name)+'</b><small>@'+esc(myProfile.username)+'</small></div></div><a class="hs-mini-link" href="profile.html">View player card →</a>';
+    const miniProfile=$("#hsMiniProfile",root);
+    if(!miniProfile) return; // The standalone My Account page has no sidebar mini-profile.
+    miniProfile.innerHTML='<div class="hs-mini">'+avatarMarkup(myProfile,"hs-avatar")+'<div><b>'+esc(myProfile.display_name)+'</b><small>@'+esc(myProfile.username)+'</small></div></div><a class="hs-mini-link" href="profile.html">View player card →</a>';
   }
 
   function setTab(next){
