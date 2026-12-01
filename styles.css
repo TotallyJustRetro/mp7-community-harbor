@@ -2268,3 +2268,13 @@ img.hs-profile-avatar{object-fit:cover}
   .hs-post-actions{gap:7px}
   .hs-post-actions button{font-size:10px;padding:8px 10px}
 }
+
+/* Exact Harbor sidebar button colors (anchors and buttons have different type indexes). */
+.hs-sidebar > a.hs-nav[href="profile.html"]{
+  background:linear-gradient(180deg,#86d99c,#2ea477);
+  box-shadow:0 4px 0 #20744f;
+}
+.hs-sidebar > #hsModerationNav{
+  background:linear-gradient(180deg,#ff9c94,#df5d62);
+  box-shadow:0 4px 0 #a13f48;
+}
