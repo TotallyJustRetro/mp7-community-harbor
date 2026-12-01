@@ -479,3 +479,22 @@ body.homepage .footer-inner{padding-top:13px;padding-bottom:14px}
  body.homepage .creator-toadette{height:125px}
  body.homepage .mini-info{padding:8px}
 }
+
+/* Break the minigame cruise out of the narrow content column like the panoramic reference. */
+body.homepage .minigame-section{
+  width:min(1900px,calc(100vw - 40px));
+  max-width:none;
+  margin-left:calc(50% - 50vw + 20px);
+  margin-right:auto;
+}
+body.homepage .minigame-section .section.shell{
+  width:100%;
+  max-width:none;
+}
+@media(max-width:760px){
+  body.homepage .minigame-section{
+    width:calc(100vw - 18px);
+    margin-left:calc(50% - 50vw + 9px);
+    margin-right:auto;
+  }
+}
