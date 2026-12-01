@@ -3,7 +3,7 @@
   const $ = (s, root=document) => root.querySelector(s);
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
   const avatars = ["⭐","🌴","🍄","🐢","👑","🎮","🚢","🐬","🌺","🧩","☀️","🦊"];
-  let root, client, user, myProfile, tab="feed", activeProfile=null, isOwner=false, isModerator=false, activeBan=null;
+  let root, client, user, myProfile, tab="feed", activeProfile=null, activeProfileOwn=false, isOwner=false, isModerator=false, activeBan=null;
   const profileOnly = document.body.dataset.harborView === "profile";
 
   function mount(){
@@ -12,7 +12,7 @@
     root.id="harborSocial";
     root.className=profileOnly?"harbor-social hs-profile-only":"harbor-social";
     root.innerHTML=profileOnly
-      ? '<section class="hs-profile-experience"><header class="hs-profile-top"><a class="hs-profile-wordmark" href="index.html">✦ MP7 COMMUNITY</a><div class="hs-profile-top-center"><span class="hs-profile-top-tag">GAMECUBE ONLINE</span><span>COMMUNITY HARBOR</span></div><a class="hs-profile-back" href="harbor.html#feed">← Back to Harbor</a></header><div class="hs-profile-layout"><aside class="hs-profile-sidebar"><div class="hs-profile-sidebar-title">YOUR PLAZA <span>✦</span></div><a class="hs-profile-nav hs-nav-home" href="harbor.html#feed"><span class="hs-profile-nav-icon">🏠</span><span>Home feed</span><i>›</i></a><a class="hs-profile-nav hs-nav-friends" href="harbor.html#friends"><span class="hs-profile-nav-icon">👥</span><span>Friends</span><i>›</i></a><a class="hs-profile-nav hs-nav-search" href="harbor.html#search"><span class="hs-profile-nav-icon">🔎</span><span>Find players</span><i>›</i></a><a class="hs-profile-nav hs-nav-achievements" href="harbor.html#achievements"><span class="hs-profile-nav-icon">🏆</span><span>Achievements</span><i>›</i></a><a class="hs-profile-nav hs-nav-account active" href="profile.html"><span class="hs-profile-nav-icon">⭐</span><span>My profile</span><i>★</i></a><a id="hsProfileModerationNav" class="hs-profile-nav hs-nav-moderation" href="harbor.html#moderation" hidden><span class="hs-profile-nav-icon">🛡️</span><span>Moderation</span><i>›</i></a><div class="hs-profile-sidebar-note"><span>✦</span><b>MAKE YOURSELF AT HOME</b><small>Your corner of the Community Harbor.</small></div><div class="hs-profile-mascot" aria-hidden="true">★</div></aside><main class="hs-profile-main"><div class="hs-page" id="hsPage"><div class="hs-loading">Loading your player card…</div></div></main><aside class="hs-profile-right"><section class="hs-voyage-card"><div class="hs-voyage-heading"><span>YOUR VOYAGE</span><b>✦</b></div><div id="hsMiniProfile"></div><div class="hs-voyage-footer"><span>⚓ COMMUNITY MEMBER</span><span>ONLINE</span></div></section><section class="hs-profile-notice"><div class="hs-notice-coin">!</div><b>KEEP THE HARBOR FRIENDLY</b><p>Share your creations, cheer on other players, and keep private contact details off public posts.</p><a href="community-guidelines.html">Community Guidelines ›</a></section><div class="hs-profile-right-sticker" aria-hidden="true"><span>★</span><b>GOOD<br>GAMES!</b></div></aside></div><footer class="hs-profile-foot">COMMUNITY HARBOR <span>•</span> PLAYER CARD <span>•</span> FAN-MADE FOR THE PARTY</footer></section>'
+      ? '<section class="hs-profile-experience"><header class="hs-profile-top"><a class="hs-profile-wordmark" href="harbor.html"><span class="hs-profile-anchor">⚓</span><span><b>COMMUNITY HARBOR</b><small>THE SOCIAL DECK</small></span></a><nav class="hs-profile-top-nav" aria-label="Main site navigation"><a href="index.html#home">Home</a><a href="index.html#boards">Board Plaza</a><a href="index.html#mods">Mods</a><a href="index.html#minigames">Minigames</a><a href="index.html#community">Community</a><a class="current" href="harbor.html">Harbor</a></nav><div class="hs-profile-top-actions"><a href="harbor.html#search">⌕ Find players</a><a class="current" href="profile.html">★ My profile</a></div></header><div class="hs-profile-layout"><aside class="hs-profile-sidebar"><div class="hs-profile-sidebar-title">YOUR PLAZA <span>✦</span></div><a class="hs-profile-nav hs-nav-home" href="harbor.html#feed"><span class="hs-profile-nav-icon">🏠</span><span>Home feed</span><i>›</i></a><a class="hs-profile-nav hs-nav-friends" href="harbor.html#friends"><span class="hs-profile-nav-icon">👥</span><span>Friends</span><i>›</i></a><a class="hs-profile-nav hs-nav-search" href="harbor.html#search"><span class="hs-profile-nav-icon">🔎</span><span>Find players</span><i>›</i></a><a class="hs-profile-nav hs-nav-achievements" href="harbor.html#achievements"><span class="hs-profile-nav-icon">🏆</span><span>Achievements</span><i>›</i></a><a class="hs-profile-nav hs-nav-account active" href="profile.html"><span class="hs-profile-nav-icon">⭐</span><span>My profile</span><i>★</i></a><a id="hsProfileModerationNav" class="hs-profile-nav hs-nav-moderation" href="harbor.html#moderation" hidden><span class="hs-profile-nav-icon">🛡️</span><span>Moderation</span><i>›</i></a><div class="hs-profile-sidebar-note"><span>✦</span><b>MAKE YOURSELF AT HOME</b><small>Your corner of the Community Harbor.</small></div><div class="hs-profile-mascot" aria-hidden="true">★</div></aside><main class="hs-profile-main"><div class="hs-page" id="hsPage"><div class="hs-loading">Loading your player card…</div></div></main><aside class="hs-profile-right"><section class="hs-voyage-card"><div class="hs-voyage-heading"><span>YOUR VOYAGE</span><b>✦</b></div><div id="hsMiniProfile"></div><div class="hs-voyage-footer"><span>⚓ COMMUNITY MEMBER</span><span>ONLINE</span></div></section><section class="hs-profile-notice"><div class="hs-notice-coin">!</div><b>KEEP THE HARBOR FRIENDLY</b><p>Share your creations, cheer on other players, and keep private contact details off public posts.</p><a href="community-guidelines.html">Community Guidelines ›</a></section><div class="hs-profile-right-sticker" aria-hidden="true"><span>★</span><b>GOOD<br>GAMES!</b></div></aside></div><footer class="hs-profile-foot">COMMUNITY HARBOR <span>•</span> PLAYER CARD <span>•</span> FAN-MADE FOR THE PARTY</footer></section>'
       : '<div class="hs-shell"><header class="hs-top"><div class="hs-brand">⚓ <span>COMMUNITY HARBOR</span><small>THE SOCIAL DECK</small></div><div class="hs-top-actions"><button data-tab="search">⌕ Find players</button><a class="hs-top-link" href="profile.html">My Account</a></div></header><div class="hs-layout"><aside class="hs-sidebar"><button class="hs-nav active" data-tab="feed">🏠 <span>Home feed</span></button><button class="hs-nav" data-tab="friends">👥 <span>Friends</span></button><button class="hs-nav" data-tab="search">🔎 <span>Find players</span></button><button class="hs-nav" data-tab="achievements">🏅 <span>Achievements</span></button><a class="hs-nav" href="profile.html">⭐ <span>My Account</span></a><button class="hs-nav" id="hsModerationNav" data-tab="moderation" hidden>🛡️ <span>Moderation</span></button><div class="hs-side-note">A friendly place for creators, players, and builders.</div></aside><main class="hs-main"><div class="hs-page" id="hsPage"><div class="hs-loading">Loading your Harbor…</div></div></main><aside class="hs-right"><section class="hs-card"><div class="hs-card-kicker">YOUR VOYAGE</div><div id="hsMiniProfile"></div></section><section class="hs-card hs-guidelines"><b>Keep the Harbor friendly</b><p>Never post private contact details. Be respectful, report problems, and posts appear immediately; report anything that breaks the rules.</p><a href="community-guidelines.html">Community Guidelines ↗</a></section></aside></div></div>';
     (document.querySelector("#harborMount") || document.body).appendChild(root);
     root.addEventListener("click", handleClick);
@@ -58,10 +58,18 @@
       : '<span class="'+className+'">'+esc(profile?.avatar_emoji||"⭐")+'</span>';
   }
 
-  function renderMini(){
+  function renderMini(earnedCount=null,totalCount=null){
     const miniProfile=$("#hsMiniProfile",root);
-    if(!miniProfile) return; // The standalone My Account page has no sidebar mini-profile.
-    miniProfile.innerHTML='<div class="hs-mini">'+avatarMarkup(myProfile,"hs-avatar")+'<div><b>'+esc(myProfile.display_name)+'</b><small>@'+esc(myProfile.username)+'</small></div></div><a class="hs-mini-link" href="profile.html">View player card →</a>';
+    if(!miniProfile) return;
+    if(!profileOnly){
+      miniProfile.innerHTML='<div class="hs-mini">'+avatarMarkup(myProfile,"hs-avatar")+'<div><b>'+esc(myProfile.display_name)+'</b><small>@'+esc(myProfile.username)+'</small></div></div><a class="hs-mini-link" href="profile.html">View player card →</a>';
+      return;
+    }
+    const roleLabel=myProfile.role==="owner"?"Owner":myProfile.role==="moderator"?"Moderator":"Community member";
+    const memberSince=myProfile.created_at?new Date(myProfile.created_at).toLocaleDateString(undefined,{month:"short",year:"numeric"}):"Joined the Harbor";
+    const hasCounts=Number.isFinite(earnedCount)&&Number.isFinite(totalCount)&&totalCount>0;
+    const progress=hasCounts?Math.round(Math.min(earnedCount,totalCount)/totalCount*100):0;
+    miniProfile.innerHTML='<div class="hs-mini">'+avatarMarkup(myProfile,"hs-avatar")+'<div><b>'+esc(myProfile.display_name)+'</b><small>@'+esc(myProfile.username)+'</small></div></div><div class="hs-voyage-rank"><span>CREW STATUS</span><b>'+roleLabel+'</b></div><div class="hs-voyage-progress"><div class="hs-voyage-progress-label"><span>ACHIEVEMENTS</span><b>'+(hasCounts?earnedCount+" / "+totalCount:"—")+'</b></div><div class="hs-voyage-progress-track"><span style="width:'+progress+'%"></span></div><small>'+(hasCounts?(earnedCount===totalCount?"All Harbor achievements unlocked!":progress+"% of the trophy cabinet unlocked"):"Your Harbor milestones will appear here.")+'</small></div><div class="hs-voyage-member">MEMBER SINCE <b>'+esc(memberSince)+'</b></div><a class="hs-mini-link" href="profile.html">View player card →</a>';
   }
 
   function setTab(next){
@@ -133,9 +141,9 @@
   async function renderProfile(id,own=false){
     const {data:profile,error}=await client.from("profiles").select("*").eq("id",id).single();
     if(error) throw error;
-    activeProfile=profile;
+    activeProfile=profile; activeProfileOwn=own;
     let targetBan=null;
-    if(isOwner && !own){
+    if(isOwner&&!own){
       const banResult=await client.from("harbor_bans").select("user_id,reason,expires_at").eq("user_id",id).maybeSingle();
       if(banResult.error) throw banResult.error;
       targetBan=banResult.data;
@@ -155,14 +163,32 @@
         client.from("harbor_friend_requests").select("id,status,requester_id,recipient_id").or('and(requester_id.eq.'+user.id+',recipient_id.eq.'+id+'),and(requester_id.eq.'+id+',recipient_id.eq.'+user.id+')').maybeSingle()
       ]);
       relation='<div class="hs-profile-buttons"><button class="hs-button" data-follow="'+id+'" data-following="'+(!!follow)+'">'+(follow?'Following ✓':'＋ Follow')+'</button>'+(request?'<span class="hs-status">'+(request.status==="accepted"?"Friends ✓":request.requester_id===user.id?"Request sent":"Incoming request")+'</span>':'<button class="hs-button hs-secondary" data-friend="'+id+'">Add friend</button>')+'<button class="hs-report" data-report="'+id+'" data-report-type="profile">⚑ Report</button></div>';
-      if(request?.status==="pending" && request.recipient_id===user.id) relation=relation.replace('</div>','<button class="hs-button" data-accept="'+request.id+'">Accept request</button></div>');
+      if(request?.status==="pending"&&request.recipient_id===user.id) relation=relation.replace('</div>','<button class="hs-button" data-accept="'+request.id+'">Accept request</button></div>');
       if(isOwner) relation=relation.replace('</div>',''+(targetBan?'<button class="hs-button hs-secondary" data-unban="'+id+'">Remove ban</button>':'<button class="hs-button hs-danger" data-ban="'+id+'">Ban member</button>')+'</div>');
     }
     const awards=(earned||[]).map(a=>(allAwards||[]).find(x=>x.id===a.achievement_id)).filter(Boolean);
-    const userPosts=(posts||[]).map(p=>'<div class="hs-profile-post"><small>'+esc(p.post_kind)+' · '+new Date(p.created_at).toLocaleDateString()+(p.status==="rejected"?' · Hidden after report':'')+'</small><p>'+esc(p.body)+'</p></div>').join("")||'<p class="hs-muted">No posts yet.</p>';
+    const postIds=(posts||[]).map(p=>p.id);
+    let postReactions=[],postComments=[];
+    if(postIds.length){
+      const [rr,cr]=await Promise.all([
+        client.from("harbor_reactions").select("post_id,user_id").in("post_id",postIds),
+        client.from("harbor_comments").select("post_id").in("post_id",postIds).eq("status","approved")
+      ]);
+      if(rr.error) throw rr.error;
+      if(cr.error) throw cr.error;
+      postReactions=rr.data||[]; postComments=cr.data||[];
+    }
+    if(profileOnly&&own) renderMini(awards.length,(allAwards||[]).length);
+    const userPosts=(posts||[]).map(p=>{
+      const likes=postReactions.filter(r=>r.post_id===p.id);
+      const reacted=likes.some(r=>r.user_id===user.id);
+      const replies=postComments.filter(c=>c.post_id===p.id).length;
+      return '<article class="hs-profile-post" data-post="'+p.id+'"><div class="hs-profile-post-meta"><span>'+esc(p.post_kind)+'</span><time datetime="'+esc(p.created_at)+'">'+new Date(p.created_at).toLocaleDateString()+'</time></div><p>'+esc(p.body).replace(/\n/g,"<br>")+'</p><div class="hs-profile-post-actions"><button data-react="'+p.id+'" class="'+(reacted?'reacted':'')+'" aria-pressed="'+reacted+'">⭐ Yep! <b>'+likes.length+'</b></button><button data-comments="'+p.id+'">💬 Comments <b>'+replies+'</b></button></div></article>';
+    }).join("")||'<div class="hs-profile-empty"><span>🌊</span><b>No posts on this profile yet.</b><small>When this player shares something with the Harbor, it will appear here.</small></div>';
     const coverImage=profile.cover_url?'<img class="hs-profile-cover-image" src="'+esc(profile.cover_url)+'" alt="" loading="lazy">':'';
     const profileAvatar=profile.avatar_url?'<img class="hs-profile-avatar hs-avatar-photo" src="'+esc(profile.avatar_url)+'" alt="'+esc(profile.display_name)+'" loading="lazy">':'<span class="hs-profile-avatar">'+esc(profile.avatar_emoji||"⭐")+'</span>';
-    page('<article class="hs-profile-card hs-theme-'+esc(profile.profile_theme||"sunshine")+'"><div class="hs-profile-cover">'+coverImage+'<div class="hs-profile-cover-sticker">✦ PLAYER CARD</div></div><div class="hs-profile-body"><div class="hs-profile-title"><div class="hs-profile-identity">'+profileAvatar+'<div><h1>'+esc(profile.display_name)+'</h1><span>@'+esc(profile.username)+'</span>'+(profile.role==="owner"?'<span class="hs-owner-badge">⚓ HARBOR OWNER</span>':profile.role==="moderator"?'<span class="hs-owner-badge">🛡 MODERATOR</span>':'')+'</div></div>'+(own?'<button class="hs-button hs-secondary" data-action="edit-profile">✎ Customize player card</button>':relation)+'</div><p class="hs-bio">'+esc(profile.bio||"This creator hasn’t written a bio yet.")+'</p><div class="hs-stats"><span><b>'+ (friends||0)+'</b> friends</span><span><b>'+(followers||0)+'</b> followers</span><span><b>'+(following||0)+'</b> following</span></div><section class="hs-trophy-room"><div class="hs-section-ribbon">🏆 TROPHY ROOM</div><div class="hs-award-row">'+(awards.length?awards.map(a=>'<span class="hs-award" title="'+esc(a.description)+'">'+esc(a.icon)+' '+esc(a.title)+'</span>').join(""):'<span class="hs-muted">Your trophies will appear here as you explore the Harbor.</span>')+'</div></section><h3>Recent posts</h3>'+userPosts+'</div></article>');
+    const awardMarkup=awards.length?awards.map(a=>'<article class="hs-award hs-award-medal" title="'+esc(a.description)+'"><span class="hs-award-icon">'+esc(a.icon)+'</span><b>'+esc(a.title)+'</b></article>').join(""):'<div class="hs-profile-empty hs-award-empty"><span>🏆</span><b>No achievements unlocked yet.</b><small>Explore the Harbor and your trophies will collect here.</small></div>';
+    page('<article class="hs-profile-card hs-theme-'+esc(profile.profile_theme||"sunshine")+'"><div class="hs-profile-cover">'+coverImage+'<div class="hs-profile-cover-title"><small>PLAYER PROFILE</small><strong>'+esc(profile.display_name)+'</strong><span>✦ THE COMMUNITY HARBOR ✦</span></div><div class="hs-profile-cover-sticker">✦ PLAYER CARD</div></div><div class="hs-profile-body"><div class="hs-profile-title"><div class="hs-profile-identity">'+profileAvatar+'<div><h1>'+esc(profile.display_name)+'</h1><span>@'+esc(profile.username)+'</span>'+(profile.role==="owner"?'<span class="hs-owner-badge">⚓ HARBOR OWNER</span>':profile.role==="moderator"?'<span class="hs-owner-badge">🛡 MODERATOR</span>':'')+'</div></div>'+(own?'<button class="hs-button hs-secondary" data-action="edit-profile">✎ Customize player card</button>':relation)+'</div><p class="hs-bio">'+esc(profile.bio||"This creator hasn’t written a bio yet.")+'</p><div class="hs-stats"><span><b>'+(friends||0)+'</b> friends</span><span><b>'+(followers||0)+'</b> followers</span><span><b>'+(following||0)+'</b> following</span></div><section class="hs-trophy-room"><div class="hs-section-ribbon"><span>🏆 ACHIEVEMENTS</span><b>'+awards.length+' / '+(allAwards||[]).length+' UNLOCKED</b></div><div class="hs-award-row">'+awardMarkup+'</div></section><section class="hs-profile-activity"><div class="hs-profile-activity-heading"><h3>Recent posts</h3><span>'+(posts||[]).length+' SHARED</span></div><div class="hs-profile-post-list">'+userPosts+'</div></section></div></article>');
   }
 
   function renderSearch(){
@@ -190,11 +216,12 @@
     page('<div class="hs-heading"><div><div class="hs-kicker">YOUR TROPHY CABINET</div><h1>Achievements</h1><p>Little milestones from your time around the Harbor.</p></div></div><div class="hs-achievements">'+(all||[]).map(a=>'<article class="hs-achievement '+(have.has(a.id)?"earned":"locked")+'"><span>'+esc(a.icon)+'</span><div><b>'+esc(a.title)+'</b><p>'+esc(a.description)+'</p><small>'+(have.has(a.id)?"Unlocked":"Not unlocked yet")+'</small></div></article>').join("")+'</div>');
   }
 
-  async function showComments(postId){
+  async function showComments(postId,returnToProfile=false){
     const {data:comments,error}=await client.from("harbor_comments").select("id,author_id,body,created_at,author:profiles!harbor_comments_author_id_fkey(username,display_name,avatar_emoji,avatar_url)").eq("post_id",postId).eq("status","approved").order("created_at");
     if(error) throw error;
     const html=(comments||[]).map(c=>'<div class="hs-comment">'+avatarMarkup(c.author,"hs-avatar")+'<div><b>'+esc(c.author?.display_name||"Crew member")+'</b><small>@'+esc(c.author?.username||"crew")+'</small><p>'+esc(c.body)+'</p></div><button class="hs-report" data-report="'+c.id+'" data-report-type="comment" aria-label="Report comment">⚑</button></div>').join("")||'<p class="hs-muted">No comments yet.</p>';
-    page('<button class="hs-back" data-tab="feed">← Back to feed</button><h1>Post conversation</h1>'+html+'<form class="hs-comment-form" data-form="comment" data-post-id="'+postId+'"><textarea name="body" maxlength="240" required placeholder="Add a friendly comment…"></textarea><button class="hs-button">Submit comment</button><p class="hs-muted">Comments appear right away. Report anything that breaks the rules.</p><p class="hs-feedback"></p></form>');
+    const back=returnToProfile?'<button class="hs-back" data-action="back-profile">← Back to player card</button>':'<button class="hs-back" data-tab="feed">← Back to feed</button>';
+    page(back+'<h1>Post conversation</h1>'+html+'<form class="hs-comment-form" data-form="comment" data-post-id="'+postId+'"><textarea name="body" maxlength="240" required placeholder="Add a friendly comment…"></textarea><button class="hs-button">Submit comment</button><p class="hs-muted">Comments appear right away. Report anything that breaks the rules.</p><p class="hs-feedback"></p></form>');
   }
 
   async function handleSubmit(event){
@@ -267,6 +294,7 @@
     if(target.dataset.profile) { await renderProfile(target.dataset.profile,false).catch(showError); return; }
     if(target.dataset.action==="refresh") return load().catch(showError);
     if(target.dataset.action==="edit-profile") return renderEditProfile();
+    if(target.dataset.action==="back-profile") return renderProfile(activeProfile?.id||user.id,activeProfileOwn).catch(showError);
     if(target.dataset.action==="sign-in") { document.querySelector("#signInBtn")?.click(); return; }
 
     if(target.dataset.action==="signout") {
@@ -312,9 +340,10 @@
       const query=client.from("harbor_reactions").delete().eq("post_id",postId).eq("user_id",user.id);
       const result=exists?await query:await client.from("harbor_reactions").insert({post_id:postId,user_id:user.id});
       if(result.error) return showError(result.error);
+      if(profileOnly && activeProfile) return renderProfile(activeProfile.id,activeProfileOwn).catch(showError);
       await renderFeed();return;
     }
-    if(target.dataset.comments) return showComments(target.dataset.comments).catch(showError);
+    if(target.dataset.comments) return showComments(target.dataset.comments,profileOnly).catch(showError);
     if(target.dataset.follow){
       const id=target.dataset.follow;
       const result=target.dataset.following==="true"
