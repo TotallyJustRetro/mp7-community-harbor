@@ -208,7 +208,72 @@
     const coverImage=profile.cover_url?'<img class="hs-profile-cover-image" src="'+esc(profile.cover_url)+'" alt="" loading="lazy">':'<img class="hs-profile-cover-image" src="assets/profile/harbor-board-banner.svg" alt="" loading="lazy">';
     const profileAvatar=profile.avatar_url?'<img class="hs-profile-avatar hs-avatar-photo" src="'+esc(profile.avatar_url)+'" alt="'+esc(profile.display_name)+'" loading="lazy">':'<span class="hs-profile-avatar">'+esc(profile.avatar_emoji||"⭐")+'</span>';
     const framedAvatar='<span class="hs-profile-avatar-frame"><span class="hs-frame-star" aria-hidden="true">✦</span>'+profileAvatar+'</span>';
-    page('<article class="hs-profile-card hs-theme-'+esc(profile.profile_theme||"sunshine")+'"><div class="hs-profile-cover">'+coverImage+'<div class="hs-profile-cover-title"><small>PLAYER PROFILE</small><strong>'+esc(profile.display_name)+'</strong><span>✦ THE COMMUNITY HARBOR ✦</span></div><div class="hs-profile-cover-sticker"><svg viewBox="0 0 96 76" aria-hidden="true"><use href="assets/profile/harbor-ui.svg#nav-profile"></use></svg> PLAYER CARD</div></div><div class="hs-profile-body"><div class="hs-profile-title"><div class="hs-profile-identity">'+framedAvatar+'<div><h1>'+esc(profile.display_name)+'</h1><span>@'+esc(profile.username)+'</span>'+(profile.role==="owner"?'<span class="hs-owner-badge">⚓ HARBOR OWNER</span>':profile.role==="moderator"?'<span class="hs-owner-badge">🛡 MODERATOR</span>':'')+'</div></div>'+(own?'<button class="hs-button hs-secondary" data-action="edit-profile">✎ Customize player card</button>':relation)+'</div><p class="hs-bio">'+esc(profile.bio||"This creator hasn’t written a bio yet.")+'</p><div class="hs-stats"><span><svg viewBox="0 0 96 76" aria-hidden="true"><use href="assets/profile/harbor-ui.svg#nav-friends"></use></svg><b>'+(friends||0)+'</b> Friends</span><span><svg viewBox="0 0 80 80" aria-hidden="true"><use href="assets/profile/harbor-ui.svg#medal-star"></use></svg><b>'+(followers||0)+'</b> Followers</span><span><svg viewBox="0 0 80 80" aria-hidden="true"><use href="assets/profile/harbor-ui.svg#medal-chat"></use></svg><b>'+(following||0)+'</b> Following</span></div><section class="hs-trophy-room"><div class="hs-section-ribbon"><span><svg viewBox="0 0 96 76" aria-hidden="true"><use href="assets/profile/harbor-ui.svg#nav-achievements"></use></svg> ACHIEVEMENTS</span><b>'+awards.length+' / '+(allAwards||[]).length+' UNLOCKED</b></div><div class="hs-award-row">'+awardMarkup+'</div></section><section class="hs-profile-activity"><div class="hs-profile-activity-heading"><h3><svg viewBox="0 0 100 86" aria-hidden="true"><use href="assets/profile/harbor-ui.svg#post-showcase"></use></svg> Recent Posts</h3><span>'+(posts||[]).length+' SHARED</span></div><div class="hs-profile-post-list">'+userPosts+'</div></section></div></article>');
+
+    const passHashInput=String(profile.id||profile.username||"harbor");
+    let passHash=2166136261;
+    for(let passIndex=0;passIndex<passHashInput.length;passIndex++){passHash^=passHashInput.charCodeAt(passIndex);passHash=Math.imul(passHash,16777619);}
+    const passCode="HBR-"+(passHash>>>0).toString(36).toUpperCase().padStart(7,"0");
+    const passRole=profile.role==="owner"?"HARBOR CAPTAIN":profile.role==="moderator"?"HARBOR MODERATOR":"HARBOR CREW";
+    const passMemberSince=profile.created_at?new Date(profile.created_at).toLocaleDateString(undefined,{month:"long",year:"numeric"}):"A Harbor original";
+    const passAvatar=profile.avatar_url?'<img class="hs-pass-avatar-img" src="'+esc(profile.avatar_url)+'" alt="" loading="lazy">':'<span class="hs-pass-avatar-emoji">'+esc(profile.avatar_emoji||"⭐")+'</span>';
+    const passMedals=awards.slice(0,3).map((a,index)=>'<span class="hs-pass-medal" title="'+esc(a.title)+'"><svg viewBox="0 0 80 80" aria-hidden="true"><use href="assets/profile/harbor-ui.svg#'+medalFor(a,index)+'"></use></svg><b>'+esc(a.title)+'</b></span>').join("")||'<span class="hs-pass-no-medals">Your first medal is waiting aboard.</span>';
+    const passMarkup=`
+      <section class="hs-pass-deck" aria-label="Harbor Pass">
+        <div class="hs-pass-deck-heading">
+          <div><span class="hs-pass-kicker">YOUR COMMUNITY IDENTIFICATION</span><h2>Harbor Pass</h2></div>
+          <span class="hs-pass-deck-hint"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="assets/profile/harbor-ui.svg#anchor-mark"></use></svg> FLIP TO EXPLORE</span>
+        </div>
+        <div class="hs-pass-card-stage">
+          <article class="hs-pass-card" id="hsHarborPassCard" data-pass-code="${esc(passCode)}" data-pass-flipped="false" aria-label="Interactive Harbor Pass for ${esc(profile.display_name)}">
+            <div class="hs-pass-card-inner">
+              <section class="hs-pass-face hs-pass-front" aria-hidden="false">
+                <div class="hs-pass-front-pattern" aria-hidden="true"></div>
+                <div class="hs-pass-front-header">
+                  <span class="hs-pass-brand"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="assets/profile/harbor-ui.svg#anchor-mark"></use></svg><span><b>COMMUNITY HARBOR</b><small>PLAYER IDENTIFICATION</small></span></span>
+                  <span class="hs-pass-ship-label">S.S. PARTY <small>CREW &amp; GUEST PASS</small></span>
+                </div>
+                <div class="hs-pass-front-main">
+                  <div class="hs-pass-avatar-frame">${passAvatar}<span class="hs-pass-avatar-corner" aria-hidden="true">✦</span></div>
+                  <div class="hs-pass-nameplate">
+                    <small>PASSENGER NAME</small>
+                    <strong>${esc(profile.display_name)}</strong>
+                    <span>@${esc(profile.username)}</span>
+                    <b class="hs-pass-role">${esc(passRole)}</b>
+                  </div>
+                  <img class="hs-pass-crest" src="assets/profile/harbor-pass-crest.svg" alt="" aria-hidden="true">
+                </div>
+                <div class="hs-pass-front-footer">
+                  <div class="hs-pass-number"><small>PASS NUMBER</small><b>${esc(passCode)}</b></div>
+                  <div class="hs-pass-barcode" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="hs-pass-all-aboard"><b>ALL ABOARD!</b><small>THE COMMUNITY HARBOR</small></div>
+                </div>
+                <button class="hs-pass-stamp" type="button" data-pass-stamp aria-pressed="false" aria-label="Celebrate your Harbor crew badge"><svg viewBox="0 0 80 80" aria-hidden="true"><use href="assets/profile/harbor-ui.svg#medal-ship"></use></svg><span>HARBOR<br>CREW</span></button>
+              </section>
+              <section class="hs-pass-face hs-pass-back" aria-hidden="true" inert>
+                <div class="hs-pass-back-top"><span><small>COMMUNITY HARBOR</small><b>MEMBER MANIFEST</b></span><img src="assets/profile/harbor-pass-crest.svg" alt="" aria-hidden="true"></div>
+                <div class="hs-pass-stat-grid">
+                  <div><small>FRIENDS</small><b>${Number(friends)||0}</b></div>
+                  <div><small>FOLLOWERS</small><b>${Number(followers)||0}</b></div>
+                  <div><small>POSTS SHARED</small><b>${(posts||[]).length}</b></div>
+                  <div><small>MEDALS EARNED</small><b>${awards.length}</b></div>
+                </div>
+                <div class="hs-pass-back-lower">
+                  <div class="hs-pass-member-since"><small>SAILED INTO THE HARBOR</small><b>${esc(passMemberSince)}</b><span>${esc(passRole)}</span></div>
+                  <div class="hs-pass-earned-medals"><small>RECENTLY EARNED</small><div>${passMedals}</div></div>
+                </div>
+                <div class="hs-pass-back-footer"><span>PASS CODE · ${esc(passCode)}</span><span>COMMUNITY IDENTITY ONLY · NOT A LOGIN KEY</span></div>
+              </section>
+            </div>
+          </article>
+        </div>
+        <div class="hs-pass-controls">
+          <button class="hs-pass-action hs-pass-flip-button" type="button" data-pass-flip aria-controls="hsHarborPassCard" aria-pressed="false">Flip for member details <span aria-hidden="true">↻</span></button>
+          <button class="hs-pass-action hs-pass-copy-button" type="button" data-pass-copy-code>Copy pass code <span aria-hidden="true">▣</span></button>
+          <span class="hs-pass-status" data-pass-status role="status" aria-live="polite">Your pass is ready for boarding.</span>
+        </div>
+        <p class="hs-pass-caption">A little piece of your Harbor identity. Your pass displays public profile details and does not unlock accounts or private areas.</p>
+      </section>`;
+    page('<article class="hs-profile-card hs-theme-'+esc(profile.profile_theme||"sunshine")+'"><div class="hs-profile-cover">'+coverImage+'<div class="hs-profile-cover-title"><small>PLAYER PROFILE</small><strong>'+esc(profile.display_name)+'</strong><span>✦ THE COMMUNITY HARBOR ✦</span></div><div class="hs-profile-cover-sticker"><svg viewBox="0 0 96 76" aria-hidden="true"><use href="assets/profile/harbor-ui.svg#nav-profile"></use></svg> PLAYER CARD</div></div><div class="hs-profile-body"><div class="hs-profile-title"><div class="hs-profile-identity">'+framedAvatar+'<div><h1>'+esc(profile.display_name)+'</h1><span>@'+esc(profile.username)+'</span>'+(profile.role==="owner"?'<span class="hs-owner-badge">⚓ HARBOR OWNER</span>':profile.role==="moderator"?'<span class="hs-owner-badge">🛡 MODERATOR</span>':'')+'</div></div>'+(own?'<button class="hs-button hs-secondary" data-action="edit-profile">✎ Customize player card</button>':relation)+'</div><p class="hs-bio">'+esc(profile.bio||"This creator hasn’t written a bio yet.")+'</p><div class="hs-stats"><span><svg viewBox="0 0 96 76" aria-hidden="true"><use href="assets/profile/harbor-ui.svg#nav-friends"></use></svg><b>'+(friends||0)+'</b> Friends</span><span><svg viewBox="0 0 80 80" aria-hidden="true"><use href="assets/profile/harbor-ui.svg#medal-star"></use></svg><b>'+(followers||0)+'</b> Followers</span><span><svg viewBox="0 0 80 80" aria-hidden="true"><use href="assets/profile/harbor-ui.svg#medal-chat"></use></svg><b>'+(following||0)+'</b> Following</span></div>'+passMarkup+'<section class="hs-trophy-room"><div class="hs-section-ribbon"><span><svg viewBox="0 0 96 76" aria-hidden="true"><use href="assets/profile/harbor-ui.svg#nav-achievements"></use></svg> ACHIEVEMENTS</span><b>'+awards.length+' / '+(allAwards||[]).length+' UNLOCKED</b></div><div class="hs-award-row">'+awardMarkup+'</div></section><section class="hs-profile-activity"><div class="hs-profile-activity-heading"><h3><svg viewBox="0 0 100 86" aria-hidden="true"><use href="assets/profile/harbor-ui.svg#post-showcase"></use></svg> Recent Posts</h3><span>'+(posts||[]).length+' SHARED</span></div><div class="hs-profile-post-list">'+userPosts+'</div></section></div></article>');
   }
 
   function renderSearch(){
