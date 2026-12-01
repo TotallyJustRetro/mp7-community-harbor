@@ -645,3 +645,22 @@ body.homepage .hero-art{min-height:372px}
 @media(max-width:760px){
   body.homepage .hero{grid-template-columns:1fr;min-height:0}
 }
+
+/* Keep both Board Maker actions together after Publish leaves the shared header. */
+body.homepage .maker-actions{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:11px;
+  margin-top:14px;
+}
+body.homepage .maker-actions .btn-outline{
+  border:2px solid rgba(255,255,255,.78);
+  color:#fff;
+  background:rgba(255,255,255,.1);
+  box-shadow:0 3px 0 rgba(0,0,0,.18);
+}
+@media(max-width:560px){
+  body.homepage .maker-actions{gap:9px}
+  body.homepage .maker-actions .btn{font-size:9px;padding:10px 12px}
+}
