@@ -313,6 +313,11 @@
     });
   }
 
+  window.addEventListener("harbor:account-settings", () => {
+    if (!currentUser) return showWelcome();
+    showAccount().catch(error => setView("Account unavailable", "⚠", "<p>" + escapeHtml(friendlyError(error)) + "</p>"));
+  });
+
   const closeButton = $auth("#modalClose");
   if (closeButton) closeButton.addEventListener("click", () => { modal.hidden = true; modalActions.hidden = false; });
   const okayButton = $auth("#modalOkay");
