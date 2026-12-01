@@ -1,27 +1,20 @@
 # Harbor owner and moderation setup
 
-Run this migration only after supabase/schema.sql and supabase/social-schema.sql have both succeeded.
+This setup assumes `supabase/schema.sql` and `supabase/social-schema.sql` have both succeeded.
 
-## 1. Run the owner moderation migration
+## 1. Install the owner moderation schema
 
-Open Supabase SQL Editor and run the complete file supabase/owner-moderation.sql.
+Open Supabase SQL Editor and run the complete file `supabase/owner-moderation.sql`.
 
-It adds:
-- A role field on profiles: member, moderator, or owner.
-- An owner-only moderation queue for pending posts and comments.
-- Owner-only report review.
-- A harbor_bans table that blocks banned accounts from posting, commenting, reacting, following, sending/responding to friend requests, and reporting.
-- Database policies that prevent non-owners from reading the global queue or changing moderation status.
-
-Bans are community suspensions, not deletion of Supabase Auth accounts. A banned user can still sign in to view the suspension notice and account settings. For a full authentication lockout, a trusted project administrator must separately use Supabase Authentication -> Users controls.
+This creates the owner role and the ban system. It also provides the report review fields and owner permissions used by the moderation desk.
 
 ## 2. Make your own account the owner
 
 Do this from the Supabase dashboard as the project owner:
 
-1. Open Authentication -> Users.
+1. Open **Authentication → Users**.
 2. Find the account you personally control.
-3. Copy its User UID (the UUID), not the email address.
+3. Copy its **User UID**, not the email address.
 4. In SQL Editor, run this query after replacing the placeholder with that UUID:
 
 ~~~sql
@@ -30,27 +23,56 @@ set role = 'owner'
 where id = 'PASTE-YOUR-USER-UUID-HERE'::uuid;
 ~~~
 
-5. Confirm the query reports UPDATE 1.
-6. Sign out of Community Harbor and sign back in, or refresh after signing in, so the site reloads the updated profile role.
+5. Confirm the query reports `UPDATE 1`.
+6. Sign out and back in, or refresh after signing in, so the website reloads the profile role.
 
-The owner role is not editable through the website profile editor. Never share your UID, password, verification link, or secret key publicly.
+The owner role cannot be changed through the website. Never share your UID, password, verification link, or secret key publicly.
 
-## 3. Owner control room
+## 3. Install the social upgrade
 
-When the owner account opens the signed-in Community Harbor, a Moderation tab appears. It shows pending posts, pending comments, and open reports. Owners can approve/reject posts and comments, resolve/dismiss reports, and ban/unban members.
+After the owner role is assigned, run the full file `supabase/community-upgrade.sql` in SQL Editor.
 
-Only owner accounts can see the moderation tab. Supabase Row Level Security independently enforces those permissions, so manually changing browser code does not grant moderation access.
+This migration:
+- Adds custom avatar and profile-background URL fields.
+- Creates the public `harbor-profile-media` Storage bucket. Images in this bucket are publicly viewable because they are shown on public player cards.
+- Restricts upload and delete operations to the signed-in member's own folder.
+- Changes posts and comments to publish immediately instead of waiting for manual approval.
+- Adds the `moderator` role and permissions to inspect reports and hide reported posts/comments.
+- Adds report rate limits and duplicate-report protection.
 
-## 4. What a Harbor ban does
+Run this migration once, after the three earlier schemas. It is designed to be re-runnable and preserves accounts and community content.
 
-A Harbor ban blocks new posts, comments, reactions, follows, friend requests, and reports. It does not erase a person's account or existing content. You can remove the ban from their profile or the moderation panel. Use a clear, factual reason; do not put private details in the reason field.
+## 4. Appoint trusted moderators
 
-If a serious issue requires preventing someone from signing in at all, the project administrator must use Supabase Auth's user-management controls. Do not try to disable accounts by editing the public profile table.
+Only the owner should appoint moderators. Find the intended person's Auth User UID in **Authentication → Users**, then run:
 
-## 5. Launch safeguards
+~~~sql
+update public.profiles
+set role = 'moderator'
+where id = 'AUTH-USER-UUID-HERE'::uuid;
+~~~
 
-Keep this as supervised testing. Before inviting people broadly:
-- Have a trusted adult review provider age requirements and terms, the privacy notice, moderation coverage, reports, and the account-deletion process.
-- Decide how users can appeal moderation decisions.
-- Keep private messages and image uploads disabled until there is a safe reporting/moderation process.
+Use a real trusted person who understands the community rules and can handle reports consistently. You can add more than one moderator; the owner does not have to review every report alone.
+
+To remove moderator permissions, set their role back to `member`. Do not make ordinary members moderators.
+
+## 5. The report desk
+
+The Harbor feed is for ordinary posts and comments; **My Account** is a separate player-card page. Posts and comments appear immediately.
+
+A member can report a post, comment, or profile. Reports arrive in the private **Reported content** desk. A moderator can inspect the reported item, hide a post or comment that breaks the rules, and mark or dismiss the report. Only the owner can ban or unban members.
+
+This is report-based moderation, not an automatic guarantee that all content is safe. Keep the site in supervised testing until multiple trusted moderators, a clear appeal process, and a monitored contact route are in place.
+
+## 6. What a Harbor ban does
+
+A Harbor ban blocks new posts, comments, reactions, follows, friend requests, and reports. It does not erase a person's account or existing content, and does not prevent Supabase sign-in. Only the owner can add or remove Harbor bans. For a full authentication lockout, an authorized project administrator must separately use Supabase Authentication → Users controls.
+
+## 7. Launch safeguards
+
+Before inviting a wider community:
+- Have a trusted adult review the providers' current age requirements and terms, the privacy notice, and the account-deletion process.
+- Arrange more than one trusted moderator and publish an appeal/contact process.
+- Explain clearly that profiles, posts, comments, profile pictures, and profile backgrounds are public.
+- Decide how long reports are retained and how account deletion also removes profile images.
 - Never expose the service-role key, database password, SMTP credentials, or another secret in website code.
