@@ -78,8 +78,6 @@
     const card = button.closest(".mod-card");
     openModal(card.querySelector("h3").textContent, card.querySelector("p").textContent+" This is a showcase entry, not a downloadable mod.", "⚙");
   }));
-  $("#signInBtn").addEventListener("click", () => openModal("Sign-in is coming later",
-    "The current site is a public static preview. Account registration will be enabled only after the authentication, privacy, and moderation setup is reviewed.","⚓"));
   $("#publishBtn").addEventListener("click", () => openModal("Publishing is in development",
     "The planned flow will let creators submit board packages for review. Uploads are not enabled in this preview, and no files are being sent anywhere.","＋"));
   $("#makerInfoBtn").addEventListener("click", () => openModal("Board Maker roadmap",
