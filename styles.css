@@ -2403,3 +2403,234 @@ img.hs-profile-avatar{object-fit:cover}
   }
   .hs-profile-only .hs-profile-identity h1 { font-size: 22px; }
 }
+
+
+/* Shared, compact Mario Party-style header used on Home, Harbor, and My Account. */
+.top-ribbon{
+  position:relative;
+  height:29px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 10px;
+  overflow:hidden;
+  background:repeating-linear-gradient(90deg,#eed49d 0 36px,#d88b63 36px 55px,#83b4a0 55px 89px,#f1dfb2 89px 123px);
+  color:transparent;
+  font-size:0;
+  letter-spacing:0;
+}
+.top-ribbon:before{
+  content:"FAN-MADE COMMUNITY HUB  •  NOT AFFILIATED WITH NINTENDO";
+  display:block;
+  padding:5px 34px 6px;
+  border-radius:0 0 12px 12px;
+  background:#092c49;
+  box-shadow:0 3px 0 rgba(67,35,22,.28);
+  color:#fff3d0;
+  font-size:9px;
+  line-height:1;
+  font-weight:1000;
+  letter-spacing:1.15px;
+  white-space:nowrap;
+}
+.top-ribbon .sparkle,.top-ribbon .ribbon-dot{display:none}
+.dock-header.site-header{
+  position:relative;
+  z-index:30;
+  height:73px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  padding:0 max(18px,calc((100% - 1110px)/2));
+  background:linear-gradient(180deg,#fffdf2,#fff4d6);
+  border-bottom:5px solid #9a6239;
+  box-shadow:0 3px 0 #f2c95f,0 6px 12px rgba(48,24,13,.15);
+  backdrop-filter:none;
+}
+.dock-header .dock-brand{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex:0 0 218px;
+  min-width:0;
+}
+.dock-header .dock-brand-mark{
+  width:54px;height:54px;
+  display:grid;
+  place-items:center;
+  overflow:visible;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  transform:rotate(-4deg);
+}
+.dock-header .dock-brand-mark svg{width:54px;height:54px;filter:drop-shadow(0 3px 0 rgba(90,51,27,.32))}
+.dock-header .dock-brand-copy{line-height:.95}
+.dock-header .dock-brand-copy strong{
+  color:#142c43;
+  font:1000 23px/1 "Baloo 2",sans-serif;
+  letter-spacing:-.7px;
+  text-shadow:0 1px #fff;
+  white-space:nowrap;
+}
+.dock-header .dock-brand-copy strong em{color:#e9634e;font-style:normal}
+.dock-header .dock-brand-copy small{
+  margin-top:4px;
+  color:#684b34;
+  font-size:8px;
+  font-weight:1000;
+  letter-spacing:1.5px;
+  white-space:nowrap;
+}
+.dock-header .dock-main-nav{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  flex:1 1 auto;
+  min-width:0;
+  margin:0;
+}
+.dock-header .dock-nav-btn{
+  position:relative;
+  display:grid;
+  place-items:center;
+  flex:0 0 43px;
+  width:43px;height:43px;
+  padding:0;
+  border:3px solid #fff;
+  border-radius:15px;
+  background:linear-gradient(180deg,#baa7ed,#775cb8);
+  box-shadow:0 3px 0 #493878,0 5px 0 rgba(79,48,32,.15);
+  color:#fff;
+  transition:transform .15s ease,filter .15s ease;
+}
+.dock-header .dock-nav-btn:nth-child(2){background:linear-gradient(180deg,#f7a4d2,#d55e9c);box-shadow:0 3px 0 #99436e,0 5px 0 rgba(79,48,32,.15)}
+.dock-header .dock-nav-btn:nth-child(3){background:linear-gradient(180deg,#b5a1ec,#7762b8);box-shadow:0 3px 0 #4c3c7e,0 5px 0 rgba(79,48,32,.15)}
+.dock-header .dock-nav-btn:nth-child(4){background:linear-gradient(180deg,#94d1fa,#408dc9);box-shadow:0 3px 0 #285a8c,0 5px 0 rgba(79,48,32,.15)}
+.dock-header .dock-nav-btn:nth-child(5){background:linear-gradient(180deg,#b8a4ec,#8363c1);box-shadow:0 3px 0 #4c397d,0 5px 0 rgba(79,48,32,.15)}
+.dock-header .dock-nav-btn:nth-child(6){background:linear-gradient(180deg,#c9b3fa,#8c70ce);box-shadow:0 3px 0 #55428a,0 5px 0 rgba(79,48,32,.15)}
+.dock-header .dock-nav-btn:nth-child(7){background:linear-gradient(180deg,#b2e3bb,#56ad78);box-shadow:0 3px 0 #347c50,0 5px 0 rgba(79,48,32,.15)}
+.dock-header .dock-nav-btn svg{width:24px;height:24px;filter:drop-shadow(0 1px rgba(0,0,0,.16))}
+.dock-header .dock-nav-btn:hover{transform:translateY(-3px);filter:brightness(1.07)}
+.dock-header .dock-nav-btn.active{outline:3px solid #ffd65d;outline-offset:2px;transform:translateY(-2px)}
+.dock-header .dock-nav-btn span{
+  position:absolute;
+  left:50%;top:calc(100% + 7px);
+  z-index:40;
+  padding:5px 8px;
+  border:1px solid #fff0c8;
+  border-radius:7px;
+  background:#092d49;
+  color:#fff4d8;
+  font-size:9px;
+  font-weight:900;
+  white-space:nowrap;
+  opacity:0;
+  pointer-events:none;
+  transform:translate(-50%,-3px);
+  transition:opacity .12s ease,transform .12s ease;
+}
+.dock-header .dock-nav-btn:hover span,.dock-header .dock-nav-btn:focus-visible span{opacity:1;transform:translate(-50%,0)}
+.dock-header .dock-header-actions{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:10px;
+  flex:0 0 auto;
+}
+.dock-header .dock-cube-link{
+  display:grid;
+  place-items:center;
+  width:40px;height:40px;
+  border:3px solid #fff;
+  border-radius:13px;
+  background:linear-gradient(180deg,#b4a4ec,#6854ad);
+  box-shadow:0 3px 0 #453675;
+}
+.dock-header .dock-cube-link svg{width:31px;height:31px}
+.dock-header .dock-publish{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:41px;
+  padding:0 13px;
+  border:3px solid #fff;
+  border-radius:12px;
+  background:linear-gradient(180deg,#ffe883,#ffbf32);
+  box-shadow:0 4px 0 #aa7424,0 6px 0 rgba(79,48,32,.14);
+  color:#604319;
+  font-size:10px;
+  font-weight:1000;
+  letter-spacing:.8px;
+  white-space:nowrap;
+}
+.dock-header .dock-publish svg{width:22px;height:22px;flex:0 0 22px}
+.dock-header .dock-publish:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.dock-header .dock-signin{
+  display:grid;
+  place-items:center;
+  width:42px;height:42px;
+  padding:0;
+  border:3px solid #fff;
+  border-radius:13px;
+  background:linear-gradient(180deg,#c3ecc9,#6eb78b);
+  box-shadow:0 3px 0 #36734d;
+}
+.dock-header .dock-signin svg{width:30px;height:30px}
+.dock-header .mobile-menu{display:none}
+@media(max-width:1120px){
+  .dock-header.site-header{gap:10px;padding:0 15px}
+  .dock-header .dock-brand{flex-basis:185px}
+  .dock-header .dock-brand-copy strong{font-size:20px}
+  .dock-header .dock-main-nav{gap:8px}
+  .dock-header .dock-nav-btn{flex-basis:39px;width:39px;height:39px}
+  .dock-header .dock-header-actions{gap:7px}
+  .dock-header .dock-publish{padding:0 9px}
+}
+@media(max-width:900px){
+  .dock-header.site-header{height:68px}
+  .dock-header .mobile-menu{
+    display:grid;
+    place-items:center;
+    flex:0 0 42px;
+    width:42px;height:42px;
+    border:3px solid white;
+    border-radius:12px;
+    background:linear-gradient(180deg,#ffdf78,#eda936);
+    box-shadow:0 3px 0 #a56e2b;
+    color:#5c3d20;
+    font-size:21px;
+  }
+  .dock-header .dock-main-nav{
+    display:none;
+    position:absolute;
+    top:calc(100% + 5px);
+    left:10px;right:10px;
+    z-index:50;
+    padding:14px;
+    flex-wrap:wrap;
+    justify-content:center;
+    border:4px solid #fff;
+    border-radius:16px;
+    background:#fff5d9;
+    box-shadow:0 5px 0 #95603a,0 10px 20px rgba(0,0,0,.2);
+  }
+  .dock-header .dock-main-nav.open{display:flex}
+}
+@media(max-width:560px){
+  .top-ribbon:before{font-size:8px;padding-inline:13px;letter-spacing:.6px}
+  .dock-header.site-header{height:62px;padding:0 9px;gap:7px}
+  .dock-header .dock-brand{flex:1 1 auto;gap:4px}
+  .dock-header .dock-brand-mark,.dock-header .dock-brand-mark svg{width:43px;height:43px}
+  .dock-header .dock-brand-copy strong{font-size:17px}
+  .dock-header .dock-brand-copy small{font-size:6px;letter-spacing:1.1px}
+  .dock-header .dock-cube-link{display:none}
+  .dock-header .dock-header-actions{gap:6px}
+  .dock-header .dock-publish{min-height:36px;padding:0 7px;font-size:8px}
+  .dock-header .dock-publish svg{width:18px;height:18px}
+  .dock-header .dock-signin{width:36px;height:36px}
+  .dock-header .dock-signin svg{width:25px;height:25px}
+}
