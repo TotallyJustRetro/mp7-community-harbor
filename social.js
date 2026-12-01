@@ -3,7 +3,7 @@
   const $ = (s, root=document) => root.querySelector(s);
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
   const avatars = ["⭐","🌴","🍄","🐢","👑","🎮","🚢","🐬","🌺","🧩","☀️","🦊"];
-  let root, client, user, myProfile, tab="feed", activeProfile=null, isOwner=false, activeBan=null;
+  let root, client, user, myProfile, tab="feed", activeProfile=null, isOwner=false, isModerator=false, activeBan=null;
   const profileOnly = document.body.dataset.harborView === "profile";
 
   function mount(){
@@ -33,15 +33,16 @@
     if(error) throw error;
     myProfile=data;
     isOwner=myProfile.role==="owner";
+    isModerator=isOwner || myProfile.role==="moderator";
     const {data:ban,error:banError}=await client.from("harbor_bans").select("reason,expires_at,created_at").eq("user_id",user.id).maybeSingle();
     if(banError) throw banError;
     activeBan=ban && (!ban.expires_at || new Date(ban.expires_at).getTime()>Date.now()) ? ban : null;
     if(activeBan) { renderSuspended(); return; }
     if(profileOnly){ await renderProfile(user.id,true); return; }
     const moderationNav=$("#hsModerationNav",root);
-    if(moderationNav) moderationNav.hidden=!isOwner;
+    if(moderationNav) moderationNav.hidden=!isModerator;
     renderMini();
-    if(tab==="moderation" && isOwner) await renderModeration();
+    if(tab==="moderation" && isModerator) await renderModeration();
     else if(tab==="feed") await renderFeed();
     else if(tab==="profile") await renderProfile(user.id,true);
     else if(tab==="search") renderSearch();
@@ -54,7 +55,7 @@
   }
 
   function setTab(next){
-    if(next==="moderation" && !isOwner) return;
+    if(next==="moderation" && !isModerator) return;
     tab=next;
     if(window.location.hash!=="#"+next) window.history.replaceState(null,"","#"+next);
     root.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===next));
@@ -67,21 +68,39 @@
   }
 
   async function renderModeration(){
-    if(!isOwner) throw new Error("Owner access is required to view moderation.");
-    page('<div class="hs-heading"><div><div class="hs-kicker">OWNER CONTROL ROOM</div><h1>Moderation desk</h1><p>This private queue is visible only to the Harbor owner.</p></div><span class="hs-pill">🛡 OWNER</span></div><div class="hs-moderation-grid"><section class="hs-mod-section"><h2>📝 Pending posts</h2><div id="hsPendingPosts" class="hs-mod-list">Loading…</div></section><section class="hs-mod-section"><h2>💬 Pending comments</h2><div id="hsPendingComments" class="hs-mod-list">Loading…</div></section><section class="hs-mod-section hs-mod-reports"><h2>⚑ Open reports</h2><div id="hsOpenReports" class="hs-mod-list">Loading…</div></section></div>');
-    const [postsResult,commentsResult,reportsResult]=await Promise.all([
-      client.from("harbor_posts").select("id,author_id,body,post_kind,created_at,author:profiles!harbor_posts_author_id_fkey(username,display_name,avatar_emoji)").eq("status","pending").order("created_at",{ascending:true}).limit(50),
-      client.from("harbor_comments").select("id,post_id,author_id,body,created_at,author:profiles!harbor_comments_author_id_fkey(username,display_name,avatar_emoji)").eq("status","pending").order("created_at",{ascending:true}).limit(50),
-      client.from("harbor_reports").select("id,reporter_id,target_type,target_id,reason,details,created_at,review_status,reporter:profiles!harbor_reports_reporter_id_fkey(username,display_name)").eq("review_status","open").order("created_at",{ascending:true}).limit(50)
-    ]);
-    if(postsResult.error) throw postsResult.error;
-    if(commentsResult.error) throw commentsResult.error;
-    if(reportsResult.error) throw reportsResult.error;
-    $("#hsPendingPosts",root).innerHTML=postsResult.data.length?postsResult.data.map(p=>'<article class="hs-mod-item"><div class="hs-mod-meta"><button data-profile="'+p.author_id+'">'+esc(p.author?.display_name||"Member")+' · @'+esc(p.author?.username||"crew")+'</button><span>'+new Date(p.created_at).toLocaleString()+'</span></div><span class="hs-post-type">'+esc(p.post_kind)+'</span><p>'+esc(p.body)+'</p><div class="hs-mod-actions"><button class="hs-button" data-review-post="'+p.id+'" data-decision="approved">Approve</button><button class="hs-button hs-danger" data-review-post="'+p.id+'" data-decision="rejected">Reject</button></div></article>').join(""):'<p class="hs-muted">No posts waiting for review.</p>';
-    $("#hsPendingComments",root).innerHTML=commentsResult.data.length?commentsResult.data.map(c=>'<article class="hs-mod-item"><div class="hs-mod-meta"><button data-profile="'+c.author_id+'">'+esc(c.author?.display_name||"Member")+' · @'+esc(c.author?.username||"crew")+'</button><span>'+new Date(c.created_at).toLocaleString()+'</span></div><p>'+esc(c.body)+'</p><small>Post ID: '+esc(c.post_id)+'</small><div class="hs-mod-actions"><button class="hs-button" data-review-comment="'+c.id+'" data-decision="approved">Approve</button><button class="hs-button hs-danger" data-review-comment="'+c.id+'" data-decision="rejected">Reject</button></div></article>').join(""):'<p class="hs-muted">No comments waiting for review.</p>';
-    $("#hsOpenReports",root).innerHTML=reportsResult.data.length?reportsResult.data.map(r=>'<article class="hs-mod-item"><div class="hs-mod-meta"><b>'+esc(r.reason)+'</b><span>'+new Date(r.created_at).toLocaleString()+'</span></div><p>Report on '+esc(r.target_type)+' · item '+esc(r.target_id)+'</p><small>Submitted by @'+esc(r.reporter?.username||"member")+'</small>'+(r.details?'<p>'+esc(r.details)+'</p>':'')+'<div class="hs-mod-actions"><button class="hs-button" data-review-report="'+r.id+'" data-decision="resolved">Resolve</button><button class="hs-button hs-secondary" data-review-report="'+r.id+'" data-decision="dismissed">Dismiss</button></div></article>').join(""):'<p class="hs-muted">No open reports. Nice and calm.</p>';
+    if(!isModerator) throw new Error("Moderator access is required to view the report desk.");
+    page('<div class="hs-heading"><div><div class="hs-kicker">PARTY PLAZA SAFETY DESK</div><h1>Reported content</h1><p>Posts publish immediately. Only reported items enter this queue.</p></div><span class="hs-pill">🛡 '+(isOwner?'OWNER':'MODERATOR')+'</span></div><div class="hs-moderation-grid"><section class="hs-mod-section hs-mod-reports"><h2>⚑ Reports needing attention</h2><div id="hsOpenReports" class="hs-mod-list">Loading reports…</div></section></div>');
+    const {data:reports,error}=await client.from("harbor_reports").select("id,reporter_id,target_type,target_id,reason,details,created_at,review_status,reporter:profiles!harbor_reports_reporter_id_fkey(username,display_name)").eq("review_status","open").order("created_at",{ascending:true}).limit(100);
+    if(error) throw error;
+    const cards=await Promise.all((reports||[]).map(async r=>{
+      let target='<p class="hs-muted">The reported item is no longer available.</p>';
+      let action="";
+      if(r.target_type==="post"){
+        const q=await client.from("harbor_posts").select("id,author_id,body,status,post_kind,author:profiles!harbor_posts_author_id_fkey(username,display_name)").eq("id",r.target_id).maybeSingle();
+        if(q.error) throw q.error;
+        if(q.data){
+          target='<div class="hs-reported-content"><small>POST · '+esc(q.data.post_kind)+' · '+esc(q.data.author?.display_name||"Member")+' (@'+esc(q.data.author?.username||"crew")+')</small><p>'+esc(q.data.body)+'</p><small>Status: '+esc(q.data.status)+'</small></div>';
+          if(q.data.status==="approved") action+='<button class="hs-button hs-danger" data-remove-post="'+q.data.id+'">Hide post</button>';
+        }
+      }else if(r.target_type==="comment"){
+        const q=await client.from("harbor_comments").select("id,post_id,author_id,body,status,author:profiles!harbor_comments_author_id_fkey(username,display_name)").eq("id",r.target_id).maybeSingle();
+        if(q.error) throw q.error;
+        if(q.data){
+          target='<div class="hs-reported-content"><small>COMMENT · '+esc(q.data.author?.display_name||"Member")+' (@'+esc(q.data.author?.username||"crew")+')</small><p>'+esc(q.data.body)+'</p><small>Status: '+esc(q.data.status)+'</small></div>';
+          if(q.data.status==="approved") action+='<button class="hs-button hs-danger" data-remove-comment="'+q.data.id+'">Hide comment</button>';
+        }
+      }else if(r.target_type==="profile"){
+        const q=await client.from("profiles").select("id,username,display_name,bio").eq("id",r.target_id).maybeSingle();
+        if(q.error) throw q.error;
+        if(q.data){
+          target='<div class="hs-reported-content"><small>PLAYER PROFILE</small><p><b>'+esc(q.data.display_name)+' (@'+esc(q.data.username)+')</b></p><p>'+esc(q.data.bio||"No bio")+'</p></div>';
+          if(isOwner) action+='<button class="hs-button hs-danger" data-ban="'+q.data.id+'">Ban member</button>';
+        }
+      }
+      return '<article class="hs-mod-item"><div class="hs-mod-meta"><b>'+esc(r.reason)+'</b><span>'+new Date(r.created_at).toLocaleString()+'</span></div><p>Reported '+esc(r.target_type)+' · by @'+esc(r.reporter?.username||"member")+'</p>'+target+(r.details?'<p class="hs-report-details">'+esc(r.details)+'</p>':'')+'<div class="hs-mod-actions">'+action+'<button class="hs-button" data-review-report="'+r.id+'" data-decision="resolved">Mark reviewed</button><button class="hs-button hs-secondary" data-review-report="'+r.id+'" data-decision="dismissed">Dismiss report</button></div></article>';
+    }));
+    $("#hsOpenReports",root).innerHTML=cards.length?cards.join(""):'<div class="hs-empty"><div>🎉</div><h3>All clear!</h3><p>No reports are waiting for review.</p></div>';
   }
-
   async function renderFeed(){
     page('<div class="hs-heading"><div><div class="hs-kicker">THE ACTIVITY DECK</div><h1>Harbor feed</h1><p>See what the crew is creating and discussing.</p></div><span class="hs-pill">COMMUNITY</span></div><form class="hs-compose" data-form="post"><div class="hs-compose-head"><span class="hs-avatar">'+esc(myProfile.avatar_emoji||"⭐")+'</span><div><b>'+esc(myProfile.display_name)+'</b><small>@'+esc(myProfile.username)+'</small></div></div><textarea name="body" maxlength="400" required placeholder="What’s happening on your cruise? Share an idea, a project, or a question…"></textarea><div class="hs-compose-bottom"><select name="post_kind" aria-label="Post type"><option value="journal">Play journal</option><option value="discussion">Discussion</option><option value="showcase">Creator showcase</option></select><span>400 characters · reviewed before publishing</span><button class="hs-button" type="submit">Send post ✦</button></div><p class="hs-feedback"></p></form><div class="hs-feed" id="hsFeed"><div class="hs-loading">Loading posts…</div></div>');
     const {data:posts,error}=await client.from("harbor_posts").select("id,author_id,body,post_kind,created_at,author:profiles!harbor_posts_author_id_fkey(username,display_name,avatar_emoji)").eq("status","approved").order("created_at",{ascending:false}).limit(40);
@@ -232,16 +251,16 @@
       if(result.error) return showError(result.error);
       user=null; myProfile=null; isOwner=false; page('<div class="hs-empty"><div>⚓</div><h2>You are signed out</h2><p>Sign in again whenever you are ready to return to the Harbor.</p><button class="hs-button" data-action="sign-in">Sign in</button></div>'); return;
     }
-    if(target.dataset.reviewPost || target.dataset.reviewComment){
-      if(!isOwner) return showError(new Error("Owner access is required."));
-      const table=target.dataset.reviewPost?"harbor_posts":"harbor_comments";
-      const id=target.dataset.reviewPost||target.dataset.reviewComment;
-      const {error}=await client.from(table).update({status:target.dataset.decision}).eq("id",id);
+    if(target.dataset.removePost || target.dataset.removeComment){
+      if(!isModerator) return showError(new Error("Moderator access is required."));
+      const table=target.dataset.removePost?"harbor_posts":"harbor_comments";
+      const id=target.dataset.removePost||target.dataset.removeComment;
+      const {error}=await client.from(table).update({status:"rejected"}).eq("id",id);
       if(error) return showError(error);
       return renderModeration().catch(showError);
     }
     if(target.dataset.reviewReport){
-      if(!isOwner) return showError(new Error("Owner access is required."));
+      if(!isModerator) return showError(new Error("Moderator access is required."));
       const {error}=await client.from("harbor_reports").update({
         review_status:target.dataset.decision,reviewed_by:user.id,reviewed_at:new Date().toISOString()
       }).eq("id",target.dataset.reviewReport);
