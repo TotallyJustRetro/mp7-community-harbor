@@ -304,7 +304,7 @@
       if (!backend()?.isConfigured()) return showSetup();
       if (!currentUser) return showWelcome();
       try {
-        await showAccount();
+        window.dispatchEvent(new CustomEvent("harbor:open-social"));
       } catch (error) {
         setView("Account unavailable", "⚠",
           "<p>" + escapeHtml(friendlyError(error)) + "</p>" +
