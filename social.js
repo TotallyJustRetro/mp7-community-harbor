@@ -157,7 +157,7 @@
     const [{count:followers},{count:following},{count:friends},{data:posts},{data:earned},{data:allAwards}]=await Promise.all([
       client.from("harbor_follows").select("*",{count:"exact",head:true}).eq("following_id",id),
       client.from("harbor_follows").select("*",{count:"exact",head:true}).eq("follower_id",id),
-      client.from("harbor_friend_requests").select("*",{count:"exact",head:true}).or('and(requester_id.eq.'+id+',status.eq.accepted),and(requester_id.eq.'+id+',status.eq.accepted)'),
+      client.from("harbor_friend_requests").select("*",{count:"exact",head:true}).or('and(requester_id.eq.'+id+',status.eq.accepted),and(recipient_id.eq.'+id+',status.eq.accepted)'),
       client.from("harbor_posts").select("id,body,post_kind,status,created_at").eq("author_id",id).eq("status","approved").order("created_at",{ascending:false}).limit(20),
       client.from("harbor_user_achievements").select("achievement_id,awarded_at").eq("user_id",id),
       client.from("harbor_achievements").select("*").order("title")
