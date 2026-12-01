@@ -2,9 +2,11 @@
 
 Unofficial fan-made community hub for the Mario Party 7 recomp project.
 
-## Current release: static preview
+## Current release: static community preview + account foundation
 
-This repository contains a static HTML/CSS/JavaScript website. Sample boards, mods, minigames, and discussions are illustrative entries, not real uploads. Sign-in, publishing, downloads, ratings, and discussions are intentionally disabled until a backend and moderation/privacy process are ready.
+This repository contains a static HTML/CSS/JavaScript website. The board, mod, minigame, and discussion listings are illustrative showcase entries, not real uploads or live discussions.
+
+The account UI now supports Supabase email/password registration, email verification, sign-in, sign-out, password reset, and editable creator profiles. It remains inactive until a Supabase project is configured and the database schema is installed. This is a controlled-testing foundation, not a public community launch. Publishing, downloads, ratings, discussion posting, and user uploads remain disabled.
 
 ## Publish for free with GitHub Pages
 
@@ -22,18 +24,19 @@ Every update pushed to `main` will be published automatically. See [GitHub's off
 
 Open `index.html` in a modern browser. No build tools are required.
 
-## Planned backend
+## Supabase account setup
 
-Supabase may be added later for authentication, board metadata, private file storage, approvals, and reports. Do not add private keys or passwords to this public repository. Never put a Supabase service-role key in a browser file.
+See [docs/SUPABASE-AUTH-SETUP.md](docs/SUPABASE-AUTH-SETUP.md) and run [supabase/schema.sql](supabase/schema.sql) in the Supabase SQL Editor. Only a project URL and publishable browser key belong in `supabase-config.js`. Never put service-role keys, database passwords, SMTP credentials, or other secrets in this public repository.
 
-Before enabling public accounts or user uploads, the site operator should have a trusted adult review provider terms, age requirements, privacy notices, moderation coverage, file validation, and deletion/report processes. Public submissions should remain private until reviewed.
+Before public registration, the site operator must finalize the privacy notice, confirm provider age requirements and terms, establish an account-deletion/contact process, configure reliable email delivery, and arrange moderation/report coverage. A trusted adult should review those requirements before public access is enabled. Public submissions should remain private until reviewed.
 
 ## Safety and project status
 
 - Do not upload ROMs, game executables, copyrighted game assets, malware, or content you do not have permission to redistribute.
 - Uploaded packages should be restricted to approved formats and size limits, scanned and validated server-side, and reviewed before publication.
 - This site is unofficial and is not affiliated with, endorsed by, or sponsored by Nintendo.
-- The Board Maker, online multiplayer, creator profiles, mods repository, and minigame downloads are roadmap concepts, not implemented services.
+- Basic account and editable profile screens are implemented but require Supabase configuration and SQL setup.
+- The Board Maker, online multiplayer, mod repository, real minigame downloads, publishing, and live discussions are roadmap concepts, not implemented services.
 
 ## Display typography
 
