@@ -109,7 +109,7 @@
   }
   async function renderFeed(){
     page('<div class="hs-heading"><div><div class="hs-kicker">WELCOME TO THE PARTY PLAZA</div><h1>Community board</h1><p>See what the crew is playing, building, and sharing.</p></div><span class="hs-pill">✦ ONLINE</span></div><form class="hs-compose" data-form="post"><div class="hs-compose-head">'+avatarMarkup(myProfile,"hs-avatar")+'<div><b>'+esc(myProfile.display_name)+'</b><small>@'+esc(myProfile.username)+'</small></div></div><textarea name="body" maxlength="400" required placeholder="What’s happening in your party? Share an idea, a project, or a question…"></textarea><div class="hs-compose-bottom"><select name="post_kind" aria-label="Post type"><option value="journal">Play journal</option><option value="discussion">Discussion</option><option value="showcase">Creator showcase</option></select><span>Posts appear right away. Report anything that breaks the rules.</span><button class="hs-button" type="submit">Post to plaza ✦</button></div><p class="hs-feedback"></p></form><div class="hs-feed" id="hsFeed"><div class="hs-loading">Loading posts…</div></div>');
-    const {data:posts,error}=await client.from("harbor_posts").select("id,author_id,body,post_kind,created_at,author:profiles!harbor_posts_author_id_fkey(username,display_name,avatar_emoji)").eq("status","approved").order("created_at",{ascending:false}).limit(40);
+    const {data:posts,error}=await client.from("harbor_posts").select("id,author_id,body,post_kind,created_at,author:profiles!harbor_posts_author_id_fkey(username,display_name,avatar_emoji,avatar_url)").eq("status","approved").order("created_at",{ascending:false}).limit(40);
     if(error) throw error;
     if(!posts.length){ $("#hsFeed",root).innerHTML='<div class="hs-empty"><div>🌊</div><h3>The board is waiting for the party!</h3><p>No one has posted yet. Start the conversation and the crew will see it straight away.</p></div>'; return; }
     const ids=posts.map(p=>p.id);
@@ -169,11 +169,11 @@
     const {data:requests,error}=await client.from("harbor_friend_requests").select("id,requester_id,recipient_id,status,created_at").or('requester_id.eq.'+user.id+',recipient_id.eq.'+user.id).order("created_at",{ascending:false}).limit(60);
     if(error) throw error;
     const ids=[...new Set((requests||[]).flatMap(r=>[r.requester_id,r.recipient_id]).filter(id=>id!==user.id))];
-    const {data:profiles}=ids.length?await client.from("profiles").select("id,username,display_name,avatar_emoji").in("id",ids):{data:[]};
+    const {data:profiles}=ids.length?await client.from("profiles").select("id,username,display_name,avatar_emoji,avatar_url").in("id",ids):{data:[]};
     const byId=Object.fromEntries((profiles||[]).map(p=>[p.id,p]));
     const incoming=(requests||[]).filter(r=>r.recipient_id===user.id&&r.status==="pending");
     const friends=(requests||[]).filter(r=>r.status==="accepted");
-    const card=(r,actions="")=>{const other=byId[r.requester_id===user.id?r.recipient_id:r.requester_id]||{};return '<div class="hs-person"><span class="hs-avatar">'+esc(other.avatar_emoji||"⭐")+'</span><div><b>'+esc(other.display_name||"Harbor creator")+'</b><small>@'+esc(other.username||"crew")+'</small></div><button class="hs-button hs-secondary" data-profile="'+(r.requester_id===user.id?r.recipient_id:r.requester_id)+'">View</button>'+actions+'</div>';};
+    const card=(r,actions="")=>{const other=byId[r.requester_id===user.id?r.recipient_id:r.requester_id]||{};return '<div class="hs-person">'+avatarMarkup(other,"hs-avatar")+'<div><b>'+esc(other.display_name||"Harbor creator")+'</b><small>@'+esc(other.username||"crew")+'</small></div><button class="hs-button hs-secondary" data-profile="'+(r.requester_id===user.id?r.recipient_id:r.requester_id)+'">View</button>'+actions+'</div>';};
     page('<div class="hs-heading"><div><div class="hs-kicker">YOUR CREW</div><h1>Friends & requests</h1><p>Build your circle around shared projects and good conversations.</p></div></div><h3>Incoming requests</h3>'+(incoming.length?incoming.map(r=>card(r,'<button class="hs-button" data-accept="'+r.id+'">Accept</button><button class="hs-report" data-decline="'+r.id+'">Decline</button>')).join(""):'<p class="hs-muted">No new friend requests.</p>')+'<h3>Friends</h3>'+(friends.length?friends.map(r=>card(r)).join(""):'<p class="hs-muted">Your crew list is empty so far. Find players to add friends.</p>'));
   }
 
@@ -187,9 +187,9 @@
   }
 
   async function showComments(postId){
-    const {data:comments,error}=await client.from("harbor_comments").select("id,author_id,body,created_at,author:profiles!harbor_comments_author_id_fkey(username,display_name,avatar_emoji)").eq("post_id",postId).eq("status","approved").order("created_at");
+    const {data:comments,error}=await client.from("harbor_comments").select("id,author_id,body,created_at,author:profiles!harbor_comments_author_id_fkey(username,display_name,avatar_emoji,avatar_url)").eq("post_id",postId).eq("status","approved").order("created_at");
     if(error) throw error;
-    const html=(comments||[]).map(c=>'<div class="hs-comment"><span class="hs-avatar">'+esc(c.author?.avatar_emoji||"⭐")+'</span><div><b>'+esc(c.author?.display_name||"Crew member")+'</b><small>@'+esc(c.author?.username||"crew")+'</small><p>'+esc(c.body)+'</p></div></div>').join("")||'<p class="hs-muted">No approved comments yet.</p>';
+    const html=(comments||[]).map(c=>'<div class="hs-comment">'+avatarMarkup(c.author,"hs-avatar")+'<div><b>'+esc(c.author?.display_name||"Crew member")+'</b><small>@'+esc(c.author?.username||"crew")+'</small><p>'+esc(c.body)+'</p></div><button class="hs-report" data-report="'+c.id+'" data-report-type="comment" aria-label="Report comment">⚑</button></div>').join("")||'<p class="hs-muted">No comments yet.</p>';
     page('<button class="hs-back" data-tab="feed">← Back to feed</button><h1>Post conversation</h1>'+html+'<form class="hs-comment-form" data-form="comment" data-post-id="'+postId+'"><textarea name="body" maxlength="240" required placeholder="Add a friendly comment…"></textarea><button class="hs-button">Submit comment</button><p class="hs-muted">Comments appear right away. Report anything that breaks the rules.</p><p class="hs-feedback"></p></form>');
   }
 
@@ -212,9 +212,9 @@
       } else if(form.dataset.form==="search"){
         const q=String(fd.get("query")||"").trim().replace(/[^a-zA-Z0-9_ ]/g," ");
         if(q.length<2) throw new Error("Enter at least two characters.");
-        const {data,error}=await client.from("profiles").select("id,username,display_name,avatar_emoji,bio").or('username.ilike.%'+q+'%,display_name.ilike.%'+q+'%').neq("id",user.id).limit(25);
+        const {data,error}=await client.from("profiles").select("id,username,display_name,avatar_emoji,avatar_url,bio").or('username.ilike.%'+q+'%,display_name.ilike.%'+q+'%').neq("id",user.id).limit(25);
         if(error) throw error;
-        $("#hsSearchResults",root).innerHTML=data.length?data.map(p=>'<div class="hs-person"><span class="hs-avatar">'+esc(p.avatar_emoji||"⭐")+'</span><div><b>'+esc(p.display_name)+'</b><small>@'+esc(p.username)+'</small><p>'+esc(p.bio||"")+'</p></div><button class="hs-button" data-profile="'+p.id+'">View profile</button></div>').join(""):'<p class="hs-muted">No creators found.</p>';
+        $("#hsSearchResults",root).innerHTML=data.length?data.map(p=>'<div class="hs-person">'+avatarMarkup(p,"hs-avatar")+'<div><b>'+esc(p.display_name)+'</b><small>@'+esc(p.username)+'</small><p>'+esc(p.bio||"")+'</p></div><button class="hs-button" data-profile="'+p.id+'">View profile</button></div>').join(""):'<p class="hs-muted">No creators found.</p>';
       } else if(form.dataset.form==="comment"){
         const body=String(fd.get("body")||"").trim();
         if(!body||body.length>240) throw new Error("Comments must be 1–240 characters.");
