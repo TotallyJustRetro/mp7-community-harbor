@@ -90,3 +90,129 @@ body[data-harbor-view="profile"]{background:radial-gradient(ellipse at 50% 12%,#
 @media(max-width:1220px){.hs-profile-top{grid-template-columns:minmax(150px,1fr) auto}.hs-profile-top-nav{grid-column:1/-1;grid-row:2;justify-content:center;flex-wrap:wrap}.hs-profile-top-actions{grid-column:2;grid-row:1}.hs-profile-layout{grid-template-columns:190px minmax(0,1fr)}.hs-profile-right{display:none}}
 @media(max-width:820px){.hs-profile-only{width:calc(100% - 20px);margin:15px auto 32px}.hs-profile-layout{display:block}.hs-profile-sidebar{flex-direction:row;overflow-x:auto;padding:10px;border-right:0;border-bottom:4px solid white}.hs-profile-sidebar-title,.hs-profile-sidebar-note,.hs-profile-mascot{display:none}.hs-profile-nav{flex:0 0 auto;min-width:116px;min-height:50px}.hs-profile-main{padding:17px}.hs-profile-top{grid-template-columns:1fr auto;padding:10px 13px}.hs-profile-top-nav{grid-column:1/-1;grid-row:2;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding:3px 0}.hs-profile-top-actions{grid-column:2;grid-row:1}}
 @media(max-width:560px){.hs-profile-only{width:100%;margin:10px auto 25px}.hs-profile-experience{border:0;border-radius:0;box-shadow:none}.hs-profile-top{grid-template-columns:1fr;gap:7px}.hs-profile-wordmark{font-size:13px}.hs-profile-top-actions{grid-column:1;grid-row:2}.hs-profile-top-nav{grid-column:1;grid-row:3;gap:2px}.hs-profile-top-nav a{padding:6px 7px;font-size:10px}.hs-profile-main{padding:12px}.hs-profile-cover{height:155px}.hs-profile-cover-title strong{font-size:25px}.hs-profile-only .hs-profile-body{padding:15px 13px 22px}.hs-profile-only .hs-profile-title{flex-direction:column;align-items:stretch}.hs-profile-only .hs-profile-identity{align-items:flex-start;gap:10px}.hs-profile-only .hs-profile-avatar{flex-basis:75px;width:75px;height:75px;margin-top:-43px;border-radius:20px}.hs-profile-only .hs-profile-title>.hs-button{align-self:flex-start}.hs-profile-buttons{justify-content:flex-start}.hs-stats{gap:6px}.hs-stats span{padding:6px 8px;font-size:9px}.hs-stats b{font-size:13px}.hs-award-medal{flex-basis:78px;min-height:94px}.hs-award-icon{width:51px;height:51px;font-size:22px}.hs-profile-post{padding:11px}.hs-profile-post-actions button{font-size:9px}}
+
+
+/* Restore the full illustrated look of reference image 1. */
+@font-face{font-family:"MarioPartyHudson";src:url("assets/fonts/Mario-Party-Hudson-Font.ttf") format("truetype");font-display:swap}
+body[data-harbor-view="profile"]{min-height:100vh;background:#8bd4ed url("assets/backgrounds/ship-cabin.svg") center top/cover fixed no-repeat}
+body[data-harbor-view="profile"] .top-ribbon{min-height:25px;padding:5px 14px;color:#fff5c9;background:linear-gradient(#14527e,#073653);border-bottom:2px solid #f3cf5e;font-size:10px;font-weight:1000;letter-spacing:1.2px;text-shadow:0 1px 2px #092f4b}
+body[data-harbor-view="profile"] .site-header.profile-site-header{position:relative;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:14px;height:67px;min-height:67px;padding:5px max(18px,calc((100% - 1160px)/2));background:linear-gradient(#fff07a,#ffdb4f 74%,#f7bd36);border-bottom:5px solid #d98d2d;box-shadow:0 4px 0 #7c4c242a,0 8px 18px #173b5022}
+body[data-harbor-view="profile"] .profile-site-header .brand{display:flex;align-items:center;gap:8px;transform:scale(.82);transform-origin:left center}
+body[data-harbor-view="profile"] .profile-site-header .brand-mark{border:2px solid #fff4c6;background:linear-gradient(145deg,#2cadd0,#0e5d88);box-shadow:0 3px 0 #895d29}
+.profile-center-brand{position:absolute;left:50%;top:50%;display:flex;align-items:center;justify-content:center;gap:10px;width:max-content;max-width:48%;transform:translate(-50%,-50%);color:#07517a;text-align:center;filter:drop-shadow(0 2px 0 #fff4b8)}
+.profile-brand-copy{display:grid;line-height:.92}
+.profile-brand-copy strong{color:#07517a;font:1000 clamp(23px,3vw,38px)/.95 "MarioPartyHudson","Baloo 2",sans-serif;letter-spacing:.3px;-webkit-text-stroke:.5px #fff6c4;text-shadow:2px 3px 0 #b76c29,0 0 2px #fff}
+.profile-brand-copy small{margin-top:3px;color:#124f73;font:1000 9px "Nunito",sans-serif;letter-spacing:1.5px}
+.profile-brand-dice{font-size:27px;filter:drop-shadow(1px 2px 0 #a56d2e)}
+body[data-harbor-view="profile"] .profile-site-header .header-actions{margin-left:auto;z-index:2}
+body[data-harbor-view="profile"] .profile-site-header .btn-ghost{min-width:142px;min-height:43px;padding:8px 16px;border:3px solid #fff5c4;border-radius:23px;color:#fff;background:linear-gradient(#258fc6,#12608e);box-shadow:0 4px 0 #8f612b;font:1000 12px "MarioPartyHudson","Baloo 2",sans-serif;text-shadow:0 1px 2px #10415f}
+.profile-stage-character{position:fixed;z-index:1;bottom:0;width:clamp(95px,12vw,180px);max-height:64vh;display:flex;align-items:flex-end;pointer-events:none;filter:drop-shadow(0 5px 8px #29170d55)}
+.profile-stage-character img{display:block;width:100%;max-height:64vh;object-fit:contain;object-position:bottom}
+.profile-stage-toadette{left:clamp(2px,2.2vw,34px)}.profile-stage-peach{right:clamp(2px,2.2vw,34px);width:clamp(100px,13vw,190px)}
+#harborMount{position:relative;z-index:3}.site-footer{position:relative;z-index:3}
+.harbor-social.hs-profile-only{width:min(1120px,calc(100% - 44px));margin:17px auto 44px;padding:0}
+.hs-profile-experience{border:5px solid #f7d99a;border-radius:19px;background:#fff9e8;box-shadow:0 7px 0 #70401f,0 18px 38px #1a2f334f}
+.hs-profile-top{min-height:63px;grid-template-columns:195px minmax(0,1fr) auto;gap:8px;padding:7px 12px;background:linear-gradient(#fffef5,#f6f1df);border-bottom:4px solid #e3c66d}
+.hs-profile-wordmark{gap:7px;font-size:13px}.hs-profile-anchor{width:31px;height:31px;border-radius:10px;font-size:18px}.hs-profile-wordmark small{font-size:7px;letter-spacing:1.2px}
+.hs-profile-top-nav{gap:1px;justify-content:center}
+.hs-profile-top-nav a{padding:7px;border-radius:9px;color:#1d4262;font:1000 12px "MarioPartyHudson","Baloo 2",sans-serif;text-shadow:0 1px #fff}
+.hs-profile-top-nav a:nth-child(1){color:#9a5d1c}.hs-profile-top-nav a:nth-child(2){color:#246ca3}.hs-profile-top-nav a:nth-child(3){color:#be4254}.hs-profile-top-nav a:nth-child(4){color:#347d40}.hs-profile-top-nav a:nth-child(5){color:#a26420}.hs-profile-top-nav a:nth-child(6){color:#245c8a}
+.hs-profile-top-nav a:hover,.hs-profile-top-nav a.current{color:#fff;border-color:#fff;background:linear-gradient(#389bc5,#17658f);box-shadow:0 3px 0 #0c496d}
+.hs-profile-top-actions a{min-height:32px;padding:5px 9px;font-size:9px}
+.hs-profile-layout{grid-template-columns:156px minmax(0,1fr) 187px;min-height:650px;background:linear-gradient(90deg,#d8f5ef 0 156px,#fff9e8 156px calc(100% - 187px),#e6f2df calc(100% - 187px))}
+.hs-profile-sidebar{gap:8px;padding:13px 9px;background:linear-gradient(#dbf7f1,#c8eee4);border-right:3px solid #fff}
+.hs-profile-sidebar-title{padding:0 5px 3px;font:1000 9px "MarioPartyHudson","Baloo 2",sans-serif;letter-spacing:1px}
+.hs-profile-nav{min-height:63px;gap:5px;padding:7px;border:3px solid #fff;border-radius:13px;font:1000 11px "MarioPartyHudson","Baloo 2",sans-serif;box-shadow:0 4px 0 #254c5b44,inset 0 2px 0 #ffffff88}
+.hs-profile-nav-icon{font-size:22px}.hs-profile-nav i{font-size:16px}
+.hs-profile-nav.hs-nav-home{background:linear-gradient(#ffc77d,#f28b4d);box-shadow:0 4px 0 #b55e31}
+.hs-profile-nav.hs-nav-friends{background:linear-gradient(#9de5a5,#43b879);box-shadow:0 4px 0 #287c51}
+.hs-profile-nav.hs-nav-search{background:linear-gradient(#9bdff5,#4d9bd5);box-shadow:0 4px 0 #286ca0}
+.hs-profile-nav.hs-nav-achievements{background:linear-gradient(#ffe780,#f5b632);box-shadow:0 4px 0 #b67b1e}
+.hs-profile-nav.hs-nav-account{background:linear-gradient(#9ce0a0,#4eb66f);box-shadow:0 4px 0 #2d804b}
+.hs-profile-nav.hs-nav-moderation{background:linear-gradient(#ffada6,#e45e64);box-shadow:0 4px 0 #a54147}
+.hs-profile-sidebar-note{margin:8px 2px 0;padding:9px 6px;border:2px dashed #8ccdb6;border-radius:12px;font-size:8px;text-align:center}
+.hs-profile-sidebar-note>span{display:block;color:#e4ad31;font-size:20px}.hs-profile-sidebar-note b{display:block;font:1000 8px "MarioPartyHudson","Baloo 2",sans-serif}.hs-profile-sidebar-note small{display:block;margin-top:4px;font-size:8px}
+.hs-profile-mascot{width:78px;height:78px;margin:10px auto 0;background:transparent;border:0;box-shadow:none}
+.hs-profile-mascot img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 2px #405d4f55)}
+.hs-profile-main{padding:12px 14px 24px;background:radial-gradient(circle at 98% 5%,#fbd97a 0 4px,transparent 5px),linear-gradient(#fffdf3,#fff6df)}
+.hs-profile-main .hs-page{max-width:100%}
+.hs-profile-card{border:0;border-radius:12px;background:linear-gradient(#fffef5,#fff7e6);box-shadow:none}
+.hs-profile-only .hs-profile-cover{height:125px;border:0;border-radius:10px;background:linear-gradient(90deg,#12496d44,#12496d0a 46%,#12496d44),url("assets/characters/harbor-crew.jpg") center 38%/cover,linear-gradient(120deg,#53b9c5,#ffd56b)}
+.hs-profile-only .hs-profile-cover-title{bottom:13px;width:min(72%,520px)}
+.hs-profile-cover-title strong{font:1000 clamp(27px,3.4vw,43px)/1 "MarioPartyHudson","Baloo 2",sans-serif;-webkit-text-stroke:.5px #fff0af;text-shadow:2px 3px 0 #985a2c,0 4px 12px #173d5c99}
+.hs-profile-only .hs-profile-cover-sticker{top:10px;left:12px;padding:6px 9px;border-radius:9px;font:1000 8px "MarioPartyHudson","Baloo 2",sans-serif}
+.hs-profile-only .hs-profile-body{padding:0 14px 19px;background:transparent}
+.hs-profile-only .hs-profile-title{align-items:flex-end;gap:11px;margin-top:-24px;padding:0 0 10px}
+.hs-profile-only .hs-profile-identity{align-items:flex-end;gap:10px}
+.hs-profile-only .hs-profile-avatar{flex:0 0 70px;width:70px;height:70px;margin-top:0;border:4px solid #fff;border-radius:13px;box-shadow:0 4px 0 #8b6b44,0 6px 12px #1f3b4b30}
+.hs-profile-identity h1{font:1000 23px "MarioPartyHudson","Baloo 2",sans-serif;color:#174c6b}
+.hs-profile-identity>div>span:not(.hs-owner-badge){font-size:9px}
+.hs-profile-title>.hs-button{min-height:33px;padding:7px 11px;border:2px solid #fff;border-radius:17px;background:linear-gradient(#42b4d0,#177da8);box-shadow:0 3px 0 #0c557e;font:1000 9px "MarioPartyHudson","Baloo 2",sans-serif}
+.hs-bio{margin:4px 0 10px;padding:4px 0 8px;border-bottom:1px solid #eadfbf;font-size:10px}
+.hs-stats{gap:10px;padding:7px 0 9px;border-top:0;border-bottom:1px solid #e7dcbf}
+.hs-stats span{padding:4px 6px;border:0;border-radius:0;color:#6b6854;background:transparent!important;box-shadow:none!important;font:900 9px "Nunito",sans-serif}
+.hs-stats b{color:#a17b21;font:1000 13px "MarioPartyHudson","Baloo 2",sans-serif}
+.hs-trophy-room{margin:11px 0 12px;padding:8px 9px 6px;border:2px solid #fff;border-radius:13px;background:linear-gradient(90deg,#8fddb0,#c2efce 40%,#fff1ab);box-shadow:0 3px 0 #b5c48b}
+.hs-section-ribbon{margin-bottom:4px;color:#21604a;font:1000 11px "MarioPartyHudson","Baloo 2",sans-serif}.hs-section-ribbon b{font:1000 7px "Nunito",sans-serif}
+.hs-award-row{gap:5px;padding:3px 1px 6px;overflow-x:auto}
+.hs-award-medal{flex:1 0 62px;min-width:60px;min-height:75px;gap:4px;padding:4px 2px;opacity:1}
+.hs-award-medal.locked{filter:grayscale(.6);opacity:.62}.hs-award-medal.earned{filter:none;opacity:1}
+.hs-award-icon{width:43px;height:43px;border:3px solid #fff;border-radius:50%;font-size:20px;box-shadow:0 3px 0 #9aacc0,0 0 0 1px #c9dce0}
+.hs-award-medal:nth-child(2n) .hs-award-icon{box-shadow:0 3px 0 #b88a37,0 0 0 1px #ead9aa}.hs-award-medal:nth-child(3n) .hs-award-icon{box-shadow:0 3px 0 #7365ae,0 0 0 1px #d7cff1}
+.hs-award-medal b{font:1000 7px/1.2 "MarioPartyHudson","Baloo 2",sans-serif;color:#70562b}
+.hs-profile-activity{margin-top:3px}.hs-profile-activity-heading h3{margin:4px 0 7px;color:#174d69;font:1000 15px "MarioPartyHudson","Baloo 2",sans-serif}.hs-profile-activity-heading>span{font-size:7px}
+.hs-profile-post-list{gap:8px}
+.hs-profile-post{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:9px;padding:8px;border:2px solid #e7dfc3;border-radius:11px;background:#fff;box-shadow:0 3px 0 #d7c99c}
+.hs-profile-post-main{min-width:0;padding:7px 9px;border:1px solid #ded4b8;border-radius:7px;background:linear-gradient(#fff,#faf6e9)}
+.hs-profile-post-meta{justify-content:space-between;font-size:7px}.hs-profile-post-main>p{margin:8px 0 4px;min-height:54px;color:#273d46;font:800 11px "Nunito",sans-serif;line-height:1.5}
+.hs-profile-post-side{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:2px}
+.hs-profile-reaction-label{color:#7a7c68;font:1000 7px "Nunito",sans-serif;text-align:center;letter-spacing:.5px}
+.hs-profile-post-side button{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:4px;min-height:34px;padding:4px 6px;border:2px solid #fff;border-radius:9px;color:#3d6571;background:linear-gradient(#eafaf3,#c9efdc);box-shadow:0 2px 0 #9fceb4;font:1000 9px "MarioPartyHudson","Baloo 2",sans-serif;text-align:left}
+.hs-profile-post-side button[data-comments]{color:#5f5a90;background:linear-gradient(#f3efff,#dcd5fa);box-shadow:0 2px 0 #b2a8da}
+.hs-profile-post-side button.reacted{outline:2px solid #edbe4d;background:linear-gradient(#fff1b9,#ffdb6c)}
+.hs-reaction-face{font-size:18px;text-align:center}.hs-profile-post-side button b{font-size:8px}
+.hs-profile-empty{border:2px dashed #dbc99b;background:#fffdf3}
+.hs-profile-right{gap:11px;padding:13px 9px;background:linear-gradient(#e6f3d7,#cfead8)}
+.hs-voyage-card,.hs-profile-notice{padding:10px 8px;border:2px solid #fff;border-radius:13px;box-shadow:0 3px 0 #d2b96c}
+.hs-voyage-heading{margin-bottom:7px;color:#8b6b20;font:1000 9px "MarioPartyHudson","Baloo 2",sans-serif}
+.hs-voyage-level{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:8px 0;padding:6px;border:1px solid #ead69a;border-radius:8px;background:linear-gradient(#fff4c9,#ffe3a0)}
+.hs-voyage-level span{font:1000 7px "Nunito",sans-serif;color:#8b702c}.hs-voyage-level b{font:1000 8px "MarioPartyHudson","Baloo 2",sans-serif;color:#225b72}
+.hs-voyage-progress{margin:8px 0}.hs-voyage-progress-label{font-size:7px}.hs-voyage-progress-track{height:8px;margin:5px 0}.hs-voyage-progress>small{font-size:7px}
+.hs-voyage-card .hs-mini{gap:6px;margin:8px 0}.hs-voyage-card .hs-avatar{width:35px;height:35px;flex-basis:35px}.hs-voyage-card .hs-mini b{font-size:10px}.hs-voyage-card .hs-mini small{font-size:7px}
+.hs-voyage-card .hs-mini-link{margin-top:7px;padding:6px 7px;font-size:8px}
+.hs-profile-notice{padding-top:13px;background:linear-gradient(#fff7d9,#ffe8af)}.hs-profile-notice>b{font:1000 9px "MarioPartyHudson","Baloo 2",sans-serif}
+.hs-profile-notice p{font-size:8px;line-height:1.45}.hs-profile-notice a{font-size:8px}
+.hs-notice-coin{width:24px;height:24px;border:2px solid #fff5c5;color:#8e5f13;background:linear-gradient(#ffe57a,#efb72f);font-size:11px}
+.hs-profile-notice-character{display:block;width:50px;height:58px;object-fit:contain;margin:4px auto -1px;filter:drop-shadow(0 3px 2px #59452d30)}
+.hs-profile-right-sticker{width:76px;height:76px;border-width:4px}.hs-profile-right-sticker span{font-size:23px}.hs-profile-right-sticker b{font-size:8px}
+.hs-profile-foot{padding:8px;color:#fff0b0;background:linear-gradient(#0b5d79,#073956);border-top:4px solid #f0c45b;font-size:8px}
+@media(max-width:1050px){
+ body[data-harbor-view="profile"] .profile-center-brand{max-width:44%}.harbor-social.hs-profile-only{width:calc(100% - 22px)}
+ .hs-profile-layout{grid-template-columns:145px minmax(0,1fr) 170px}.hs-profile-top{grid-template-columns:155px minmax(0,1fr) auto}
+ .hs-profile-top-nav a{font-size:10px;padding:6px 4px}.profile-stage-character{opacity:.35}
+}
+@media(max-width:820px){
+ body[data-harbor-view="profile"] .profile-site-header{height:60px;min-height:60px;padding:4px 12px}
+ .profile-site-header .brand{transform:scale(.68)}.profile-center-brand{max-width:45%}
+ .profile-brand-copy strong{font-size:20px}.profile-brand-dice{font-size:19px}
+ body[data-harbor-view="profile"] .profile-site-header .btn-ghost{min-width:0;min-height:36px;padding:6px 9px;font-size:9px}
+ .hs-profile-layout{display:block}
+ .hs-profile-sidebar{flex-direction:row;overflow-x:auto;padding:8px;border-right:0;border-bottom:3px solid #fff}
+ .hs-profile-sidebar-title,.hs-profile-sidebar-note,.hs-profile-mascot{display:none}
+ .hs-profile-nav{flex:0 0 124px;min-height:54px}.hs-profile-main{padding:12px}
+ .hs-profile-right{display:grid;grid-template-columns:1fr 1fr}.hs-profile-right-sticker{display:none}
+ .hs-profile-top{grid-template-columns:1fr auto}
+ .hs-profile-top-nav{grid-column:1/-1;grid-row:2;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}
+ .hs-profile-top-actions{grid-column:2;grid-row:1}
+}
+@media(max-width:560px){
+ .profile-brand-copy strong{font-size:15px}.profile-brand-copy small{font-size:6px}.profile-brand-dice{display:none}
+ .profile-site-header .brand{transform:scale(.56)}
+ .hs-profile-top{grid-template-columns:1fr}.hs-profile-top-actions{grid-column:1;grid-row:3}
+ .hs-profile-top-nav{grid-row:2}.hs-profile-top-nav a{font-size:9px}
+ .hs-profile-right{grid-template-columns:1fr}.hs-profile-cover{height:110px}
+ .hs-profile-only .hs-profile-body{padding:0 9px 15px}.hs-profile-only .hs-profile-title{align-items:flex-start;flex-direction:column}
+ .hs-profile-only .hs-profile-identity{align-items:flex-end}.hs-profile-only .hs-profile-avatar{width:59px;height:59px;flex-basis:59px}
+ .hs-profile-title>.hs-button{align-self:flex-start}.hs-stats{flex-wrap:wrap}
+ .hs-profile-post{grid-template-columns:minmax(0,1fr) 105px}.hs-profile-post-side button{grid-template-columns:19px 1fr auto;padding:4px}
+}
