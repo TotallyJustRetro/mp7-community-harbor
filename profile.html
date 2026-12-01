@@ -9,42 +9,36 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=harbor-header-run-52">
-<link rel="stylesheet" href="profile-experience.css?v=reference-profile-1">
+<link rel="stylesheet" href="profile-experience.css?v=reference-profile-2">
 </head>
 <body data-harbor-view="profile">
 <div class="top-ribbon"><span class="sparkle">✦</span> FAN-MADE COMMUNITY HUB <span class="ribbon-dot">•</span> NOT AFFILIATED WITH NINTENDO <span class="sparkle">✦</span></div>
-<header class="site-header">
+<header class="site-header profile-site-header">
   <a class="brand" href="index.html#home" aria-label="MP7 Community Harbor home">
     <span class="brand-mark"><svg viewBox="0 0 64 64" role="img" aria-label="Star over a wave"><path d="M32 4 39 22 58 23 43 35 48 54 32 43 16 54 21 35 6 23 25 22Z" fill="#ffdc68" stroke="#fff5c8" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 48c8-7 15-7 24 0s16 7 24 0v8H8Z" fill="#61e2d1" stroke="#e8fffb" stroke-width="2" stroke-linejoin="round"/><path d="M13 57c7-5 13-5 19 0s13 5 19 0" fill="none" stroke="#1e9db1" stroke-width="3" stroke-linecap="round"/></svg></span>
     <span class="brand-copy"><strong>MP7 <em>COMMUNITY</em></strong><small>THE COMMUNITY HARBOR</small></span>
   </a>
-  <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation" aria-expanded="false">☰</button>
-  <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-    <a class="nav-link" href="index.html#home">Home</a>
-    <a class="nav-link" href="index.html#boards">Board Plaza</a>
-    <a class="nav-link" href="index.html#mods">Mods</a>
-    <a class="nav-link" href="index.html#minigames">Minigames</a>
-    <a class="nav-link" href="index.html#community">Community</a>
-    <a class="nav-link" href="harbor.html">Harbor</a>
-    <a class="nav-link active" href="profile.html" aria-current="page">My Account</a>
-  </nav>
+  <div class="profile-center-brand" aria-label="MP7 Community — The Community Harbor">
+    <span class="profile-brand-dice" aria-hidden="true">🎲</span>
+    <span class="profile-brand-copy"><strong>MP7 COMMUNITY</strong><small>THE COMMUNITY HARBOR</small></span>
+    <span class="profile-brand-dice" aria-hidden="true">🎲</span>
+  </div>
   <div class="header-actions">
-    <button class="btn btn-ghost" id="signInBtn" data-after-auth="profile.html" data-account-url="profile.html">Sign in</button>
+    <button class="btn btn-ghost" id="signInBtn" data-after-auth="profile.html" data-account-url="profile.html">🎮 MY ACCOUNT</button>
   </div>
 </header>
+<div class="profile-stage-character profile-stage-toadette" aria-hidden="true"><img src="assets/characters/toadette-side.webp" alt=""></div>
+<div class="profile-stage-character profile-stage-peach" aria-hidden="true"><img src="assets/characters/peach-side.webp" alt=""></div>
 <main id="harborMount"></main>
 <footer class="site-footer"><div class="shell footer-inner"><a class="brand footer-brand" href="index.html#home"><span class="brand-copy"><strong>MP7 <em>COMMUNITY</em></strong><small>THE COMMUNITY HARBOR</small></span></a><p>An unofficial fan community. Not affiliated with or endorsed by Nintendo.</p><div class="footer-links"><a href="harbor.html">Harbor</a><a href="community-guidelines.html">Guidelines</a><a href="privacy.html">Privacy</a></div></div></footer>
 <div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close dialog">×</button><div class="modal-icon" id="modalIcon">✦</div><div class="eyebrow dark-eyebrow">COMMUNITY HARBOR</div><h2 id="modalTitle">Welcome aboard</h2><div id="modalContent"></div><div class="modal-actions" id="modalActions"><button class="btn btn-coral" id="modalOkay">Sounds good</button></div></section></div>
 <script>
-  const mobileMenu=document.querySelector("#mobileMenu");
-  const mainNav=document.querySelector("#mainNav");
-  mobileMenu.addEventListener("click",()=>{const open=mainNav.classList.toggle("open");mobileMenu.setAttribute("aria-expanded",String(open));});
-  mainNav.querySelectorAll(".nav-link").forEach(link=>link.addEventListener("click",()=>{mainNav.classList.remove("open");mobileMenu.setAttribute("aria-expanded","false");}));
+  // Main navigation for My Account lives inside the Harbor social-deck panel.
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
 <script src="backend.js"></script>
 <script src="auth.js"></script>
-<script src="social.js"></script>
+<script src="social.js?v=reference-profile-2"></script>
 </body>
 </html>
