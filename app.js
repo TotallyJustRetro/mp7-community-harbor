@@ -18,6 +18,8 @@
     $("#modalTitle").textContent = title;
     $("#modalContent").textContent = message;
     $("#modalIcon").textContent = icon;
+    $("#modalActions").hidden = false;
+    $("#modalOkay").textContent = "Sounds good";
     modal.hidden = false;
     $("#modalOkay").focus();
   }
