@@ -4,13 +4,16 @@
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
   const avatars = ["⭐","🌴","🍄","🐢","👑","🎮","🚢","🐬","🌺","🧩","☀️","🦊"];
   let root, client, user, myProfile, tab="feed", activeProfile=null, isOwner=false, activeBan=null;
+  const profileOnly = document.body.dataset.harborView === "profile";
 
   function mount(){
     if ($("#harborSocial")) return $("#harborSocial");
     root=document.createElement("div");
     root.id="harborSocial";
-    root.className="harbor-social";
-    root.innerHTML='<div class="hs-shell"><header class="hs-top"><div class="hs-brand">⚓ <span>COMMUNITY HARBOR</span><small>THE SOCIAL DECK</small></div><div class="hs-top-actions"><button data-tab="search">⌕ Find players</button><button data-tab="profile">My profile</button></div></header><div class="hs-layout"><aside class="hs-sidebar"><button class="hs-nav active" data-tab="feed">🏠 <span>Home feed</span></button><button class="hs-nav" data-tab="friends">👥 <span>Friends</span></button><button class="hs-nav" data-tab="search">🔎 <span>Find players</span></button><button class="hs-nav" data-tab="achievements">🏅 <span>Achievements</span></button><button class="hs-nav" data-tab="profile">⭐ <span>My profile</span></button><button class="hs-nav" id="hsModerationNav" data-tab="moderation" hidden>🛡️ <span>Moderation</span></button><div class="hs-side-note">A friendly place for creators, players, and builders.</div></aside><main class="hs-main"><div class="hs-page" id="hsPage"><div class="hs-loading">Loading your Harbor…</div></div></main><aside class="hs-right"><section class="hs-card"><div class="hs-card-kicker">YOUR VOYAGE</div><div id="hsMiniProfile"></div></section><section class="hs-card hs-guidelines"><b>Keep the Harbor friendly</b><p>Never post private contact details. Be respectful, report problems, and remember that posts are reviewed before appearing publicly.</p><a href="community-guidelines.html">Community Guidelines ↗</a></section></aside></div></div>';
+    root.className=profileOnly?"harbor-social hs-profile-only":"harbor-social";
+    root.innerHTML=profileOnly
+      ? '<section class="hs-profile-experience"><header class="hs-profile-top"><a class="hs-profile-wordmark" href="index.html">✦ MP7 COMMUNITY</a><span>PLAYER PROFILE</span><a class="hs-profile-back" href="harbor.html">← Back to Harbor</a></header><main class="hs-profile-main"><div class="hs-page" id="hsPage"><div class="hs-loading">Loading your player card…</div></div></main><footer class="hs-profile-foot">COMMUNITY HARBOR · PLAYER CARD</footer></section>'
+      : '<div class="hs-shell"><header class="hs-top"><div class="hs-brand">⚓ <span>COMMUNITY HARBOR</span><small>THE SOCIAL DECK</small></div><div class="hs-top-actions"><button data-tab="search">⌕ Find players</button><button data-tab="profile">My profile</button></div></header><div class="hs-layout"><aside class="hs-sidebar"><button class="hs-nav active" data-tab="feed">🏠 <span>Home feed</span></button><button class="hs-nav" data-tab="friends">👥 <span>Friends</span></button><button class="hs-nav" data-tab="search">🔎 <span>Find players</span></button><button class="hs-nav" data-tab="achievements">🏅 <span>Achievements</span></button><button class="hs-nav" data-tab="profile">⭐ <span>My profile</span></button><button class="hs-nav" id="hsModerationNav" data-tab="moderation" hidden>🛡️ <span>Moderation</span></button><div class="hs-side-note">A friendly place for creators, players, and builders.</div></aside><main class="hs-main"><div class="hs-page" id="hsPage"><div class="hs-loading">Loading your Harbor…</div></div></main><aside class="hs-right"><section class="hs-card"><div class="hs-card-kicker">YOUR VOYAGE</div><div id="hsMiniProfile"></div></section><section class="hs-card hs-guidelines"><b>Keep the Harbor friendly</b><p>Never post private contact details. Be respectful, report problems, and remember that posts are reviewed before appearing publicly.</p><a href="community-guidelines.html">Community Guidelines ↗</a></section></aside></div></div>';
     (document.querySelector("#harborMount") || document.body).appendChild(root);
     root.addEventListener("click", handleClick);
     root.addEventListener("submit", handleSubmit);
@@ -33,10 +36,11 @@
     const {data:ban,error:banError}=await client.from("harbor_bans").select("reason,expires_at,created_at").eq("user_id",user.id).maybeSingle();
     if(banError) throw banError;
     activeBan=ban && (!ban.expires_at || new Date(ban.expires_at).getTime()>Date.now()) ? ban : null;
+    if(activeBan) { renderSuspended(); return; }
+    if(profileOnly){ await renderProfile(user.id,true); return; }
     const moderationNav=$("#hsModerationNav",root);
     if(moderationNav) moderationNav.hidden=!isOwner;
     renderMini();
-    if(activeBan) { renderSuspended(); return; }
     if(tab==="moderation" && isOwner) await renderModeration();
     else if(tab==="feed") await renderFeed();
     else if(tab==="profile") await renderProfile(user.id,true);
