@@ -6,7 +6,7 @@ Unofficial fan-made community hub for the Mario Party 7 recomp project.
 
 This repository contains a static HTML/CSS/JavaScript website. The board, mod, minigame, and discussion listings are illustrative showcase entries, not real uploads or live discussions.
 
-The account UI now supports Supabase email/password registration, email verification, sign-in, sign-out, password reset, and editable creator profiles. The Supabase project URL and publishable key are configured, and the profile schema has been installed in the project's database. Account testing still needs Auth URL and email-delivery configuration. This is a controlled-testing foundation, not a public community launch. Publishing, downloads, ratings, discussion posting, and user uploads remain disabled.
+The account UI supports Supabase email/password registration and profile management. A Miiverse-inspired social hub is being added with public creator profiles, preset avatars, a feed, post reactions, comments, search, follows, friend requests, and achievement showcases. Run both `supabase/schema.sql` and `supabase/social-schema.sql` in the Supabase SQL Editor before testing these features. Posts and comments enter a moderation queue and do not appear publicly until approved. This is a controlled test, not a public launch.
 
 ## Publish for free with GitHub Pages
 
@@ -35,9 +35,14 @@ Before public registration, the site operator must finalize the privacy notice, 
 - Do not upload ROMs, game executables, copyrighted game assets, malware, or content you do not have permission to redistribute.
 - Uploaded packages should be restricted to approved formats and size limits, scanned and validated server-side, and reviewed before publication.
 - This site is unofficial and is not affiliated with, endorsed by, or sponsored by Nintendo.
-- Basic account and editable profile screens are implemented but require Supabase configuration and SQL setup.
+- Account and social features require Supabase configuration and both SQL setup files.
 - The Board Maker, online multiplayer, mod repository, real minigame downloads, publishing, and live discussions are roadmap concepts, not implemented services.
 
 ## Display typography
 
 The site self-hosts **Mario Party Hudson** at `assets/fonts/Mario-Party-Hudson-Font.ttf`, supplied by the site owner. The `@font-face` rule loads that local TTF directly. DaFont lists the font under Danny Kidd as 100% Free; source listing: https://www.dafont.com/mario-party-hudson.font. The file has no separate license document in the supplied ZIP, so use it only within the terms set by its font author and confirm permission before commercial distribution. This is a fan-made typeface, not an official Nintendo font package. Paragraph and interface copy use Nunito for readability.
+
+
+## Social hub rollout
+
+See `supabase/social-schema.sql` for the Miiverse-inspired social layer. The hub includes a profile page with preset avatar icons and themes, public creator search, follows, friend requests, a chronological post feed, Yeah reactions, comments, and an achievement cabinet. There are no private messages or image uploads in this first iteration. New posts and comments are held as `pending`; a moderator must review them in Supabase Table Editor and set their status to `approved` before they appear publicly. Reports are recorded for moderator review. Do not open registration broadly until a trusted adult has reviewed privacy, age/terms, moderation coverage, and account deletion procedures.
