@@ -10,16 +10,14 @@
     root=document.createElement("div");
     root.id="harborSocial";
     root.className="harbor-social";
-    root.hidden=true;
-    root.innerHTML='<div class="hs-shell"><header class="hs-top"><a class="hs-brand" href="#home">⚓ <span>COMMUNITY HARBOR</span></a><div class="hs-top-actions"><button data-tab="search">⌕ Search</button><button data-tab="profile">My profile</button><button data-action="account-settings">Account settings</button><button class="hs-close" aria-label="Close Harbor">×</button></div></header><div class="hs-layout"><aside class="hs-sidebar"><button class="hs-nav active" data-tab="feed">🏠 <span>Home feed</span></button><button class="hs-nav" data-tab="friends">👥 <span>Friends</span></button><button class="hs-nav" data-tab="search">🔎 <span>Find players</span></button><button class="hs-nav" data-tab="achievements">🏅 <span>Achievements</span></button><button class="hs-nav" data-tab="profile">⭐ <span>My profile</span></button><button class="hs-nav" id="hsModerationNav" data-tab="moderation" hidden>🛡️ <span>Moderation</span></button><div class="hs-side-note">A friendly place for creators, players, and builders.</div></aside><main class="hs-main"><div class="hs-page" id="hsPage"><div class="hs-loading">Loading your Harbor…</div></div></main><aside class="hs-right"><section class="hs-card"><div class="hs-card-kicker">YOUR VOYAGE</div><div id="hsMiniProfile"></div></section><section class="hs-card hs-guidelines"><b>Keep the Harbor friendly</b><p>Never post private contact details. Be respectful, report problems, and remember that posts are reviewed before appearing publicly.</p><a href="community-guidelines.html" target="_blank">Community Guidelines ↗</a></section></aside></div></div>';
-    document.body.appendChild(root);
+    root.innerHTML='<div class="hs-shell"><header class="hs-top"><div class="hs-brand">⚓ <span>COMMUNITY HARBOR</span><small>THE SOCIAL DECK</small></div><div class="hs-top-actions"><button data-tab="search">⌕ Find players</button><button data-tab="profile">My profile</button></div></header><div class="hs-layout"><aside class="hs-sidebar"><button class="hs-nav active" data-tab="feed">🏠 <span>Home feed</span></button><button class="hs-nav" data-tab="friends">👥 <span>Friends</span></button><button class="hs-nav" data-tab="search">🔎 <span>Find players</span></button><button class="hs-nav" data-tab="achievements">🏅 <span>Achievements</span></button><button class="hs-nav" data-tab="profile">⭐ <span>My profile</span></button><button class="hs-nav" id="hsModerationNav" data-tab="moderation" hidden>🛡️ <span>Moderation</span></button><div class="hs-side-note">A friendly place for creators, players, and builders.</div></aside><main class="hs-main"><div class="hs-page" id="hsPage"><div class="hs-loading">Loading your Harbor…</div></div></main><aside class="hs-right"><section class="hs-card"><div class="hs-card-kicker">YOUR VOYAGE</div><div id="hsMiniProfile"></div></section><section class="hs-card hs-guidelines"><b>Keep the Harbor friendly</b><p>Never post private contact details. Be respectful, report problems, and remember that posts are reviewed before appearing publicly.</p><a href="community-guidelines.html">Community Guidelines ↗</a></section></aside></div></div>';
+    (document.querySelector("#harborMount") || document.body).appendChild(root);
     root.addEventListener("click", handleClick);
     root.addEventListener("submit", handleSubmit);
     return root;
   }
 
-  function show(){ mount().hidden=false; document.body.classList.add("hs-open"); load().catch(showError); }
-  function hide(){ if(root) root.hidden=true; document.body.classList.remove("hs-open"); }
+  function show(){ mount(); load().catch(showError); }
   function page(html){ $("#hsPage",root).innerHTML=html; }
   function showError(error){ page('<div class="hs-empty"><h2>Harbor hit a snag</h2><p>'+esc(error.message||"Please try again.")+'</p><button class="hs-button" data-action="refresh">Try again</button></div>'); }
 
@@ -27,7 +25,7 @@
     client=api().getClient();
     const session=await client.auth.getSession();
     user=session.data?.session?.user;
-    if(!user){ hide(); document.querySelector("#signInBtn").click(); return; }
+    if(!user){ page('<div class="hs-empty"><div>⚓</div><h2>Welcome to the Harbor</h2><p>Sign in to see your profile, meet other players, and join the community.</p><button class="hs-button" data-action="sign-in">Sign in</button></div>'); return; }
     const {data,error}=await client.from("profiles").select("*").eq("id",user.id).single();
     if(error) throw error;
     myProfile=data;
@@ -54,34 +52,35 @@
   function setTab(next){
     if(next==="moderation" && !isOwner) return;
     tab=next;
+    if(window.location.hash!=="#"+next) window.history.replaceState(null,"","#"+next);
     root.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===next));
     load().catch(showError);
   }
 
 
   function renderSuspended(){
-    page('<div class="hs-empty hs-suspended"><div>⚓</div><h2>Harbor access paused</h2><p>Your account currently has a community suspension. You can still sign in and manage your account, but posting, commenting, reactions, follows, and friend requests are unavailable.</p><div class="hs-ban-reason"><b>Reason provided</b><p>'+esc(activeBan.reason||"No reason provided.")+'</p></div><p class="hs-muted">Created '+new Date(activeBan.created_at).toLocaleDateString()+(activeBan.expires_at?' · Expires '+new Date(activeBan.expires_at).toLocaleDateString():' · No expiration set')+'. Contact the site owner through the published support channel if you believe this is a mistake.</p><button class="hs-button hs-secondary" data-action="account-settings">Account settings</button><button class="hs-back" data-action="signout">Sign out</button></div>');
+    page('<div class="hs-empty hs-suspended"><div>⚓</div><h2>Harbor access paused</h2><p>Your account currently has a community suspension. You can still sign in and manage your account, but posting, commenting, reactions, follows, and friend requests are unavailable.</p><div class="hs-ban-reason"><b>Reason provided</b><p>'+esc(activeBan.reason||"No reason provided.")+'</p></div><p class="hs-muted">Created '+new Date(activeBan.created_at).toLocaleDateString()+(activeBan.expires_at?' · Expires '+new Date(activeBan.expires_at).toLocaleDateString():' · No expiration set')+'. Contact the site owner through the published support channel if you believe this is a mistake.</p><button class="hs-back" data-action="signout">Sign out</button></div>');
   }
 
   async function renderModeration(){
     if(!isOwner) throw new Error("Owner access is required to view moderation.");
     page('<div class="hs-heading"><div><div class="hs-kicker">OWNER CONTROL ROOM</div><h1>Moderation desk</h1><p>This private queue is visible only to the Harbor owner.</p></div><span class="hs-pill">🛡 OWNER</span></div><div class="hs-moderation-grid"><section class="hs-mod-section"><h2>📝 Pending posts</h2><div id="hsPendingPosts" class="hs-mod-list">Loading…</div></section><section class="hs-mod-section"><h2>💬 Pending comments</h2><div id="hsPendingComments" class="hs-mod-list">Loading…</div></section><section class="hs-mod-section hs-mod-reports"><h2>⚑ Open reports</h2><div id="hsOpenReports" class="hs-mod-list">Loading…</div></section></div>');
     const [postsResult,commentsResult,reportsResult]=await Promise.all([
-      client.from("harbor_posts").select("id,author_id,body,post_kind,created_at,profiles(username,display_name,avatar_emoji)").eq("status","pending").order("created_at",{ascending:true}).limit(50),
-      client.from("harbor_comments").select("id,post_id,author_id,body,created_at,profiles(username,display_name,avatar_emoji)").eq("status","pending").order("created_at",{ascending:true}).limit(50),
-      client.from("harbor_reports").select("id,reporter_id,target_type,target_id,reason,details,created_at,review_status,profiles(username,display_name)").eq("review_status","open").order("created_at",{ascending:true}).limit(50)
+      client.from("harbor_posts").select("id,author_id,body,post_kind,created_at,author:profiles!harbor_posts_author_id_fkey(username,display_name,avatar_emoji)").eq("status","pending").order("created_at",{ascending:true}).limit(50),
+      client.from("harbor_comments").select("id,post_id,author_id,body,created_at,author:profiles!harbor_comments_author_id_fkey(username,display_name,avatar_emoji)").eq("status","pending").order("created_at",{ascending:true}).limit(50),
+      client.from("harbor_reports").select("id,reporter_id,target_type,target_id,reason,details,created_at,review_status,reporter:profiles!harbor_reports_reporter_id_fkey(username,display_name)").eq("review_status","open").order("created_at",{ascending:true}).limit(50)
     ]);
     if(postsResult.error) throw postsResult.error;
     if(commentsResult.error) throw commentsResult.error;
     if(reportsResult.error) throw reportsResult.error;
-    $("#hsPendingPosts",root).innerHTML=postsResult.data.length?postsResult.data.map(p=>'<article class="hs-mod-item"><div class="hs-mod-meta"><button data-profile="'+p.author_id+'">'+esc(p.profiles?.display_name||"Member")+' · @'+esc(p.profiles?.username||"crew")+'</button><span>'+new Date(p.created_at).toLocaleString()+'</span></div><span class="hs-post-type">'+esc(p.post_kind)+'</span><p>'+esc(p.body)+'</p><div class="hs-mod-actions"><button class="hs-button" data-review-post="'+p.id+'" data-decision="approved">Approve</button><button class="hs-button hs-danger" data-review-post="'+p.id+'" data-decision="rejected">Reject</button></div></article>').join(""):'<p class="hs-muted">No posts waiting for review.</p>';
-    $("#hsPendingComments",root).innerHTML=commentsResult.data.length?commentsResult.data.map(c=>'<article class="hs-mod-item"><div class="hs-mod-meta"><button data-profile="'+c.author_id+'">'+esc(c.profiles?.display_name||"Member")+' · @'+esc(c.profiles?.username||"crew")+'</button><span>'+new Date(c.created_at).toLocaleString()+'</span></div><p>'+esc(c.body)+'</p><small>Post ID: '+esc(c.post_id)+'</small><div class="hs-mod-actions"><button class="hs-button" data-review-comment="'+c.id+'" data-decision="approved">Approve</button><button class="hs-button hs-danger" data-review-comment="'+c.id+'" data-decision="rejected">Reject</button></div></article>').join(""):'<p class="hs-muted">No comments waiting for review.</p>';
-    $("#hsOpenReports",root).innerHTML=reportsResult.data.length?reportsResult.data.map(r=>'<article class="hs-mod-item"><div class="hs-mod-meta"><b>'+esc(r.reason)+'</b><span>'+new Date(r.created_at).toLocaleString()+'</span></div><p>Report on '+esc(r.target_type)+' · item '+esc(r.target_id)+'</p><small>Submitted by @'+esc(r.profiles?.username||"member")+'</small>'+(r.details?'<p>'+esc(r.details)+'</p>':'')+'<div class="hs-mod-actions"><button class="hs-button" data-review-report="'+r.id+'" data-decision="resolved">Resolve</button><button class="hs-button hs-secondary" data-review-report="'+r.id+'" data-decision="dismissed">Dismiss</button></div></article>').join(""):'<p class="hs-muted">No open reports. Nice and calm.</p>';
+    $("#hsPendingPosts",root).innerHTML=postsResult.data.length?postsResult.data.map(p=>'<article class="hs-mod-item"><div class="hs-mod-meta"><button data-profile="'+p.author_id+'">'+esc(p.author?.display_name||"Member")+' · @'+esc(p.author?.username||"crew")+'</button><span>'+new Date(p.created_at).toLocaleString()+'</span></div><span class="hs-post-type">'+esc(p.post_kind)+'</span><p>'+esc(p.body)+'</p><div class="hs-mod-actions"><button class="hs-button" data-review-post="'+p.id+'" data-decision="approved">Approve</button><button class="hs-button hs-danger" data-review-post="'+p.id+'" data-decision="rejected">Reject</button></div></article>').join(""):'<p class="hs-muted">No posts waiting for review.</p>';
+    $("#hsPendingComments",root).innerHTML=commentsResult.data.length?commentsResult.data.map(c=>'<article class="hs-mod-item"><div class="hs-mod-meta"><button data-profile="'+c.author_id+'">'+esc(c.author?.display_name||"Member")+' · @'+esc(c.author?.username||"crew")+'</button><span>'+new Date(c.created_at).toLocaleString()+'</span></div><p>'+esc(c.body)+'</p><small>Post ID: '+esc(c.post_id)+'</small><div class="hs-mod-actions"><button class="hs-button" data-review-comment="'+c.id+'" data-decision="approved">Approve</button><button class="hs-button hs-danger" data-review-comment="'+c.id+'" data-decision="rejected">Reject</button></div></article>').join(""):'<p class="hs-muted">No comments waiting for review.</p>';
+    $("#hsOpenReports",root).innerHTML=reportsResult.data.length?reportsResult.data.map(r=>'<article class="hs-mod-item"><div class="hs-mod-meta"><b>'+esc(r.reason)+'</b><span>'+new Date(r.created_at).toLocaleString()+'</span></div><p>Report on '+esc(r.target_type)+' · item '+esc(r.target_id)+'</p><small>Submitted by @'+esc(r.reporter?.username||"member")+'</small>'+(r.details?'<p>'+esc(r.details)+'</p>':'')+'<div class="hs-mod-actions"><button class="hs-button" data-review-report="'+r.id+'" data-decision="resolved">Resolve</button><button class="hs-button hs-secondary" data-review-report="'+r.id+'" data-decision="dismissed">Dismiss</button></div></article>').join(""):'<p class="hs-muted">No open reports. Nice and calm.</p>';
   }
 
   async function renderFeed(){
     page('<div class="hs-heading"><div><div class="hs-kicker">THE ACTIVITY DECK</div><h1>Harbor feed</h1><p>See what the crew is creating and discussing.</p></div><span class="hs-pill">COMMUNITY</span></div><form class="hs-compose" data-form="post"><div class="hs-compose-head"><span class="hs-avatar">'+esc(myProfile.avatar_emoji||"⭐")+'</span><div><b>'+esc(myProfile.display_name)+'</b><small>@'+esc(myProfile.username)+'</small></div></div><textarea name="body" maxlength="400" required placeholder="What’s happening on your cruise? Share an idea, a project, or a question…"></textarea><div class="hs-compose-bottom"><select name="post_kind" aria-label="Post type"><option value="journal">Play journal</option><option value="discussion">Discussion</option><option value="showcase">Creator showcase</option></select><span>400 characters · reviewed before publishing</span><button class="hs-button" type="submit">Send post ✦</button></div><p class="hs-feedback"></p></form><div class="hs-feed" id="hsFeed"><div class="hs-loading">Loading posts…</div></div>');
-    const {data:posts,error}=await client.from("harbor_posts").select("id,author_id,body,post_kind,created_at,profiles(username,display_name,avatar_emoji)").eq("status","approved").order("created_at",{ascending:false}).limit(40);
+    const {data:posts,error}=await client.from("harbor_posts").select("id,author_id,body,post_kind,created_at,author:profiles!harbor_posts_author_id_fkey(username,display_name,avatar_emoji)").eq("status","approved").order("created_at",{ascending:false}).limit(40);
     if(error) throw error;
     if(!posts.length){ $("#hsFeed",root).innerHTML='<div class="hs-empty"><div>🌊</div><h3>The water is calm… for now!</h3><p>No community posts have been approved yet. Your first post will appear here after a moderator reviews it.</p></div>'; return; }
     const ids=posts.map(p=>p.id);
@@ -90,7 +89,7 @@
       client.from("harbor_comments").select("post_id").in("post_id",ids).eq("status","approved")
     ]);
     $("#hsFeed",root).innerHTML=posts.map(p=>{
-      const profile=p.profiles||{};
+      const profile=p.author||{};
       const likes=(reactions||[]).filter(r=>r.post_id===p.id);
       const reacted=likes.some(r=>r.user_id===user.id);
       const count=(comments||[]).filter(c=>c.post_id===p.id).length;
@@ -157,9 +156,9 @@
   }
 
   async function showComments(postId){
-    const {data:comments,error}=await client.from("harbor_comments").select("id,author_id,body,created_at,profiles(username,display_name,avatar_emoji)").eq("post_id",postId).eq("status","approved").order("created_at");
+    const {data:comments,error}=await client.from("harbor_comments").select("id,author_id,body,created_at,author:profiles!harbor_comments_author_id_fkey(username,display_name,avatar_emoji)").eq("post_id",postId).eq("status","approved").order("created_at");
     if(error) throw error;
-    const html=(comments||[]).map(c=>'<div class="hs-comment"><span class="hs-avatar">'+esc(c.profiles?.avatar_emoji||"⭐")+'</span><div><b>'+esc(c.profiles?.display_name||"Crew member")+'</b><small>@'+esc(c.profiles?.username||"crew")+'</small><p>'+esc(c.body)+'</p></div></div>').join("")||'<p class="hs-muted">No approved comments yet.</p>';
+    const html=(comments||[]).map(c=>'<div class="hs-comment"><span class="hs-avatar">'+esc(c.author?.avatar_emoji||"⭐")+'</span><div><b>'+esc(c.author?.display_name||"Crew member")+'</b><small>@'+esc(c.author?.username||"crew")+'</small><p>'+esc(c.body)+'</p></div></div>').join("")||'<p class="hs-muted">No approved comments yet.</p>';
     page('<button class="hs-back" data-tab="feed">← Back to feed</button><h1>Post conversation</h1>'+html+'<form class="hs-comment-form" data-form="comment" data-post-id="'+postId+'"><textarea name="body" maxlength="240" required placeholder="Add a friendly comment…"></textarea><button class="hs-button">Submit comment</button><p class="hs-muted">Comments are reviewed before appearing publicly.</p><p class="hs-feedback"></p></form>');
   }
 
@@ -218,17 +217,16 @@
   async function handleClick(event){
     const target=event.target.closest("button");
     if(!target) return;
-    if(target.matches(".hs-close")) return hide();
     if(target.dataset.tab) return setTab(target.dataset.tab);
     if(target.dataset.profile) { await renderProfile(target.dataset.profile,false).catch(showError); return; }
     if(target.dataset.action==="refresh") return load().catch(showError);
     if(target.dataset.action==="edit-profile") return renderEditProfile();
-    if(target.dataset.action==="account-settings") { hide(); window.dispatchEvent(new CustomEvent("harbor:account-settings")); return; }
+    if(target.dataset.action==="sign-in") { document.querySelector("#signInBtn")?.click(); return; }
 
     if(target.dataset.action==="signout") {
       const result=await client.auth.signOut();
       if(result.error) return showError(result.error);
-      hide(); document.querySelector("#signInBtn").click(); return;
+      user=null; myProfile=null; isOwner=false; page('<div class="hs-empty"><div>⚓</div><h2>You are signed out</h2><p>Sign in again whenever you are ready to return to the Harbor.</p><button class="hs-button" data-action="sign-in">Sign in</button></div>'); return;
     }
     if(target.dataset.reviewPost || target.dataset.reviewComment){
       if(!isOwner) return showError(new Error("Owner access is required."));
@@ -308,7 +306,15 @@
     const theme=$('select[name="profile_theme"]',root); if(theme) theme.value=p.profile_theme||"sunshine";
   }
 
-  window.addEventListener("harbor:open-social",show);
-  window.MP7HarborSocial=Object.freeze({open:show});
+  const validTabs=["feed","friends","search","achievements","profile","moderation"];
+  const requestedTab=window.location.hash.slice(1);
+  if(validTabs.includes(requestedTab)) tab=requestedTab;
+  window.addEventListener("harbor:open-profile",()=>setTab("profile"));
+  window.addEventListener("hashchange",()=>{
+    const requested=window.location.hash.slice(1);
+    if(validTabs.includes(requested) && requested!==tab) setTab(requested);
+  });
+  window.MP7HarborSocial=Object.freeze({open:show,openProfile:()=>setTab("profile")});
   mount();
+  show();
 })();
