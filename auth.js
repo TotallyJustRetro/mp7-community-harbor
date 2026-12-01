@@ -203,7 +203,7 @@
         if (result.data.session) {
           currentUser = result.data.user;
           updateHeader();
-          await showAccount(result.data.user);
+          window.location.href = "harbor.html#profile";
         } else {
           setView("Check your email!", "✉",
             '<div class="auth-intro"><p>Your registration request was received. Open the verification email and follow its link to confirm your address before signing in.</p>' +
@@ -218,7 +218,7 @@
         if (result.error) throw result.error;
         currentUser = result.data.user;
         updateHeader();
-        await showAccount(result.data.user);
+        window.location.href = "harbor.html#profile";
       } else if (action === "forgot") {
         const result = await client.auth.resetPasswordForEmail(formValue(form, "email").toLowerCase(), {
           redirectTo: redirectUrl()
@@ -279,10 +279,7 @@
       else if (view === "login") showLogin();
       else if (view === "forgot") showForgotPassword();
       else if (view === "change-password") showChangePassword();
-      else if (view === "account") {
-        try { await showAccount(); }
-        catch (error) { setView("Account unavailable", "⚠", "<p>" + escapeHtml(friendlyError(error)) + "</p>"); }
-      }
+      else if (view === "account") { window.location.href = "harbor.html#profile"; }
       return;
     }
 
@@ -303,20 +300,9 @@
     signInButton.addEventListener("click", async () => {
       if (!backend()?.isConfigured()) return showSetup();
       if (!currentUser) return showWelcome();
-      try {
-        window.dispatchEvent(new CustomEvent("harbor:open-social"));
-      } catch (error) {
-        setView("Account unavailable", "⚠",
-          "<p>" + escapeHtml(friendlyError(error)) + "</p>" +
-          '<button class="btn btn-coral auth-full-button" type="button" data-auth-action="signout">Sign out</button>');
-      }
+      window.location.href = "harbor.html#profile";
     });
   }
-
-  window.addEventListener("harbor:account-settings", () => {
-    if (!currentUser) return showWelcome();
-    showAccount().catch(error => setView("Account unavailable", "⚠", "<p>" + escapeHtml(friendlyError(error)) + "</p>"));
-  });
 
   const closeButton = $auth("#modalClose");
   if (closeButton) closeButton.addEventListener("click", () => { modal.hidden = true; modalActions.hidden = false; });
