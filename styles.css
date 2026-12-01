@@ -2278,3 +2278,128 @@ img.hs-profile-avatar{object-fit:cover}
   background:linear-gradient(180deg,#ff9c94,#df5d62);
   box-shadow:0 4px 0 #a13f48;
 }
+
+
+/* Profile cover and identity layout fix.
+   Keep the uploaded cover image visible and prevent the player name
+   from being pulled up over the cover/banner. The avatar alone overlaps. */
+.hs-profile-only .hs-profile-card {
+  overflow: hidden;
+}
+.hs-profile-only .hs-profile-cover {
+  position: relative;
+  height: 250px;
+  isolation: isolate;
+  overflow: hidden;
+}
+.hs-profile-only .hs-profile-cover-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.hs-profile-only .hs-profile-cover::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(5, 42, 66, .05), rgba(5, 42, 66, .14));
+}
+.hs-profile-only .hs-profile-cover-sticker {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: auto;
+  bottom: auto;
+  z-index: 2;
+}
+.hs-profile-only .hs-profile-body {
+  position: relative;
+  padding: 20px clamp(16px, 3vw, 34px) 29px;
+}
+.hs-profile-only .hs-profile-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  position: relative;
+  z-index: 3;
+  margin: 0;
+  padding: 0 0 16px;
+  border-bottom: 2px solid #e8ddb9;
+}
+.hs-profile-only .hs-profile-identity {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+.hs-profile-only .hs-profile-identity > div {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  padding-top: 3px;
+}
+.hs-profile-only .hs-profile-avatar {
+  position: relative;
+  z-index: 4;
+  align-self: flex-start;
+  flex: 0 0 108px;
+  width: 108px;
+  height: 108px;
+  margin: -66px 0 0;
+  border: 6px solid #fff;
+  border-radius: 25px;
+}
+.hs-profile-only .hs-profile-identity h1 {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.12;
+  margin: 0;
+}
+.hs-profile-only .hs-profile-identity > div > span:not(.hs-owner-badge) {
+  display: block;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.hs-profile-only .hs-profile-title > .hs-button {
+  flex: 0 0 auto;
+  margin: 2px 0 0;
+}
+@media (max-width: 760px) {
+  .hs-profile-only .hs-profile-cover { height: 190px; }
+  .hs-profile-only .hs-profile-body { padding: 16px 16px 24px; }
+  .hs-profile-only .hs-profile-title {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .hs-profile-only .hs-profile-avatar {
+    flex-basis: 88px;
+    width: 88px;
+    height: 88px;
+    margin-top: -52px;
+    border-radius: 21px;
+  }
+  .hs-profile-only .hs-profile-title > .hs-button {
+    align-self: flex-start;
+  }
+}
+@media (max-width: 420px) {
+  .hs-profile-only .hs-profile-cover { height: 155px; }
+  .hs-profile-only .hs-profile-body { padding-inline: 12px; }
+  .hs-profile-only .hs-profile-identity { gap: 10px; }
+  .hs-profile-only .hs-profile-avatar {
+    flex-basis: 72px;
+    width: 72px;
+    height: 72px;
+    margin-top: -42px;
+    border-width: 4px;
+  }
+  .hs-profile-only .hs-profile-identity h1 { font-size: 22px; }
+}
