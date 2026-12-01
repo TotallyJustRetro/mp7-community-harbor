@@ -2500,7 +2500,7 @@ img.hs-profile-avatar{object-fit:cover}
   width:43px;height:43px;
   padding:0;
   border:3px solid #fff;
-  border-radius:15px;
+  border-radius:50%;
   background:linear-gradient(180deg,#baa7ed,#775cb8);
   box-shadow:0 3px 0 #493878,0 5px 0 rgba(79,48,32,.15);
   color:#fff;
