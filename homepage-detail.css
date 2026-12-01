@@ -876,3 +876,452 @@ body.homepage .maker-actions .btn-outline{
   body.homepage .maker-actions{gap:9px}
   body.homepage .maker-actions .btn{font-size:9px;padding:10px 12px}
 }
+
+
+/* -------------------------------------------------------------------------
+   Character-led cruise deck refresh.
+   The shared Harbor header is intentionally untouched; this is homepage-only.
+   ------------------------------------------------------------------------- */
+body.homepage{
+  background:
+    radial-gradient(circle at 14px 14px,rgba(255,255,255,.68) 1.5px,transparent 2.5px) 0 0/34px 34px,
+    radial-gradient(ellipse at 87% 8%,rgba(92,216,202,.2),transparent 29%),
+    linear-gradient(180deg,#e2fbf3 0%,#f8f8e9 48%,#e2f6f4 100%);
+}
+body.homepage main#home{padding-bottom:34px}
+body.homepage .hero{
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  gap:10px;
+  min-height:460px;
+  margin-top:27px;
+  padding:10px;
+  overflow:hidden;
+  border:7px solid #fff;
+  border-radius:29px;
+  background:
+    radial-gradient(circle at 4% 11%,rgba(255,255,255,.7) 0 5px,transparent 6px),
+    radial-gradient(circle at 48% 90%,rgba(255,255,255,.65) 0 4px,transparent 5px),
+    linear-gradient(110deg,#fff0b8 0%,#fff8db 48%,#a9e8dc 48%,#62c9c4 100%);
+  box-shadow:0 0 0 3px #137f9c,0 7px 0 #a96d3f,0 18px 30px rgba(8,58,79,.17);
+}
+body.homepage .hero:before{
+  content:"";
+  inset:auto auto 22px 20px;
+  width:90px;height:24px;
+  border-radius:50%;
+  background:rgba(255,255,255,.55);
+  filter:blur(7px);
+}
+body.homepage .hero-copy{
+  position:relative;
+  z-index:2;
+  align-self:center;
+  padding:33px 24px 34px 32px;
+}
+body.homepage .hero-copy .eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 11px;
+  border:2px solid #fff;
+  border-radius:999px;
+  background:#087d99;
+  box-shadow:0 3px 0 #075c79;
+  color:#e5fff5;
+  font-size:9px;
+  letter-spacing:1.2px;
+}
+body.homepage .hero-title{
+  margin:17px 0 12px;
+  font:1000 clamp(39px,4.5vw,58px)/.91 "Baloo 2",sans-serif;
+  letter-spacing:-1.3px;
+  text-shadow:0 3px 0 rgba(255,255,255,.8),0 6px 0 rgba(6,76,101,.09);
+}
+body.homepage .hero-title-orange{color:#f29a37}
+body.homepage .hero-title-coral{color:#ed685e}
+body.homepage .hero-title-aqua{color:#138ba2}
+body.homepage .hero-lede{
+  max-width:420px;
+  color:#476a74;
+  font-size:12px;
+  line-height:1.7;
+  font-weight:800;
+}
+body.homepage .hero-buttons{gap:13px;margin-top:19px}
+body.homepage .hero-buttons .btn{
+  min-height:44px;
+  border:3px solid #fff;
+  border-radius:14px;
+  font-size:11px;
+}
+body.homepage .hero-buttons .btn-coral{
+  background:linear-gradient(180deg,#ff9580,#ee6259);
+  box-shadow:0 5px 0 #b94b48;
+}
+body.homepage .hero-buttons .btn-outline{
+  background:#fff9e9;
+  color:#17657b;
+  box-shadow:0 5px 0 #d8bf79;
+}
+body.homepage .hero-note{
+  margin-top:22px;
+  color:#5c8583;
+  font-size:8px;
+  letter-spacing:1.35px;
+  font-weight:1000;
+}
+body.homepage .hero-art{
+  min-height:420px;
+  margin:3px;
+  overflow:hidden;
+  border:6px solid #fff;
+  border-radius:23px;
+  background:
+    radial-gradient(circle at 79% 21%,#fff1ad 0 47px,transparent 49px),
+    radial-gradient(ellipse at 48% 100%,#28a6a6 0%,transparent 54%),
+    linear-gradient(155deg,#8be5dc 0%,#49c0c5 62%,#147b9f 100%);
+  box-shadow:0 0 0 3px #dfb84d,0 7px 0 #96623b,0 12px 22px rgba(7,57,78,.16);
+}
+body.homepage .hero-scene{
+  position:absolute;
+  left:0;right:0;bottom:34px;
+  width:100%;
+  height:auto;
+  max-height:76%;
+  padding:0 7px;
+  object-fit:contain;
+  object-position:center bottom;
+  border-radius:17px;
+  filter:drop-shadow(0 7px 0 rgba(5,62,82,.12));
+}
+body.homepage .hero-art:after{
+  inset:0;
+  border-radius:16px;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.16),transparent 39%),
+    linear-gradient(0deg,rgba(3,54,76,.15),transparent 21%);
+}
+body.homepage .hero-art-ribbon{
+  position:absolute;
+  z-index:3;
+  top:15px;left:15px;
+  padding:8px 12px;
+  border:3px solid #fff;
+  border-radius:11px;
+  background:linear-gradient(180deg,#ffeb8b,#ffc64b);
+  box-shadow:0 4px 0 #b17b2a;
+  color:#73521c;
+  font-size:8px;
+  font-weight:1000;
+  letter-spacing:1.2px;
+  transform:rotate(-3deg);
+}
+body.homepage .hero-art-ribbon span{color:#e66a54;margin-left:3px}
+body.homepage .hero-art-sky{position:absolute;inset:0;z-index:1;pointer-events:none}
+body.homepage .hero-cloud{
+  position:absolute;
+  width:65px;height:22px;
+  border-radius:30px;
+  background:rgba(255,255,255,.48);
+  filter:blur(.2px);
+}
+body.homepage .hero-cloud:before,.hero-cloud:after{
+  content:"";
+  position:absolute;
+  bottom:3px;
+  border-radius:50%;
+  background:inherit;
+}
+body.homepage .hero-cloud:before{left:10px;width:25px;height:25px}
+body.homepage .hero-cloud:after{left:30px;width:20px;height:20px}
+body.homepage .cloud-one{top:98px;left:10%;transform:scale(.78)}
+body.homepage .cloud-two{top:132px;right:11%;transform:scale(.62)}
+body.homepage .hero-star{
+  position:absolute;
+  color:#fff9cf;
+  text-shadow:0 2px 0 rgba(157,111,32,.45);
+}
+body.homepage .star-one{top:85px;right:15%;font-size:27px}
+body.homepage .star-two{top:188px;left:7%;font-size:22px}
+body.homepage .star-three{top:67px;left:48%;font-size:14px}
+body.homepage .hero-sticker{
+  top:16px;right:16px;
+  width:70px;height:70px;
+  border:4px solid #fff;
+  background:linear-gradient(145deg,#fff4a2,#ffc43e);
+  box-shadow:0 4px 0 #b57a26,0 8px 16px rgba(26,54,62,.18);
+  color:#704b18;
+  transform:rotate(8deg);
+}
+body.homepage .hero-sticker b{font-size:25px}
+body.homepage .art-caption{
+  right:14px;bottom:12px;
+  padding:7px 10px;
+  border:2px solid #fff;
+  border-radius:9px;
+  background:#fff6d6;
+  box-shadow:0 3px 0 #c89b47;
+  color:#15566d;
+  font-size:8px;
+}
+body.homepage .hero-credit{
+  left:13px;bottom:13px;
+  max-width:52%;
+  padding:5px 7px;
+  border-radius:7px;
+  background:rgba(3,52,74,.8);
+  color:#fff;
+  font-size:7px;
+}
+
+/* Captain's deck: Toadsworth welcomes the crew; Bowser supplies the warning. */
+body.homepage .captain-deck{
+  position:relative;
+  display:grid;
+  grid-template-columns:118px minmax(0,1fr) 294px;
+  align-items:center;
+  gap:17px;
+  min-height:174px;
+  margin-top:23px;
+  padding:14px 18px 13px 9px;
+  overflow:hidden;
+  border:5px solid #fff;
+  border-radius:22px;
+  background:
+    radial-gradient(circle at 15px 15px,rgba(15,121,142,.1) 1.3px,transparent 2px) 0 0/24px 24px,
+    linear-gradient(100deg,#fff1c3 0%,#fff9e5 53%,#e2f5dc 100%);
+  box-shadow:0 0 0 2px #e2bd5a,0 6px 0 #ab7440,0 12px 20px rgba(11,62,77,.11);
+}
+body.homepage .captain-portrait{
+  align-self:stretch;
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  min-width:0;
+  overflow:hidden;
+}
+body.homepage .captain-portrait img{
+  display:block;
+  max-width:100%;
+  height:158px;
+  object-fit:contain;
+  object-position:center bottom;
+  filter:drop-shadow(0 4px 0 rgba(65,75,43,.15));
+}
+body.homepage .captain-message{min-width:0;padding:8px 0}
+body.homepage .captain-kicker{
+  color:#188c92;
+  font-size:8px;
+  font-weight:1000;
+  letter-spacing:1.3px;
+}
+body.homepage .captain-kicker span{color:#edae35;font-size:15px;vertical-align:-1px}
+body.homepage .captain-message h2{
+  margin:4px 0;
+  color:#15536d;
+  font:1000 27px/1 "Baloo 2",sans-serif;
+  letter-spacing:-.3px;
+}
+body.homepage .captain-message p{
+  max-width:520px;
+  margin:6px 0 8px;
+  color:#5b7479;
+  font-size:10px;
+  line-height:1.55;
+  font-weight:750;
+}
+body.homepage .captain-message>a{
+  display:inline-block;
+  padding:6px 10px;
+  border:2px solid #fff;
+  border-radius:9px;
+  background:linear-gradient(180deg,#83e4d3,#48bba9);
+  box-shadow:0 3px 0 #268a7c;
+  color:#104d61;
+  font-size:9px;
+  font-weight:1000;
+}
+body.homepage .captain-message small{
+  display:block;
+  margin-top:7px;
+  color:#9a947d;
+  font-size:7px;
+}
+body.homepage .captain-message small a{color:#427d86;text-decoration:underline}
+body.homepage .bowser-watch{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:130px;
+  padding:10px 12px;
+  overflow:hidden;
+  border:3px solid #fff;
+  border-radius:15px;
+  background:
+    radial-gradient(circle at 91% 12%,rgba(255,255,255,.13) 0 2px,transparent 3px),
+    linear-gradient(140deg,#27324c,#111b36 75%);
+  box-shadow:0 4px 0 #0a1025;
+}
+body.homepage .bowser-watch:after{
+  content:"";
+  position:absolute;
+  right:-22px;bottom:-36px;
+  width:108px;height:108px;
+  border:11px solid rgba(239,86,69,.22);
+  border-radius:50%;
+}
+body.homepage .bowser-portrait{
+  z-index:1;
+  display:grid;
+  place-items:center;
+  flex:0 0 79px;
+  width:79px;height:91px;
+  overflow:hidden;
+  border:3px solid #f8c85c;
+  border-radius:13px;
+  background:linear-gradient(145deg,#f6e7bc,#dcaa62);
+  box-shadow:0 3px 0 #9e6831;
+}
+body.homepage .bowser-portrait img{
+  width:100%;height:100%;
+  object-fit:contain;
+  transform:scale(1.15);
+}
+body.homepage .bowser-copy{position:relative;z-index:1;min-width:0}
+body.homepage .bowser-kicker{
+  display:block;
+  margin-bottom:3px;
+  color:#ffcf6b;
+  font-size:7px;
+  font-weight:1000;
+  letter-spacing:1.1px;
+}
+body.homepage .bowser-copy strong{
+  display:block;
+  color:#fff;
+  font:1000 19px/.98 "Baloo 2",sans-serif;
+  letter-spacing:.4px;
+  text-shadow:0 2px 0 #a43836;
+}
+body.homepage .bowser-copy p{
+  margin:5px 0;
+  color:#d9e4e9;
+  font-size:8px;
+  line-height:1.45;
+}
+body.homepage .bowser-copy a{
+  color:#ffd779;
+  font-size:7px;
+  font-weight:900;
+  text-decoration:underline;
+}
+
+/* Make the rest of the homepage feel like one playful game interface. */
+body.homepage .quick-stats{margin-top:22px;gap:14px}
+body.homepage .stat-card{
+  min-height:88px;
+  border-width:4px;
+  border-radius:19px;
+  box-shadow:0 5px 0 #c9ad68,0 10px 17px rgba(13,66,79,.1);
+}
+body.homepage .stat-card:nth-child(2){box-shadow:0 5px 0 #78b99c,0 10px 17px rgba(13,66,79,.1)}
+body.homepage .stat-card:nth-child(3){box-shadow:0 5px 0 #d4a94a,0 10px 17px rgba(13,66,79,.1)}
+body.homepage .stat-card:nth-child(4){box-shadow:0 5px 0 #a998d0,0 10px 17px rgba(13,66,79,.1)}
+body.homepage .section.shell{
+  padding:29px 28px 31px;
+  border:5px solid #fff;
+  border-radius:23px;
+  background:linear-gradient(180deg,rgba(255,255,250,.98),rgba(247,252,236,.96));
+  box-shadow:0 0 0 2px rgba(33,148,153,.25),0 7px 0 rgba(75,144,135,.32),0 14px 22px rgba(6,59,77,.08);
+}
+body.homepage .section-heading{gap:18px}
+body.homepage .section-heading h2{
+  color:#14506c;
+  font:1000 clamp(31px,3.5vw,42px)/1.04 "Baloo 2",sans-serif;
+  letter-spacing:-.6px;
+}
+body.homepage .section-heading h2 span{color:#ee765d}
+body.homepage .eyebrow.dark-eyebrow{color:#1a9997}
+body.homepage .section-heading p{max-width:620px;color:#648088;font-size:11px}
+body.homepage .toolbar{
+  border:3px solid #fff;
+  border-radius:15px;
+  background:linear-gradient(180deg,#ffe99d,#ffcf50);
+  box-shadow:0 4px 0 #c99532;
+}
+body.homepage .creation-card{
+  border:4px solid #fff;
+  border-radius:19px;
+  box-shadow:0 5px 0 #c9b475,0 10px 17px rgba(10,62,83,.1);
+}
+body.homepage .thumb{height:194px}
+body.homepage .card-body h3{font-size:20px}
+body.homepage .maker-banner{
+  border:7px solid #fff;
+  border-radius:24px;
+  box-shadow:0 0 0 3px #e2bd5e,0 7px 0 #966239,0 15px 25px rgba(7,56,77,.16);
+}
+body.homepage .mod-card{
+  border:4px solid #fff;
+  border-radius:20px;
+  box-shadow:0 5px 0 #ac9bd0,0 10px 18px rgba(12,65,82,.1);
+}
+body.homepage .minigame-section{
+  border-top:8px solid #eec95f;
+  border-bottom:8px solid #eec95f;
+  box-shadow:inset 0 1px rgba(255,255,255,.18),inset 0 -1px rgba(255,255,255,.18);
+}
+body.homepage .mini-card{
+  border:4px solid #fff;
+  border-radius:20px;
+  box-shadow:0 5px 0 #0a344e,0 12px 20px rgba(0,0,0,.18);
+}
+body.homepage .discussion-panel,body.homepage .creator-panel{
+  border:4px solid #fff;
+  border-radius:20px;
+  box-shadow:0 5px 0 rgba(10,73,86,.2),0 10px 18px rgba(12,65,82,.1);
+}
+body.homepage .newsletter{
+  border:5px solid #fff;
+  border-radius:22px;
+  box-shadow:0 0 0 2px #72c7b5,0 6px 0 #4e9e89,0 12px 20px rgba(15,67,75,.1);
+}
+body.homepage .site-footer{border-top-width:9px}
+
+@media(max-width:1120px){
+  body.homepage .hero{grid-template-columns:1fr;gap:8px}
+  body.homepage .hero-copy{padding:25px 22px 18px}
+  body.homepage .hero-art{min-height:335px}
+  body.homepage .captain-deck{grid-template-columns:105px minmax(0,1fr);gap:12px}
+  body.homepage .bowser-watch{grid-column:1/-1;min-height:105px;justify-content:center}
+}
+@media(max-width:560px){
+  body.homepage .hero{padding:6px;margin-top:16px}
+  body.homepage .hero-copy{padding:21px 13px 16px}
+  body.homepage .hero-title{font-size:clamp(38px,12vw,51px)}
+  body.homepage .hero-art{min-height:245px}
+  body.homepage .hero-scene{bottom:28px;max-height:78%;padding:0 3px}
+  body.homepage .hero-art-ribbon{top:10px;left:10px;font-size:7px}
+  body.homepage .hero-sticker{width:58px;height:58px;right:9px;top:9px}
+  body.homepage .hero-sticker b{font-size:20px}
+  body.homepage .art-caption{right:8px;bottom:8px;font-size:7px}
+  body.homepage .hero-credit{left:8px;bottom:8px;font-size:6px}
+  body.homepage .captain-deck{
+    grid-template-columns:83px minmax(0,1fr);
+    gap:8px;
+    margin-top:16px;
+    padding:10px 9px;
+    border-width:4px;
+  }
+  body.homepage .captain-portrait img{height:132px;max-width:100%}
+  body.homepage .captain-message h2{font-size:21px}
+  body.homepage .captain-message p{font-size:9px}
+  body.homepage .bowser-watch{grid-column:1/-1;justify-content:flex-start;min-height:100px}
+  body.homepage .bowser-portrait{flex-basis:70px;width:70px;height:79px}
+  body.homepage .section.shell{padding:20px 13px;margin-top:24px;border-width:4px}
+  body.homepage .section-heading{align-items:flex-start;flex-direction:column;gap:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  body.homepage *,body.homepage *:before,body.homepage *:after{scroll-behavior:auto!important;transition:none!important}
+}
