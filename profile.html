@@ -38,7 +38,7 @@
   const mobileMenu=document.querySelector("#mobileMenu");
   const mainNav=document.querySelector("#mainNav");
   mobileMenu.addEventListener("click",()=>{const open=mainNav.classList.toggle("open");mobileMenu.setAttribute("aria-expanded",String(open));});
-  mainNav.querySelectorAll(".dock-nav-btn").forEach(link=>link.addEventListener("click",()=>{mainNav.classList.remove("open");mobileMenu.setAttribute("aria-expanded","false");}));
+  mainNav.querySelectorAll(".nav-link").forEach(link=>link.addEventListener("click",()=>{mainNav.classList.remove("open");mobileMenu.setAttribute("aria-expanded","false");}));
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
