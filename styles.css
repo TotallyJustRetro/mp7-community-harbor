@@ -1294,7 +1294,7 @@ img.hs-avatar-photo{
   width:92px;height:92px;flex:0 0 92px;
   display:grid;place-items:center;
   margin-top:-65px;
-  position:relative;z-index:2;
+  position:relative;left:auto;bottom:auto;z-index:2;
   border:5px solid #fff;border-radius:25px;
   background:linear-gradient(145deg,#fff2bd,#ffc6a6);
   box-shadow:0 4px 0 #c8a66e,0 7px 18px #133c551e;
