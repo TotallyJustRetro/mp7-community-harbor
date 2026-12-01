@@ -203,7 +203,7 @@
         if (result.data.session) {
           currentUser = result.data.user;
           updateHeader();
-          window.location.href = "harbor.html#profile";
+          window.location.href = signInButton?.dataset.accountUrl || "profile.html";
         } else {
           setView("Check your email!", "✉",
             '<div class="auth-intro"><p>Your registration request was received. Open the verification email and follow its link to confirm your address before signing in.</p>' +
@@ -218,7 +218,7 @@
         if (result.error) throw result.error;
         currentUser = result.data.user;
         updateHeader();
-        window.location.href = "harbor.html#profile";
+        window.location.href = signInButton?.dataset.afterAuth || "profile.html";
       } else if (action === "forgot") {
         const result = await client.auth.resetPasswordForEmail(formValue(form, "email").toLowerCase(), {
           redirectTo: redirectUrl()
@@ -279,7 +279,7 @@
       else if (view === "login") showLogin();
       else if (view === "forgot") showForgotPassword();
       else if (view === "change-password") showChangePassword();
-      else if (view === "account") { window.location.href = "harbor.html#profile"; }
+      else if (view === "account") { window.location.href = signInButton?.dataset.afterAuth || "profile.html"; }
       return;
     }
 
@@ -300,7 +300,7 @@
     signInButton.addEventListener("click", async () => {
       if (!backend()?.isConfigured()) return showSetup();
       if (!currentUser) return showWelcome();
-      window.location.href = "harbor.html#profile";
+      window.location.href = signInButton?.dataset.afterAuth || "profile.html";
     });
   }
 

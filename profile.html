@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#092d49">
+<title>My Player Card — MP7 Community Harbor</title>
+<link rel="stylesheet" href="styles.css?v=mp7-gamecube-plaza-2">
+</head>
+<body data-harbor-view="profile">
+<div class="top-ribbon">✦ FAN-MADE COMMUNITY HUB · NOT AFFILIATED WITH NINTENDO ✦</div>
+<header class="site-header">
+<a class="brand" href="index.html#home"><span class="brand-mark">✦</span><span class="brand-copy"><strong>MP7 <em>COMMUNITY</em></strong><small>THE COMMUNITY HARBOR</small></span></a>
+<nav class="main-nav" aria-label="Main navigation">
+<a class="nav-link" href="index.html#home">Home</a>
+<a class="nav-link" href="harbor.html">Harbor</a>
+<a class="nav-link active" href="profile.html">My Account</a>
+</nav>
+<div class="header-actions"><button class="btn btn-ghost" id="signInBtn" data-after-auth="profile.html" data-account-url="profile.html">Sign in</button></div>
+</header>
+<main id="harborMount"></main>
+<footer class="site-footer"><div class="shell footer-inner"><a class="brand footer-brand" href="index.html#home"><span class="brand-copy"><strong>MP7 <em>COMMUNITY</em></strong><small>THE COMMUNITY HARBOR</small></span></a><p>An unofficial fan community. Not affiliated with or endorsed by Nintendo.</p><div class="footer-links"><a href="harbor.html">Harbor</a><a href="community-guidelines.html">Guidelines</a><a href="privacy.html">Privacy</a></div></div></footer>
+<div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close dialog">×</button><div class="modal-icon" id="modalIcon">✦</div><div class="eyebrow dark-eyebrow">COMMUNITY HARBOR</div><h2 id="modalTitle">Welcome aboard</h2><div id="modalContent"></div><div class="modal-actions" id="modalActions"><button class="btn btn-coral" id="modalOkay">Sounds good</button></div></section></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="backend.js"></script>
+<script src="auth.js"></script>
+<script src="social.js"></script>
+</body>
+</html>
