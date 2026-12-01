@@ -35,7 +35,7 @@ Before public registration, the site operator must finalize the privacy notice, 
 - Do not upload ROMs, game executables, copyrighted game assets, malware, or content you do not have permission to redistribute.
 - Uploaded packages should be restricted to approved formats and size limits, scanned and validated server-side, and reviewed before publication.
 - This site is unofficial and is not affiliated with, endorsed by, or sponsored by Nintendo.
-- Account and social features require Supabase configuration and both SQL setup files.
+- Account, social, and owner moderation features require Supabase configuration and all three SQL setup files.
 - The Board Maker, online multiplayer, mod repository, real minigame downloads, publishing, and live discussions are roadmap concepts, not implemented services.
 
 ## Display typography
@@ -46,3 +46,8 @@ The site self-hosts **Mario Party Hudson** at `assets/fonts/Mario-Party-Hudson-F
 ## Social hub rollout
 
 See `supabase/social-schema.sql` for the Miiverse-inspired social layer. The hub includes a profile page with preset avatar icons and themes, public creator search, follows, friend requests, a chronological post feed, Yeah reactions, comments, and an achievement cabinet. There are no private messages or image uploads in this first iteration. New posts and comments are held as `pending`; a moderator must review them in Supabase Table Editor and set their status to `approved` before they appear publicly. Reports are recorded for moderator review. Do not open registration broadly until a trusted adult has reviewed privacy, age/terms, moderation coverage, and account deletion procedures.
+
+
+## Owner moderation and member bans
+
+See docs/OWNER-MODERATION-SETUP.md and run supabase/owner-moderation.sql after the account and social schemas. Assign the owner role to the site's owner account manually from the Supabase SQL Editor using that account's Auth User UID. The browser cannot assign roles. Only the owner can see pending post/comment reviews and the report queue, approve/reject content, or ban/unban members. Harbor bans block social write actions but do not delete accounts or block Supabase sign-in.
