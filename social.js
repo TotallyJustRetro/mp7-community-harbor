@@ -354,7 +354,7 @@
 
   async function renderEditProfile(){
     const p=myProfile;
-    page('<button class="hs-back" data-tab="profile">← Back to player card</button><div class="hs-heading"><div><div class="hs-kicker">MAKE IT YOURS</div><h1>Customize your player card</h1><p>Give your profile its own look with a picture and a custom cover.</p></div></div><form class="hs-edit-form hs-edit-card" data-form="edit"><label>Username<input name="username" minlength="3" maxlength="20" required value="'+esc(p.username)+'"></label><label>Display name<input name="display_name" maxlength="24" required value="'+esc(p.display_name)+'"></label><label>Profile picture<input type="file" name="avatar_file" accept="image/png,image/jpeg,image/webp"><small>PNG, JPG, or WebP. We crop it square and optimize it before upload.</small>'+(p.avatar_url?'<img class="hs-edit-preview hs-avatar-preview" src="'+esc(p.avatar_url)+'" alt="Current profile picture"><span class="hs-remove-media"><input type="checkbox" name="remove_avatar"> Remove current picture</span>':'')+'</label><label>Backup player icon</label><div class="hs-avatar-picker">'+avatars.map(a=>'<label><input type="radio" name="avatar_emoji" value="'+a+'" '+(a===(p.avatar_emoji||"⭐")?"checked":"")+'><span>'+a+'</span></label>').join("")+'</div><label>Profile background<input type="file" name="cover_file" accept="image/png,image/jpeg,image/webp"><small>Choose a wide image for the banner behind your player card.</small>'+(p.cover_url?'<img class="hs-edit-preview hs-cover-preview" src="'+esc(p.cover_url)+'" alt="Current profile background"><span class="hs-remove-media"><input type="checkbox" name="remove_cover"> Remove current background</span>':'')+'</label><label>About me<textarea name="bio" maxlength="160">'+esc(p.bio||"")+'</textarea><small>160 characters max. Keep personal contact details private.</small></label><label>Profile accent<select name="profile_theme"><option value="sunshine">Sunshine</option><option value="ocean">Ocean</option><option value="coral">Coral</option><option value="berry">Berry</option></select></label><button class="hs-button" type="submit">Save player card ✦</button><p class="hs-feedback"></p><p class="hs-media-note">Images are converted to WebP in your browser before upload. Images only, maximum source size 8 MB each.</p></form>');
+    page('<button class="hs-back" data-tab="profile">← Back to player card</button><div class="hs-heading"><div><div class="hs-kicker">MAKE IT YOURS</div><h1>Customize your player card</h1><p>Give your profile its own look with a picture and a custom cover.</p></div></div><form class="hs-edit-form hs-edit-card" data-form="edit"><label>Username<input name="username" minlength="3" maxlength="20" required value="'+esc(p.username)+'"></label><label>Display name<input name="display_name" maxlength="24" required value="'+esc(p.display_name)+'"></label><label>Profile picture<input type="file" name="avatar_file" accept="image/png,image/jpeg,image/webp"><small>PNG, JPG, or WebP. We crop it square and optimize it before upload.</small>'+(p.avatar_url?'<img class="hs-edit-preview hs-avatar-preview" src="'+esc(p.avatar_url)+'" alt="Current profile picture"><span class="hs-remove-media"><input type="checkbox" name="remove_avatar"> Remove current picture</span>':'')+'</label><label>Backup player icon</label><div class="hs-avatar-picker">'+avatars.map(a=>'<label><input type="radio" name="avatar_emoji" value="'+a+'" '+(a===(p.avatar_emoji||"⭐")?"checked":"")+'><span>'+a+'</span></label>').join("")+'</div><label>Profile background<input type="file" name="cover_file" accept="image/png,image/jpeg,image/webp"><small>Choose a wide image for the banner behind your player card.</small>'+(p.cover_url?'<img class="hs-edit-preview hs-cover-preview" src="'+esc(p.cover_url)+'" alt="Current profile background"><span class="hs-remove-media"><input type="checkbox" name="remove_cover"> Remove current background</span>':'')+'</label><label>About me<textarea name="bio" maxlength="160">'+esc(p.bio||"")+'</textarea><small>160 characters max. Keep personal contact details private.</small></label><label>Profile accent<select name="profile_theme"><option value="sunshine">Sunshine</option><option value="ocean">Ocean</option><option value="coral">Coral</option><option value="berry">Berry</option></select></label><button class="hs-button" type="submit">Save player card ✦</button><p class="hs-feedback"></p><p class="hs-media-note">PNG/JPG/WebP only · up to 8 MB each before conversion · optimized to a maximum 4 MB WebP before upload. Images are public on your player card.</p></form>');
     const theme=$('select[name="profile_theme"]',root); if(theme) theme.value=p.profile_theme||"sunshine";
   }
 
@@ -364,6 +364,10 @@
     if(file.size>8*1024*1024) throw new Error("Each original image must be 8 MB or smaller.");
     if(typeof createImageBitmap!=="function") throw new Error("This browser cannot prepare profile images. Please use an up-to-date browser.");
     const bitmap=await createImageBitmap(file);
+    if(bitmap.width*bitmap.height>40000000 || bitmap.width>12000 || bitmap.height>12000){
+      bitmap.close();
+      throw new Error("That image is too large in pixel dimensions. Choose a smaller image.");
+    }
     const width=kind==="avatar"?512:1600;
     const height=kind==="avatar"?512:500;
     const ratio=width/height;
@@ -377,8 +381,13 @@
     if(!context){bitmap.close();throw new Error("Could not prepare that image.");}
     context.drawImage(bitmap,sx,sy,sw,sh,0,0,width,height);
     bitmap.close();
-    const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/webp",0.84));
+    let blob=null;
+    for(const quality of [0.84,0.72,0.60,0.48]){
+      blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/webp",quality));
+      if(blob && blob.size<=4*1024*1024) break;
+    }
     if(!blob) throw new Error("Could not convert that image. Try another one.");
+    if(blob.size>4*1024*1024) throw new Error("That image could not be compressed below the 4 MB upload limit. Try another image.");
     const path=user.id+"/"+kind+"-"+Date.now()+"-"+Math.floor(Math.random()*100000)+".webp";
     const {error}=await client.storage.from("harbor-profile-media").upload(path,blob,{contentType:"image/webp",cacheControl:"3600",upsert:false});
     if(error){
