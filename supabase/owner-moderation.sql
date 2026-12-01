@@ -14,7 +14,7 @@ begin
   ) then
     alter table public.profiles
       add constraint profiles_role_allowed
-      check (role in ('member','moderator','owner'));
+      check (role in ('member','owner'));
   end if;
 end;
 $$;
@@ -67,7 +67,7 @@ create policy "Members can see their own ban and owner can see all"
 drop policy if exists "Only owner can ban members" on public.harbor_bans;
 create policy "Only owner can ban members"
   on public.harbor_bans for insert to authenticated
-  with check (public.harbor_is_owner() and banned_by = (select auth.uid()));
+  with check (public.harbor_is_owner() and banned_by = (select auth.uid()) and user_id <> (select auth.uid()));
 
 drop policy if exists "Only owner can remove bans" on public.harbor_bans;
 create policy "Only owner can remove bans"
