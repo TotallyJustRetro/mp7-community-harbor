@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMin slice">
+<defs>
+ <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#9a5630"/><stop offset=".45" stop-color="#744024"/><stop offset="1" stop-color="#4d281c"/></linearGradient>
+ <linearGradient id="plank" x2="0" y2="1"><stop stop-color="#c77d42"/><stop offset=".5" stop-color="#99532e"/><stop offset="1" stop-color="#63341f"/></linearGradient>
+ <linearGradient id="beam" x2="0" y2="1"><stop stop-color="#e2a35c"/><stop offset=".18" stop-color="#aa6536"/><stop offset=".55" stop-color="#784125"/><stop offset="1" stop-color="#44251b"/></linearGradient>
+ <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#89e1f3"/><stop offset=".46" stop-color="#2b9fc5"/><stop offset=".48" stop-color="#147da6"/><stop offset="1" stop-color="#075277"/></linearGradient>
+ <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#c1f4ff"/><stop offset=".55" stop-color="#64c9e6"/><stop offset="1" stop-color="#1379a6"/></linearGradient>
+ <radialGradient id="shine" cx=".28" cy=".2"><stop stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <pattern id="grain" width="180" height="116" patternUnits="userSpaceOnUse">
+   <path d="M0 24H180 M0 82H180" stroke="#4b2419" stroke-width="3" opacity=".28"/>
+   <path d="M12 28H168 M7 86H170" stroke="#e8a05c" stroke-width="1.2" opacity=".22"/>
+   <path d="M36 45c22-7 40 8 62 0s39-4 64 2 M14 103c22-6 42 4 57-1" fill="none" stroke="#3d1e16" stroke-width="1.6" opacity=".2"/>
+   <ellipse cx="119" cy="58" rx="24" ry="3" fill="#f4c084" opacity=".08"/>
+ </pattern>
+ <g id="porthole">
+   <circle r="90" fill="#3b211a" stroke="#c18448" stroke-width="13"/>
+   <circle r="77" fill="#d7b07a" stroke="#512b1b" stroke-width="8"/>
+   <circle r="65" fill="url(#glass)" stroke="#f1d29a" stroke-width="7"/>
+   <path d="M-62 3q30-33 62-15t62 5M-60 28q27-22 56-8t65-2" fill="none" stroke="#fff" stroke-width="4" opacity=".32"/>
+   <path d="M-56-37q22-37 54-29t55 20" fill="none" stroke="#fff" stroke-width="11" opacity=".22"/>
+   <circle r="74" fill="none" stroke="#5b3825" stroke-width="4" stroke-dasharray="5 26"/>
+ </g>
+</defs>
+<rect width="1600" height="1000" fill="url(#wall)"/>
+<rect width="1600" height="1000" fill="url(#grain)" opacity=".95"/>
+<!-- central sea and cabin-window wall, mostly left visible around content -->
+<rect x="190" y="95" width="1220" height="780" fill="#0a5b7d" opacity=".92"/>
+<rect x="218" y="125" width="1164" height="700" fill="url(#sea)"/>
+<path d="M218 410q100-24 190 0t190 0 190 0 190 0 190 0 184 0v415H218Z" fill="#0b7195" opacity=".36"/>
+<path d="M218 437q120-20 225 0t225 0 225 0 225 0 264 0" fill="none" stroke="#b7f2f3" stroke-width="5" opacity=".24"/>
+<path d="M218 480q100-14 200 0t200 0 200 0 200 0 200 0 164 0" fill="none" stroke="#e0fcf8" stroke-width="2.5" opacity=".2"/>
+<!-- left wooden wall panels -->
+<rect x="0" y="96" width="238" height="790" fill="url(#plank)"/>
+<rect x="0" y="96" width="238" height="790" fill="url(#grain)"/>
+<path d="M18 100V880M216 100V880" stroke="#3c2019" stroke-width="15"/>
+<path d="M31 100V880M225 100V880" stroke="#d99a57" stroke-width="4" opacity=".7"/>
+<path d="M0 170H238M0 350H238M0 540H238M0 720H238" stroke="#432319" stroke-width="9" opacity=".55"/>
+<path d="M0 177H238M0 357H238M0 547H238M0 727H238" stroke="#d48d4e" stroke-width="2" opacity=".6"/>
+<!-- right wooden wall panels -->
+<rect x="1362" y="96" width="238" height="790" fill="url(#plank)"/>
+<rect x="1362" y="96" width="238" height="790" fill="url(#grain)"/>
+<path d="M1384 100V880M1582 100V880" stroke="#3c2019" stroke-width="15"/>
+<path d="M1375 100V880M1569 100V880" stroke="#d99a57" stroke-width="4" opacity=".7"/>
+<path d="M1362 170H1600M1362 350H1600M1362 540H1600M1362 720H1600" stroke="#432319" stroke-width="9" opacity=".55"/>
+<path d="M1362 177H1600M1362 357H1600M1362 547H1600M1362 727H1600" stroke="#d48d4e" stroke-width="2" opacity=".6"/>
+<!-- beams and deck trim -->
+<path d="M0 98H1600" stroke="#3c211a" stroke-width="18"/>
+<path d="M0 105H1600" stroke="#dda35e" stroke-width="5"/>
+<path d="M0 880H1600" stroke="#3d2018" stroke-width="22"/>
+<path d="M0 871H1600" stroke="#d99a56" stroke-width="7"/>
+<path d="M190 98L250 160M1410 98L1350 160" stroke="#4b271b" stroke-width="28"/>
+<path d="M201 97L257 150M1399 97L1343 150" stroke="#dba05c" stroke-width="5"/>
+<!-- port holes on cabin sides -->
+<g transform="translate(91 276)"><use href="#porthole"/></g>
+<g transform="translate(1508 276)"><use href="#porthole"/></g>
+<!-- hand-drawn doodle notes -->
+<g fill="#3d2018" font-family="Comic Sans MS, cursive" opacity=".9">
+ <text x="28" y="480" font-size="25" transform="rotate(-7 28 480)">Minigame</text>
+ <text x="35" y="516" font-size="24" transform="rotate(-7 35 516)">Scores</text>
+ <text x="35" y="552" font-size="20" transform="rotate(-7 35 552)">12!</text>
+ <text x="1414" y="458" font-size="25" transform="rotate(5 1414 458)">Handy</text>
+ <text x="1420" y="494" font-size="25" transform="rotate(5 1420 494)">Chain</text>
+ <text x="1420" y="530" font-size="25" transform="rotate(5 1420 530)">Chomp!</text>
+ <text x="1422" y="650" font-size="32" transform="rotate(5 1422 650)">100</text>
+ <text x="1425" y="686" font-size="29" transform="rotate(5 1425 686)">Stars!</text>
+</g>
+<g fill="none" stroke="#f2ce72" stroke-width="5" stroke-linecap="round" opacity=".9">
+ <path d="M39 568q25-20 46-4M57 585l-17 21m17-21 17 14M1480 574l-15 18m15-18 12 17"/>
+ <path d="M1417 710q40 12 55 1M1448 730l-15 18m15-18 14 18"/>
+</g>
+<!-- playful stars on beams -->
+<g fill="#ffd453" stroke="#7c4827" stroke-width="3">
+ <path d="m135 132 9 22 23 1-18 14 6 22-20-13-19 13 6-22-18-14 23-1z"/>
+ <path d="m1463 127 7 17 18 1-14 11 5 18-16-10-16 10 5-18-14-11 18-1z"/>
+ <path d="m67 753 6 15 16 1-12 9 4 15-14-9-13 9 4-15-12-9 16-1z"/>
+ <path d="m1532 771 6 15 16 1-12 9 4 15-14-9-13 9 4-15-12-9 16-1z"/>
+</g>
+<!-- side trim rivets -->
+<g fill="#f1c477" stroke="#653a25" stroke-width="3">
+ <circle cx="16" cy="120" r="6"/><circle cx="16" cy="860" r="6"/><circle cx="1584" cy="120" r="6"/><circle cx="1584" cy="860" r="6"/>
+ <circle cx="247" cy="126" r="5"/><circle cx="1353" cy="126" r="5"/><circle cx="247" cy="850" r="5"/><circle cx="1353" cy="850" r="5"/>
+</g>
+</svg>

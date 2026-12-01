@@ -36,8 +36,8 @@
     const open = nav.classList.toggle("open");
     $("#mobileMenu").setAttribute("aria-expanded", String(open));
   });
-  $$(".nav-link").forEach(link => link.addEventListener("click", () => {
-    $$(".nav-link").forEach(item => item.classList.remove("active"));
+  $$(".dock-nav-btn").forEach(link => link.addEventListener("click", () => {
+    $$(".dock-nav-btn").forEach(item => item.classList.remove("active"));
     link.classList.add("active");
     nav.classList.remove("open");
     $("#mobileMenu").setAttribute("aria-expanded", "false");
