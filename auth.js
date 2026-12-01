@@ -304,7 +304,7 @@
       if (!backend()?.isConfigured()) return showSetup();
       if (!currentUser) return showWelcome();
       try {
-        await showAccount();
+        window.dispatchEvent(new CustomEvent("harbor:open-social"));
       } catch (error) {
         setView("Account unavailable", "⚠",
           "<p>" + escapeHtml(friendlyError(error)) + "</p>" +
@@ -312,6 +312,11 @@
       }
     });
   }
+
+  window.addEventListener("harbor:account-settings", () => {
+    if (!currentUser) return showWelcome();
+    showAccount().catch(error => setView("Account unavailable", "⚠", "<p>" + escapeHtml(friendlyError(error)) + "</p>"));
+  });
 
   const closeButton = $auth("#modalClose");
   if (closeButton) closeButton.addEventListener("click", () => { modal.hidden = true; modalActions.hidden = false; });

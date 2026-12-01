@@ -96,3 +96,21 @@ Helpful references:
 - Supabase Auth JavaScript reference: https://supabase.com/docs/reference/javascript/auth-signup
 - Supabase Row Level Security: https://supabase.com/docs/guides/database/postgres/row-level-security
 - Supabase user profile guidance: https://supabase.com/docs/guides/auth/managing-user-data
+
+
+## Social hub database setup
+
+After the original `supabase/schema.sql` has been run, run the complete `supabase/social-schema.sql` file in the Supabase SQL Editor. This adds preset profile avatars/themes, posts, comments, Yeah reactions, follows, friend requests, reports, and the achievement catalogue.
+
+New posts and comments are inserted with `pending` status. They are visible to their author while pending, but are not visible in the public feed until a moderator changes the status to `approved` in the Supabase Table Editor. Set inappropriate submissions to `rejected`. Do not give browser users permission to approve their own content.
+
+The initial social hub deliberately has no private messaging, image uploads, or user-to-user file attachments. Keep registration limited to supervised testing until privacy, age/terms, moderation coverage, and account deletion procedures have been reviewed.
+
+
+## Owner moderation and account roles
+
+After the original account schema and the social schema have both succeeded, run the full supabase/owner-moderation.sql migration. Then follow docs/OWNER-MODERATION-SETUP.md to assign the owner role to your own Auth user.
+
+The website does not provide a role selector. The role is assigned in Supabase SQL Editor using the UUID from Authentication -> Users. Only the owner role can see the moderation desk, inspect all pending posts/comments and reports, approve/reject content, or ban/unban members. Row Level Security enforces these restrictions independently of the UI.
+
+A Harbor ban is a community suspension. It blocks social submissions and interactions but does not delete the Auth account or prevent sign-in. Full sign-in bans are managed separately by a trusted Supabase project administrator.
