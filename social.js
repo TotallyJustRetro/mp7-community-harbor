@@ -254,12 +254,12 @@
                 <div class="hs-pass-stat-grid">
                   <div><small>FRIENDS</small><b>${Number(friends)||0}</b></div>
                   <div><small>FOLLOWERS</small><b>${Number(followers)||0}</b></div>
-                  <div><small>POSTS SHARED</small><b>${(posts||[]).length}</b></div>
+                  <div><small>RECENT POSTS</small><b>${(posts||[]).length}</b></div>
                   <div><small>MEDALS EARNED</small><b>${awards.length}</b></div>
                 </div>
                 <div class="hs-pass-back-lower">
                   <div class="hs-pass-member-since"><small>SAILED INTO THE HARBOR</small><b>${esc(passMemberSince)}</b><span>${esc(passRole)}</span></div>
-                  <div class="hs-pass-earned-medals"><small>RECENTLY EARNED</small><div>${passMedals}</div></div>
+                  <div class="hs-pass-earned-medals"><small>MEDALS ON THIS PASS</small><div>${passMedals}</div></div>
                 </div>
                 <div class="hs-pass-back-footer"><span>PASS CODE · ${esc(passCode)}</span><span>COMMUNITY IDENTITY ONLY · NOT A LOGIN KEY</span></div>
               </section>
