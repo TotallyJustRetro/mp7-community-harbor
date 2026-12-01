@@ -167,3 +167,33 @@ body[data-harbor-view="profile"] .site-footer{position:relative;z-index:2}
 #hsProfileModerationNav[hidden]{display:none}
 .hs-voyage-footer{display:flex;justify-content:space-between;gap:5px;margin-top:8px;padding-top:7px;border-top:1px dashed #dfc984;color:#98804b;font:1000 6px "Nunito",sans-serif;letter-spacing:.5px}
 .hs-voyage-footer span:last-child{color:#319b73}
+
+/* Play Nintendo-inspired item-pattern language: original Harbor motifs, not copied artwork. */
+body[data-harbor-view="profile"] .top-ribbon{
+ background-image:url("assets/profile/harbor-item-pattern.svg"),linear-gradient(90deg,#07304c,#07516c 48%,#07304c);
+ background-repeat:repeat,no-repeat;background-size:180px 180px,cover;border-bottom-color:#f7cf62;text-shadow:0 1px 2px #06283d;
+}
+.hs-profile-top{background-image:url("assets/profile/harbor-item-pattern.svg"),linear-gradient(180deg,#fffef4,#f5efd8);background-size:180px 180px,auto;background-repeat:repeat,no-repeat}
+.hs-profile-sidebar{background-image:url("assets/profile/harbor-item-pattern.svg"),linear-gradient(180deg,#d9f5e9,#c4e9d9);background-size:180px 180px,auto;background-repeat:repeat,no-repeat}
+.hs-profile-nav-art{position:relative;overflow:visible;border:3px solid #fffdf0;border-radius:50%;background:radial-gradient(circle at 34% 23%,#fff 0 5%,#fff3cb 6% 18%,#f6d77d 19% 66%,#d7a74b 100%);box-shadow:0 3px 0 #895f33,0 0 0 2px #b57d3f,inset 0 2px 3px #fff}
+.hs-profile-nav-art:after{content:"";position:absolute;inset:-4px;border:1px solid #fff9d9;border-radius:50%;pointer-events:none}
+.hs-profile-nav-art svg{filter:drop-shadow(0 2px 1px #6c4c2d55)}
+.hs-profile-nav{border-width:3px;border-radius:14px;box-shadow:0 5px 0 #315c6345,inset 0 2px 0 #ffffff85,inset 0 -2px 0 #00000010}
+.hs-profile-nav:before{content:"";position:absolute;inset:3px;border:1px solid #ffffff55;border-radius:9px;pointer-events:none}
+.hs-profile-nav>span:nth-child(2){text-shadow:0 2px 0 #463b2c99,0 0 2px #463b2c55}
+.hs-profile-avatar-frame{border:5px solid #fff9df;outline:2px solid #c99b4c;outline-offset:2px;border-radius:22px;background:linear-gradient(135deg,#fff3a8,#dfa43c 48%,#ffeb9a);box-shadow:0 6px 0 #a97835,0 10px 17px #17384b45,inset 0 2px 0 white}
+.hs-profile-avatar-frame:before,.hs-profile-avatar-frame:after{width:21px;height:21px;border-width:4px}
+.hs-profile-avatar-frame .hs-frame-star{font-size:23px}
+.hs-profile-cover-sticker{padding:5px 11px 5px 6px;gap:4px;background:linear-gradient(180deg,#41a8cc,#14628f);box-shadow:0 4px 0 #0a3f63,inset 0 1px 0 #ffffff8a}
+.hs-profile-cover-sticker svg{width:31px;height:26px}
+.hs-award-seal{position:relative;border:4px solid #fff;outline:2px solid #d8b45c;outline-offset:1px;background:radial-gradient(circle at 34% 24%,#fff 0 4%,#fff6d2 5% 20%,#f6da8e 21% 100%);box-shadow:0 4px 0 #a77d35,0 0 0 4px #fff9dd}
+.hs-award-seal:after{content:"";position:absolute;inset:4px;border:1px dashed #b88938;border-radius:50%;pointer-events:none}
+.hs-award-medal b{padding:3px 5px;border:1px solid #e4d1a0;border-radius:8px;background:#fff9e9;box-shadow:0 2px 0 #dfcc9c}
+.hs-award-medal.locked .hs-award-seal:after{border-color:#969187}
+.hs-profile-post{grid-template-columns:132px minmax(0,1fr);border:3px solid #fff;box-shadow:0 4px 0 #d9c18b,inset 0 0 0 1px #ead9af}
+.hs-post-art{border:3px solid #fff9e7;outline:2px solid #d6bd7e;background-image:url("assets/profile/harbor-item-pattern.svg"),linear-gradient(145deg,#fef4d3,#d8efe4);background-repeat:repeat,no-repeat;background-size:120px 120px,cover}
+.hs-profile-activity-heading h3 svg{filter:drop-shadow(0 2px 0 #d7bc7c)}
+.hs-profile-right{background-image:url("assets/profile/harbor-item-pattern.svg"),linear-gradient(#e8f5df,#d4eddf);background-size:180px 180px,auto;background-repeat:repeat,no-repeat}
+.hs-voyage-card,.hs-profile-notice{border:3px solid #fff;box-shadow:0 5px 0 #c8a85f,inset 0 1px 0 white}
+.hs-profile-right-sticker{filter:drop-shadow(0 4px 0 #ad6f39) drop-shadow(0 5px 7px #5b3a2450)}
+@media(max-width:560px){.hs-profile-post{grid-template-columns:88px minmax(0,1fr)}.hs-profile-avatar-frame{outline-offset:1px}}
