@@ -82,7 +82,7 @@ The account system is a technical foundation, not a complete public community la
 - Have a trusted adult review the provider's current minimum-age requirements and terms before allowing registration.
 - Decide who handles user reports, account abuse, and content moderation, and publish a reliable contact/report process.
 - Configure email delivery and confirm account deletion can be handled from the Supabase dashboard by an authorized operator.
-- Keep user uploads, discussion posting, and publishing disabled until their own server-side validation and moderation systems exist.
+- Keep board/package uploads and publishing disabled until server-side file validation and review are implemented. The separate social feed posts immediately and supports only the profile-picture/profile-background upload flow described below.
 
 ## Troubleshooting
 
@@ -98,19 +98,36 @@ Helpful references:
 - Supabase user profile guidance: https://supabase.com/docs/guides/auth/managing-user-data
 
 
-## Social hub database setup
+## Social hub and player-card setup
 
-After the original `supabase/schema.sql` has been run, run the complete `supabase/social-schema.sql` file in the Supabase SQL Editor. This adds preset profile avatars/themes, posts, comments, Yeah reactions, follows, friend requests, reports, and the achievement catalogue.
+Run these files in this order in Supabase SQL Editor:
 
-New posts and comments are inserted with `pending` status. They are visible to their author while pending, but are not visible in the public feed until a moderator changes the status to `approved` in the Supabase Table Editor. Set inappropriate submissions to `rejected`. Do not give browser users permission to approve their own content.
+1. `supabase/social-schema.sql` (after `supabase/schema.sql`).
+2. `supabase/owner-moderation.sql` (after the social schema). Assign your own account the `owner` role using the steps in [OWNER-MODERATION-SETUP.md](OWNER-MODERATION-SETUP.md).
+3. `supabase/community-upgrade.sql` (after the owner-moderation schema and after the owner role is assigned).
 
-The initial social hub deliberately has no private messaging, image uploads, or user-to-user file attachments. Keep registration limited to supervised testing until privacy, age/terms, moderation coverage, and account deletion procedures have been reviewed.
+The final upgrade:
+- Adds `avatar_url` and `cover_url` to public player profiles.
+- Creates the public `harbor-profile-media` Storage bucket and per-account upload/delete policies.
+- Changes regular posts and comments to publish immediately.
+- Adds trusted `moderator` roles for the private report desk.
+- Adds simple duplicate-report and rate-limit protections.
 
+Do not skip or reorder these migrations. The website's new profile image fields and Storage uploads depend on `community-upgrade.sql`.
 
-## Owner moderation and account roles
+## Separate Harbor and My Account pages
 
-After the original account schema and the social schema have both succeeded, run the full supabase/owner-moderation.sql migration. Then follow docs/OWNER-MODERATION-SETUP.md to assign the owner role to your own Auth user.
+- `harbor.html` is the community feed, friends, player search, achievements, and report desk.
+- `profile.html` is the separate My Account player card with its own custom background, profile picture, bio, stats, and trophy room.
 
-The website does not provide a role selector. The role is assigned in Supabase SQL Editor using the UUID from Authentication -> Users. Only the owner role can see the moderation desk, inspect all pending posts/comments and reports, approve/reject content, or ban/unban members. Row Level Security enforces these restrictions independently of the UI.
+A signed-in member can post and comment without waiting for review. Reports on posts, comments, or profiles are sent to the private report desk. Moderators can inspect reported content and hide posts/comments when needed. Only the owner can appoint moderators and ban/unban members.
 
-A Harbor ban is a community suspension. It blocks social submissions and interactions but does not delete the Auth account or prevent sign-in. Full sign-in bans are managed separately by a trusted Supabase project administrator.
+## Custom profile images
+
+The profile-picture and profile-background editor accepts PNG, JPEG, and WebP source files up to 8 MB each. The browser crops/resizes the image and converts it to WebP before uploading it to the public `harbor-profile-media` bucket. Upload/delete policies restrict members to their own Storage folder, but the images themselves are publicly viewable on player cards. Members should only upload images they have permission to use and are comfortable displaying publicly.
+
+The current social hub does not include private messaging or image attachments on posts. Board/package uploads and publishing are still not implemented.
+
+## Before broader registration
+
+Keep this as supervised testing. A trusted adult should review the providers' current age requirements and terms, the draft privacy notice, public profile-image handling, moderator coverage, appeal/contact process, and account deletion/retention before inviting a wider community. Do not publish service-role keys, database passwords, SMTP credentials, or other secrets in GitHub.
