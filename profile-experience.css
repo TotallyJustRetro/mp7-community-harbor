@@ -197,3 +197,139 @@ body[data-harbor-view="profile"] .top-ribbon{
 .hs-voyage-card,.hs-profile-notice{border:3px solid #fff;box-shadow:0 5px 0 #c8a85f,inset 0 1px 0 white}
 .hs-profile-right-sticker{filter:drop-shadow(0 4px 0 #ad6f39) drop-shadow(0 5px 7px #5b3a2450)}
 @media(max-width:560px){.hs-profile-post{grid-template-columns:88px minmax(0,1fr)}.hs-profile-avatar-frame{outline-offset:1px}}
+
+
+/* Interactive Harbor Pass */
+.hs-pass-deck{position:relative;margin:19px 0 20px;padding:15px 0 13px;border-top:2px solid #eadfbd;border-bottom:2px solid #eadfbd}
+.hs-pass-deck-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 10px}
+.hs-pass-deck-heading h2{margin:1px 0 0;color:#155776;font:1000 19px/1.1 HarborParty,"Baloo 2",sans-serif;text-shadow:0 1px white}
+.hs-pass-kicker{color:#a17c35;font:1000 8px "Nunito",sans-serif;letter-spacing:1.5px}
+.hs-pass-deck-hint{display:flex;align-items:center;gap:5px;color:#7e987d;font:1000 8px "Nunito",sans-serif;letter-spacing:.8px}
+.hs-pass-deck-hint svg{width:24px;height:24px;filter:drop-shadow(0 2px 0 #d9c07c)}
+.hs-pass-card-stage{perspective:1400px;isolation:isolate;width:100%;max-width:690px;margin:0 auto;padding:5px 7px 10px}
+.hs-pass-card{position:relative;width:100%;aspect-ratio:1.82;min-height:245px;max-height:390px;margin:0 auto;animation:hs-pass-float 7s ease-in-out infinite;transform-style:preserve-3d;filter:drop-shadow(0 10px 9px #224e5140)}
+.hs-pass-card-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .82s cubic-bezier(.2,.78,.18,1)}
+.hs-pass-card.is-flipped .hs-pass-card-inner{transform:rotateX(var(--pass-tilt-x,0deg)) rotateY(calc(180deg + var(--pass-tilt-y,0deg)))}
+.hs-pass-face{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;border:4px solid #fff5cc;border-radius:21px;outline:2px solid #c99432;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:inset 0 1px 0 #fff,inset 0 -5px 0 #17496335,0 4px 0 #a8732c;color:#194e66}
+.hs-pass-face:before{content:"";position:absolute;inset:7px;border:1px solid #fff6d2a8;border-radius:13px;pointer-events:none;z-index:4}
+.hs-pass-face:after{content:"";position:absolute;inset:-35% -70%;z-index:5;pointer-events:none;opacity:0;background:linear-gradient(112deg,transparent 36%,#ffffff14 42%,#ffffffb8 49%,#a9ffff38 54%,transparent 62%);transform:translateX(-52%) rotate(8deg);transition:opacity .22s ease}
+.hs-pass-card:hover .hs-pass-face:after,.hs-pass-card:focus-within .hs-pass-face:after{opacity:.92;animation:hs-pass-glint 1.35s ease both}
+.hs-pass-front{padding:clamp(15px,2.2vw,23px);background:radial-gradient(ellipse at 82% 42%,#ffffffb0 0 3%,transparent 28%),linear-gradient(145deg,#fef5cb 0%,#e5f5e8 39%,#b9e4e6 100%);isolation:isolate}
+.hs-pass-front-pattern{position:absolute;inset:0;z-index:-1;background-image:url("assets/profile/harbor-item-pattern.svg"),radial-gradient(circle at 15% 110%,#ffdb8c90,transparent 43%);background-size:175px 175px,cover;background-repeat:repeat,no-repeat;opacity:.42}
+.hs-pass-front-header{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:38px}
+.hs-pass-brand{display:flex;align-items:center;gap:8px;min-width:0}
+.hs-pass-brand>svg{width:42px;height:42px;flex:0 0 42px;padding:4px;border:2px solid #fff;border-radius:13px;background:linear-gradient(#56c8d6,#217d9f);box-shadow:0 3px 0 #15536c}
+.hs-pass-brand>span{display:grid;gap:2px;min-width:0}
+.hs-pass-brand b{color:#155776;font:1000 clamp(10px,1.5vw,14px) HarborParty,"Baloo 2",sans-serif;letter-spacing:.4px;text-shadow:0 1px #fff}
+.hs-pass-brand small{color:#74918b;font:1000 7px "Nunito",sans-serif;letter-spacing:1.1px}
+.hs-pass-ship-label{display:grid;justify-items:end;color:#21617a;font:1000 clamp(9px,1.2vw,12px) HarborParty,"Baloo 2",sans-serif;letter-spacing:1px}
+.hs-pass-ship-label small{margin-top:3px;color:#8c8b6c;font:1000 6px "Nunito",sans-serif;letter-spacing:1px}
+.hs-pass-front-main{position:relative;z-index:2;display:grid;grid-template-columns:clamp(64px,10vw,90px) minmax(0,1fr) clamp(75px,16vw,145px);align-items:center;gap:clamp(8px,1.5vw,17px);min-height:0;flex:1;padding:8px 5px 4px}
+.hs-pass-avatar-frame{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1;border:4px solid #fff9df;border-radius:18px;background:linear-gradient(145deg,#ffe48c,#dda83f);box-shadow:0 4px 0 #a9782a,0 0 0 2px #d1a34e,inset 0 0 0 2px #fff4c2}
+.hs-pass-avatar-img,.hs-pass-avatar-emoji{display:grid;place-items:center;width:100%;height:100%;overflow:hidden;border:3px solid white;border-radius:12px;object-fit:cover;background:linear-gradient(145deg,#9ee3e9,#f9dba2);color:#805d2c;font-size:clamp(25px,4vw,40px)}
+.hs-pass-avatar-corner{position:absolute;right:-8px;top:-11px;color:#ffdc64;font-size:23px;text-shadow:0 2px #9a6729,-1px -1px white,1px -1px white}
+.hs-pass-nameplate{display:grid;align-content:center;justify-items:start;gap:3px;min-width:0}
+.hs-pass-nameplate>small{color:#9a762d;font:1000 7px "Nunito",sans-serif;letter-spacing:1.3px}
+.hs-pass-nameplate>strong{max-width:100%;overflow-wrap:anywhere;color:#155776;font:1000 clamp(17px,2.6vw,27px)/1.04 HarborParty,"Baloo 2",sans-serif;text-shadow:0 2px 0 white,0 3px 0 #b6d6ce}
+.hs-pass-nameplate>span{max-width:100%;overflow-wrap:anywhere;color:#5d8990;font:900 clamp(9px,1vw,11px) "Nunito",sans-serif}
+.hs-pass-role{display:inline-flex;max-width:100%;margin-top:5px;padding:5px 9px;border:2px solid white;border-radius:10px;color:white;background:linear-gradient(#e7bd4e,#bb8628);box-shadow:0 3px 0 #9a6b27;font:1000 7px "Nunito",sans-serif;letter-spacing:.7px}
+.hs-pass-crest{width:100%;max-height:150px;object-fit:contain;filter:drop-shadow(0 4px 2px #345c5840);animation:hs-pass-crest-sway 6s ease-in-out infinite}
+.hs-pass-front-footer{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:10px;padding:8px 3px 1px;border-top:1px solid #9cbb9e99}
+.hs-pass-number{display:grid;gap:2px}
+.hs-pass-number small{color:#a17c35;font:1000 6px "Nunito",sans-serif;letter-spacing:1.2px}
+.hs-pass-number b{color:#1c6078;font:1000 clamp(9px,1.2vw,12px) "Nunito",sans-serif;letter-spacing:1px}
+.hs-pass-barcode{display:flex;align-items:stretch;gap:2px;height:25px;padding:2px 4px;background:#fff9df;border:1px solid #dac98f;border-radius:4px}
+.hs-pass-barcode i{display:block;width:2px;background:#28556a}
+.hs-pass-barcode i:nth-child(3n){width:4px}
+.hs-pass-barcode i:nth-child(4n){width:1px}
+.hs-pass-barcode i:nth-child(5n){margin-right:2px}
+.hs-pass-all-aboard{display:grid;justify-items:end;gap:2px;color:#bf7c24;text-align:right}
+.hs-pass-all-aboard b{font:1000 clamp(9px,1.2vw,12px) HarborParty,"Baloo 2",sans-serif;letter-spacing:1px;text-shadow:0 1px white}
+.hs-pass-all-aboard small{color:#6d918d;font:1000 6px "Nunito",sans-serif;letter-spacing:.8px}
+.hs-pass-stamp{position:absolute;z-index:6;top:47%;right:clamp(13px,2.6vw,28px);display:grid;place-items:center;width:70px;height:70px;padding:5px;border:3px solid #fff7d7;border-radius:50%;color:white;background:linear-gradient(145deg,#f6c34c,#d88924);box-shadow:0 0 0 3px #c28b2f,0 4px 0 #9b6524;transform:rotate(9deg);transition:transform .22s ease,filter .22s ease}
+.hs-pass-stamp svg{width:39px;height:36px;filter:drop-shadow(0 2px 0 #895c2b)}
+.hs-pass-stamp span{position:absolute;bottom:6px;color:#fffde8;font:1000 6px/1 "Nunito",sans-serif;letter-spacing:.7px;text-align:center;text-shadow:0 1px #8d6127}
+.hs-pass-stamp:hover{transform:rotate(0) scale(1.08);filter:brightness(1.07)}
+.hs-pass-card.is-stamped .hs-pass-stamp{animation:hs-pass-stamp-pop .8s cubic-bezier(.2,.8,.2,1)}
+.hs-pass-back{padding:clamp(15px,2.1vw,22px);transform:rotateY(180deg);color:#eaf8ee;background:radial-gradient(circle at 92% 12%,#317f92 0 1px,transparent 2px),linear-gradient(135deg,#145a78,#0d3e61 75%,#174f66);background-size:26px 26px,cover;box-shadow:inset 0 0 0 5px #ffffff12}
+.hs-pass-back:before{border-color:#f9df9b70}
+.hs-pass-back-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;min-height:44px;border-bottom:1px solid #b1d9d46b}
+.hs-pass-back-top span{display:grid;gap:2px}
+.hs-pass-back-top small{color:#c9e8d9;font:1000 7px "Nunito",sans-serif;letter-spacing:1.4px}
+.hs-pass-back-top b{color:#ffe5a1;font:1000 clamp(12px,1.5vw,16px) HarborParty,"Baloo 2",sans-serif;letter-spacing:1px;text-shadow:0 2px #092f4a}
+.hs-pass-back-top img{width:49px;height:49px;object-fit:contain;filter:drop-shadow(0 3px 2px #051e3d80)}
+.hs-pass-stat-grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:10px 0}
+.hs-pass-stat-grid>div{display:grid;align-content:center;justify-items:center;gap:3px;min-width:0;min-height:48px;padding:5px 3px;border:2px solid #fff6d5;border-radius:11px;color:#1b5d75;background:linear-gradient(#fff9e4,#f2dfad);box-shadow:0 3px 0 #9f793d}
+.hs-pass-stat-grid small{color:#99742d;font:1000 6px "Nunito",sans-serif;letter-spacing:.65px;text-align:center}
+.hs-pass-stat-grid b{color:#155776;font:1000 clamp(15px,2vw,22px) HarborParty,"Baloo 2",sans-serif}
+.hs-pass-back-lower{position:relative;z-index:2;display:grid;grid-template-columns:minmax(115px,.8fr) minmax(0,1.4fr);align-items:center;gap:12px;min-height:65px}
+.hs-pass-member-since{display:grid;gap:3px;min-width:0}
+.hs-pass-member-since small,.hs-pass-earned-medals>small{color:#c6e5d5;font:1000 6px "Nunito",sans-serif;letter-spacing:.8px}
+.hs-pass-member-since b{color:#fff0c1;font:1000 clamp(10px,1.3vw,13px) HarborParty,"Baloo 2",sans-serif;overflow-wrap:anywhere}
+.hs-pass-member-since span{color:#c5e2d9;font:800 7px "Nunito",sans-serif}
+.hs-pass-earned-medals{display:grid;gap:4px;min-width:0}
+.hs-pass-earned-medals>div{display:flex;align-items:center;gap:6px;min-width:0}
+.hs-pass-medal{display:grid;justify-items:center;gap:1px;min-width:0;max-width:64px;color:#fff5d3;text-align:center}
+.hs-pass-medal svg{width:35px;height:35px;filter:drop-shadow(0 2px 0 #072c48)}
+.hs-pass-medal b{max-width:100%;overflow:hidden;color:#f7e7bd;font:900 6px/1.15 "Nunito",sans-serif;text-overflow:ellipsis;white-space:nowrap}
+.hs-pass-no-medals{color:#d4e9de;font:800 8px "Nunito",sans-serif}
+.hs-pass-back-footer{position:relative;z-index:2;display:flex;justify-content:space-between;gap:8px;margin-top:5px;padding-top:6px;border-top:1px solid #b1d9d46b;color:#d3e9da;font:1000 6px "Nunito",sans-serif;letter-spacing:.7px}
+.hs-pass-back-footer span:last-child{text-align:right}
+.hs-pass-controls{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin:12px auto 4px}
+.hs-pass-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:35px;padding:7px 13px;border:2px solid white;border-radius:13px;color:white;background:linear-gradient(#50bdcc,#197f9e);box-shadow:0 3px 0 #15566e;font:1000 9px HarborParty,"Baloo 2",sans-serif;transition:transform .15s ease,filter .15s ease}
+.hs-pass-action:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.hs-pass-action:active{transform:translateY(1px);box-shadow:0 1px 0 #15566e}
+.hs-pass-action:focus-visible,.hs-pass-stamp:focus-visible{outline:3px solid #e7b94a;outline-offset:3px}
+.hs-pass-copy-button{background:linear-gradient(#b5a7ef,#7864bf);box-shadow:0 3px 0 #554581}
+.hs-pass-action span{font-size:15px}
+.hs-pass-status{flex-basis:100%;min-height:12px;color:#76908a;font:800 8px "Nunito",sans-serif;text-align:center}
+.hs-pass-caption{margin:4px 0 0;color:#82918b;font:800 8px/1.45 "Nunito",sans-serif;text-align:center}
+@keyframes hs-pass-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes hs-pass-glint{0%{transform:translateX(-55%) rotate(8deg)}100%{transform:translateX(55%) rotate(8deg)}}
+@keyframes hs-pass-crest-sway{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-4px) rotate(1deg)}}
+@keyframes hs-pass-stamp-pop{0%{transform:rotate(9deg) scale(1)}35%{transform:rotate(-10deg) scale(1.22)}70%{transform:rotate(4deg) scale(.96)}100%{transform:rotate(9deg) scale(1)}}
+@media(max-width:640px){
+  .hs-pass-card{aspect-ratio:1.55;min-height:235px;max-height:none}
+  .hs-pass-front{padding:13px}
+  .hs-pass-front-header{min-height:32px}
+  .hs-pass-brand>svg{width:34px;height:34px;flex-basis:34px}
+  .hs-pass-brand b{font-size:10px}
+  .hs-pass-brand small{font-size:6px}
+  .hs-pass-front-main{grid-template-columns:57px minmax(0,1fr) 76px;gap:7px;padding:6px 1px}
+  .hs-pass-avatar-frame{border-radius:13px;border-width:3px}
+  .hs-pass-avatar-img,.hs-pass-avatar-emoji{border-radius:9px;border-width:2px}
+  .hs-pass-nameplate>strong{font-size:clamp(14px,4.2vw,21px)}
+  .hs-pass-nameplate>span{font-size:8px}
+  .hs-pass-role{font-size:6px;padding:4px 6px}
+  .hs-pass-crest{max-height:100px}
+  .hs-pass-stamp{width:56px;height:56px;right:10px;top:45%}
+  .hs-pass-stamp svg{width:31px;height:29px}
+  .hs-pass-stamp span{font-size:5px;bottom:5px}
+  .hs-pass-back{padding:13px}
+  .hs-pass-back-top{min-height:33px}
+  .hs-pass-back-top img{width:38px;height:38px}
+  .hs-pass-stat-grid{gap:5px;margin:7px 0}
+  .hs-pass-stat-grid>div{min-height:40px;padding:4px 2px}
+  .hs-pass-stat-grid small{font-size:5px;letter-spacing:.3px}
+  .hs-pass-back-lower{grid-template-columns:minmax(90px,.8fr) minmax(0,1.4fr);gap:7px;min-height:58px}
+  .hs-pass-medal svg{width:27px;height:27px}
+  .hs-pass-medal b{font-size:5px}
+  .hs-pass-member-since small,.hs-pass-earned-medals>small{font-size:5px}
+  .hs-pass-member-since b{font-size:10px}
+  .hs-pass-back-footer{font-size:5px}
+  .hs-pass-deck-hint{font-size:6px}
+}
+@media(max-width:390px){
+  .hs-pass-card{min-height:225px;aspect-ratio:1.42}
+  .hs-pass-front-main{grid-template-columns:52px minmax(0,1fr) 61px}
+  .hs-pass-crest{max-height:78px}
+  .hs-pass-stamp{width:48px;height:48px;right:7px}
+  .hs-pass-stamp svg{width:26px;height:24px}
+  .hs-pass-back-footer span:last-child{max-width:55%;font-size:4px}
+  .hs-pass-medal:nth-child(3){display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .hs-pass-card,.hs-pass-crest{animation:none!important}
+  .hs-pass-card-inner,.hs-pass-face:after,.hs-pass-action,.hs-pass-stamp{transition:none!important}
+  .hs-pass-card:hover .hs-pass-face:after,.hs-pass-card:focus-within .hs-pass-face:after{animation:none}
+}
