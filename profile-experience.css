@@ -170,11 +170,11 @@ body[data-harbor-view="profile"] .site-footer{position:relative;z-index:2}
 
 /* Play Nintendo-inspired item-pattern language: original Harbor motifs, not copied artwork. */
 body[data-harbor-view="profile"] .top-ribbon{
- background-image:url("assets/profile/harbor-item-pattern.svg"),linear-gradient(90deg,#07304c,#07516c 48%,#07304c);
+ background-image:url("assets/profile/harbor-item-pattern.svg?v=harbor-local-pattern-1"),linear-gradient(90deg,#07304c,#07516c 48%,#07304c);
  background-repeat:repeat,no-repeat;background-size:180px 180px,cover;border-bottom-color:#f7cf62;text-shadow:0 1px 2px #06283d;
 }
-.hs-profile-top{background-image:url("assets/profile/harbor-item-pattern.svg"),linear-gradient(180deg,#fffef4,#f5efd8);background-size:180px 180px,auto;background-repeat:repeat,no-repeat}
-.hs-profile-sidebar{background-image:url("assets/profile/harbor-item-pattern.svg"),linear-gradient(180deg,#d9f5e9,#c4e9d9);background-size:180px 180px,auto;background-repeat:repeat,no-repeat}
+.hs-profile-top{background-image:url("assets/profile/harbor-item-pattern.svg?v=harbor-local-pattern-1"),linear-gradient(180deg,#fffef4,#f5efd8);background-size:180px 180px,auto;background-repeat:repeat,no-repeat}
+.hs-profile-sidebar{background-image:url("assets/profile/harbor-item-pattern.svg?v=harbor-local-pattern-1"),linear-gradient(180deg,#d9f5e9,#c4e9d9);background-size:180px 180px,auto;background-repeat:repeat,no-repeat}
 .hs-profile-nav-art{position:relative;overflow:visible;border:3px solid #fffdf0;border-radius:50%;background:radial-gradient(circle at 34% 23%,#fff 0 5%,#fff3cb 6% 18%,#f6d77d 19% 66%,#d7a74b 100%);box-shadow:0 3px 0 #895f33,0 0 0 2px #b57d3f,inset 0 2px 3px #fff}
 .hs-profile-nav-art:after{content:"";position:absolute;inset:-4px;border:1px solid #fff9d9;border-radius:50%;pointer-events:none}
 .hs-profile-nav-art svg{filter:drop-shadow(0 2px 1px #6c4c2d55)}
@@ -191,9 +191,9 @@ body[data-harbor-view="profile"] .top-ribbon{
 .hs-award-medal b{padding:3px 5px;border:1px solid #e4d1a0;border-radius:8px;background:#fff9e9;box-shadow:0 2px 0 #dfcc9c}
 .hs-award-medal.locked .hs-award-seal:after{border-color:#969187}
 .hs-profile-post{grid-template-columns:132px minmax(0,1fr);border:3px solid #fff;box-shadow:0 4px 0 #d9c18b,inset 0 0 0 1px #ead9af}
-.hs-post-art{border:3px solid #fff9e7;outline:2px solid #d6bd7e;background-image:url("assets/profile/harbor-item-pattern.svg"),linear-gradient(145deg,#fef4d3,#d8efe4);background-repeat:repeat,no-repeat;background-size:120px 120px,cover}
+.hs-post-art{border:3px solid #fff9e7;outline:2px solid #d6bd7e;background-image:url("assets/profile/harbor-item-pattern.svg?v=harbor-local-pattern-1"),linear-gradient(145deg,#fef4d3,#d8efe4);background-repeat:repeat,no-repeat;background-size:120px 120px,cover}
 .hs-profile-activity-heading h3 svg{filter:drop-shadow(0 2px 0 #d7bc7c)}
-.hs-profile-right{background-image:url("assets/profile/harbor-item-pattern.svg"),linear-gradient(#e8f5df,#d4eddf);background-size:180px 180px,auto;background-repeat:repeat,no-repeat}
+.hs-profile-right{background-image:url("assets/profile/harbor-item-pattern.svg?v=harbor-local-pattern-1"),linear-gradient(#e8f5df,#d4eddf);background-size:180px 180px,auto;background-repeat:repeat,no-repeat}
 .hs-voyage-card,.hs-profile-notice{border:3px solid #fff;box-shadow:0 5px 0 #c8a85f,inset 0 1px 0 white}
 .hs-profile-right-sticker{filter:drop-shadow(0 4px 0 #ad6f39) drop-shadow(0 5px 7px #5b3a2450)}
 @media(max-width:560px){.hs-profile-post{grid-template-columns:88px minmax(0,1fr)}.hs-profile-avatar-frame{outline-offset:1px}}
@@ -215,7 +215,7 @@ body[data-harbor-view="profile"] .top-ribbon{
 .hs-pass-face:after{content:"";position:absolute;inset:-35% -70%;z-index:5;pointer-events:none;opacity:0;background:linear-gradient(112deg,transparent 36%,#ffffff14 42%,#ffffffb8 49%,#a9ffff38 54%,transparent 62%);transform:translateX(-52%) rotate(8deg);transition:opacity .22s ease}
 .hs-pass-card:hover .hs-pass-face:after,.hs-pass-card:focus-within .hs-pass-face:after{opacity:.92;animation:hs-pass-glint 1.35s ease both}
 .hs-pass-front{padding:clamp(15px,2.2vw,23px);background:radial-gradient(ellipse at 82% 42%,#ffffffb0 0 3%,transparent 28%),linear-gradient(145deg,#fef5cb 0%,#e5f5e8 39%,#b9e4e6 100%);isolation:isolate}
-.hs-pass-front-pattern{position:absolute;inset:0;z-index:-1;background-image:url("assets/profile/harbor-item-pattern.svg"),radial-gradient(circle at 15% 110%,#ffdb8c90,transparent 43%);background-size:175px 175px,cover;background-repeat:repeat,no-repeat;opacity:.42}
+.hs-pass-front-pattern{position:absolute;inset:0;z-index:-1;background-image:url("assets/profile/harbor-item-pattern.svg?v=harbor-local-pattern-1"),radial-gradient(circle at 15% 110%,#ffdb8c90,transparent 43%);background-size:175px 175px,cover;background-repeat:repeat,no-repeat;opacity:.42}
 .hs-pass-front-header{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:38px}
 .hs-pass-brand{display:flex;align-items:center;gap:8px;min-width:0}
 .hs-pass-brand>svg{width:42px;height:42px;flex:0 0 42px;padding:4px;border:2px solid #fff;border-radius:13px;background:linear-gradient(#56c8d6,#217d9f);box-shadow:0 3px 0 #15536c}
