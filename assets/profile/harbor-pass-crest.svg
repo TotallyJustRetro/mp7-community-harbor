@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 260" role="img" aria-labelledby="title desc">
+  <title id="title">Harbor Pass ship crest</title>
+  <desc id="desc">A golden shield with a small cruise ship, anchor, waves, and a star.</desc>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a5"/><stop offset=".42" stop-color="#f5c74e"/><stop offset="1" stop-color="#b87525"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8be3e6"/><stop offset="1" stop-color="#2383aa"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#153e54" flood-opacity=".35"/></filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <path d="M120 8 209 43v78c0 66-37 105-89 130-52-25-89-64-89-130V43Z" fill="#fff6cf" stroke="#9a6727" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M120 18 199 50v70c0 58-32 92-79 116-47-24-79-58-79-116V50Z" fill="url(#gold)" stroke="#fffdf0" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M120 34 184 60v59c0 47-25 74-64 96-39-22-64-49-64-96V60Z" fill="#f9e9b6" stroke="#bd842e" stroke-width="3"/>
+    <path d="m120 42 8 15 17 2-12 11 3 17-16-8-16 8 3-17-12-11 17-2Z" fill="#fff9d9" stroke="#d49b35" stroke-width="2"/>
+    <path d="M67 151c17-7 33-7 50 0s33 7 56 0v34c-17 11-35 17-53 28-21-11-38-22-53-36Z" fill="url(#blue)" stroke="#1c7091" stroke-width="3"/>
+    <path d="m65 146 16-22h79l17 22-13 27H78Z" fill="#fff8df" stroke="#94642a" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M79 124V95h35v29M117 124V82h39v42" fill="#f6f2dd" stroke="#94642a" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M84 95V73h27v22" fill="#e6f9ed" stroke="#94642a" stroke-width="4"/>
+    <path d="M121 82V57h31v25" fill="#e7f8eb" stroke="#94642a" stroke-width="4"/>
+    <path d="M133 57V43" stroke="#805326" stroke-width="4" stroke-linecap="round"/>
+    <path d="m135 44 20 5-20 8Z" fill="#e96959" stroke="#99502d" stroke-width="2" stroke-linejoin="round"/>
+    <g fill="#54aac1" stroke="#92632b" stroke-width="2"><rect x="88" y="104" width="10" height="11" rx="2"/><rect x="105" y="104" width="10" height="11" rx="2"/><rect x="127" y="92" width="11" height="12" rx="2"/><rect x="144" y="92" width="8" height="12" rx="2"/></g>
+    <path d="m66 148 109 0-10 17H77Z" fill="#df6f4e" stroke="#8f4d32" stroke-width="3"/>
+    <circle cx="92" cy="157" r="3.5" fill="#fff4cb"/><circle cx="109" cy="157" r="3.5" fill="#fff4cb"/><circle cx="126" cy="157" r="3.5" fill="#fff4cb"/><circle cx="143" cy="157" r="3.5" fill="#fff4cb"/>
+    <path d="M60 184c15-9 29-9 44 0s30 9 45 0 26-9 34-4" fill="none" stroke="#fff6ce" stroke-width="7" stroke-linecap="round"/>
+    <path d="M62 199c15-8 29-8 44 0s30 8 45 0 24-8 31-4" fill="none" stroke="#fff6ce" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>
