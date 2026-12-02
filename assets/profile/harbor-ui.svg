@@ -55,7 +55,7 @@
  <ellipse cx="48" cy="67" rx="30" ry="5" fill="#315f43" opacity=".18"/>
  <path d="M26 13h44v13c0 17-10 27-22 27S26 43 26 26z" fill="url(#gold)" stroke="#8d5b26" stroke-width="4"/>
  <path d="M26 21H14c-1 15 7 22 19 22M70 21h12c1 15-7 22-19 22" fill="none" stroke="#d99035" stroke-width="7" stroke-linecap="round"/>
- <path d="M46 27 49 35l9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#fff8c9" stroke="#9b672b" stroke-width="2"/>
+ <image href="https://www.mariowiki.com/images/0/0d/Artwork_-_SUPER_STAR_%28Simple%29.svg" x="36" y="15" width="24" height="25" preserveAspectRatio="xMidYMid meet"/>
  <path d="M42 52h12v8H42z" fill="#cc842c" stroke="#8d5b26" stroke-width="2"/>
  <path d="M32 60h32v7H32z" rx="2" fill="url(#gold)" stroke="#8d5b26" stroke-width="2"/>
  <path d="M31 49 21 70l-7-9-9 0 12-19m48 7 10 22 7-9 9 0-12-19" fill="#5ca5d1" stroke="#245b80" stroke-width="2" stroke-linejoin="round"/>
@@ -83,27 +83,20 @@
  <path d="M25 48 20 75l20-9 20 9-5-27" fill="#d85355" stroke="#833b43" stroke-width="3" stroke-linejoin="round"/>
  <circle cx="40" cy="34" r="29" fill="url(#gold)" stroke="#fff3c0" stroke-width="4"/>
  <circle cx="40" cy="34" r="22" fill="none" stroke="#a86d25" stroke-width="2" stroke-dasharray="3 3"/>
- <path d="m40 14 6 13 14 1-11 9 4 14-13-8-13 8 4-14-11-9 14-1z" fill="#fff8cb" stroke="#a66a25" stroke-width="2.5"/>
+ <image href="https://www.mariowiki.com/images/0/0d/Artwork_-_SUPER_STAR_%28Simple%29.svg" x="14" y="8" width="52" height="52" preserveAspectRatio="xMidYMid meet"/>
 </symbol>
 <symbol id="medal-dice" viewBox="0 0 80 80">
  <path d="M25 48 20 75l20-9 20 9-5-27" fill="#438fc4" stroke="#245a82" stroke-width="3"/>
  <rect x="13" y="12" width="54" height="49" rx="12" fill="url(#blue)" stroke="#fff" stroke-width="4"/>
- <rect x="20" y="19" width="40" height="35" rx="7" fill="url(#cream)" stroke="#366b8e" stroke-width="2.5"/>
- <g fill="#d6534e"><circle cx="29" cy="28" r="4"/><circle cx="51" cy="28" r="4"/><circle cx="40" cy="36.5" r="4"/><circle cx="29" cy="46" r="4"/><circle cx="51" cy="46" r="4"/></g>
+ <image href="https://www.mariowiki.com/images/6/68/Artwork_-_3D_QUESTION_BOX.svg" x="16" y="9" width="48" height="52" preserveAspectRatio="xMidYMid meet"/>
 </symbol>
 <symbol id="medal-mushroom" viewBox="0 0 80 80">
  <path d="M25 48 20 75l20-9 20 9-5-27" fill="#4da77f" stroke="#276c58" stroke-width="3"/>
- <path d="M13 35C12 16 23 8 40 8s28 8 27 27z" fill="url(#red)" stroke="#7f3e3a" stroke-width="3.5"/>
- <circle cx="27" cy="22" r="6" fill="#fff9e0"/><circle cx="52" cy="22" r="6" fill="#fff9e0"/>
- <path d="M25 35h30v18c0 8-7 12-15 12s-15-4-15-12z" fill="url(#cream)" stroke="#8f6846" stroke-width="3"/>
- <circle cx="34" cy="45" r="2.5" fill="#3c3028"/><circle cx="46" cy="45" r="2.5" fill="#3c3028"/>
- <path d="M35 52q5 4 10 0" fill="none" stroke="#b95c5e" stroke-width="2"/>
+ <image href="https://www.mariowiki.com/images/9/9c/Artwork_-_SUPER_MUSHROOM_%28Simple%29.svg" x="9" y="5" width="62" height="62" preserveAspectRatio="xMidYMid meet"/>
 </symbol>
 <symbol id="medal-coin" viewBox="0 0 80 80">
  <path d="M25 48 20 75l20-9 20 9-5-27" fill="#5b9aaf" stroke="#27677d" stroke-width="3"/>
- <circle cx="40" cy="35" r="28" fill="url(#gold)" stroke="#fff1b8" stroke-width="4"/>
- <circle cx="40" cy="35" r="21" fill="none" stroke="#b47b24" stroke-width="3"/>
- <path d="m40 18 5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#fff3b1" stroke="#ae7327" stroke-width="2"/>
+ <image href="https://www.mariowiki.com/images/d/d7/Artwork_-_COIN_%28Alt._color%29.svg" x="12" y="5" width="56" height="65" preserveAspectRatio="xMidYMid meet"/>
 </symbol>
 <symbol id="medal-shell" viewBox="0 0 80 80">
  <path d="M25 48 20 75l20-9 20 9-5-27" fill="#c6a1e6" stroke="#73529b" stroke-width="3"/>
@@ -157,7 +150,7 @@
  <path d="m70 17 3 8 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#edb742" stroke="#986b2d" stroke-width="2"/>
 </symbol>
 <symbol id="reaction-star" viewBox="0 0 32 32">
- <path d="m16 2 4.2 8.5 9.4 1.4-6.8 6.6 1.6 9.3-8.4-4.4-8.4 4.4 1.6-9.3-6.8-6.6 9.4-1.4z" fill="url(#gold)" stroke="#9d6829" stroke-width="1.8" stroke-linejoin="round"/>
+ <image href="https://www.mariowiki.com/images/0/0d/Artwork_-_SUPER_STAR_%28Simple%29.svg" x="0" y="0" width="32" height="32" preserveAspectRatio="xMidYMid meet"/>
 </symbol>
 <symbol id="reaction-chat" viewBox="0 0 32 32">
  <path d="M4 5h24v18H15l-8 6v-6H4z" fill="url(#purple)" stroke="#60478f" stroke-width="2" stroke-linejoin="round"/>
@@ -166,13 +159,29 @@
 <symbol id="good-games" viewBox="0 0 120 120">
  <circle cx="60" cy="60" r="52" fill="#f39d54" stroke="#fff" stroke-width="7"/>
  <circle cx="60" cy="60" r="43" fill="none" stroke="#fff4c4" stroke-width="2.5" stroke-dasharray="3 5"/>
- <path d="m60 20 9 18 20 3-14 14 3 20-18-9-18 9 3-20-14-14 20-3z" fill="#ffd85c" stroke="#98652b" stroke-width="3"/>
+ <image href="https://www.mariowiki.com/images/0/0d/Artwork_-_SUPER_STAR_%28Simple%29.svg" x="31" y="14" width="58" height="64" preserveAspectRatio="xMidYMid meet"/>
  <text x="60" y="87" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="12" font-weight="900">GOOD</text>
  <text x="60" y="101" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="12" font-weight="900">GAMES!</text>
 </symbol>
 <symbol id="coin" viewBox="0 0 44 44">
- <circle cx="22" cy="22" r="18" fill="url(#gold)" stroke="#9b6a28" stroke-width="3"/>
- <circle cx="22" cy="22" r="13" fill="none" stroke="#fff1ae" stroke-width="2"/>
- <path d="m22 11 3.5 7 8 1-5.8 5.7 1.4 8-7.1-3.8-7.1 3.8 1.4-8-5.8-5.7 8-1z" fill="#fff8d4" stroke="#9b6a28" stroke-width="1.5"/>
+ <image href="https://www.mariowiki.com/images/d/d7/Artwork_-_COIN_%28Alt._color%29.svg" x="2" y="1" width="40" height="42" preserveAspectRatio="xMidYMid meet"/>
 </symbol>
+<symbol id="item-3d-question-box" viewBox="0 0 512 547"><image href="https://www.mariowiki.com/images/6/68/Artwork_-_3D_QUESTION_BOX.svg" x="0" y="0" width="512" height="547" preserveAspectRatio="xMidYMid meet"/></symbol>
+<symbol id="item-3d-used-block" viewBox="0 0 512 547"><image href="https://www.mariowiki.com/images/8/8d/Artwork_-_3D_USED_BLOCK.svg" x="0" y="0" width="512" height="547" preserveAspectRatio="xMidYMid meet"/></symbol>
+<symbol id="item-banana" viewBox="0 0 512 542"><image href="https://www.mariowiki.com/images/b/b1/Artwork_-_BANANA_%28Simple%29.svg" x="0" y="0" width="512" height="542" preserveAspectRatio="xMidYMid meet"/></symbol>
+<symbol id="item-blooper" viewBox="0 0 512 590"><image href="https://www.mariowiki.com/images/0/05/Artwork_-_BLOOPER_%28Simple%29.svg" x="0" y="0" width="512" height="590" preserveAspectRatio="xMidYMid meet"/></symbol>
+<symbol id="item-boomerang-flower" viewBox="0 0 512 414"><image href="https://www.mariowiki.com/images/5/5d/Artwork_-_BOOMERANG_FLOWER_%28Simple%29.svg" x="0" y="0" width="512" height="414" preserveAspectRatio="xMidYMid meet"/></symbol>
+<symbol id="item-brick-block" viewBox="0 0 512 511"><image href="https://www.mariowiki.com/images/6/67/Artwork_-_BRICK_%28Simple%29.svg" x="0" y="0" width="512" height="511" preserveAspectRatio="xMidYMid meet"/></symbol>
+<symbol id="item-cheep-cheep" viewBox="0 0 512 479"><image href="https://www.mariowiki.com/images/6/66/Artwork_-_CHEEP_CHEEP_%28Simple%29.svg" x="0" y="0" width="512" height="479" preserveAspectRatio="xMidYMid meet"/></symbol>
+<symbol id="item-coin" viewBox="0 0 512 610"><image href="https://www.mariowiki.com/images/d/d7/Artwork_-_COIN_%28Alt._color%29.svg" x="0" y="0" width="512" height="610" preserveAspectRatio="xMidYMid meet"/></symbol>
+<symbol id="item-fire-flower" viewBox="0 0 512 521"><image href="https://www.mariowiki.com/images/d/d6/Artwork_-_FIRE_FLOWER_%28Simple%29.svg" x="0" y="0" width="512" height="521" preserveAspectRatio="xMidYMid meet"/></symbol>
+<symbol id="item-pow-block" viewBox="0 0 512 512"><image href="https://www.mariowiki.com/images/3/3c/Artwork_-_POW_BLOCK_%28Simple%29.svg" x="0" y="0" width="512" height="512" preserveAspectRatio="xMidYMid meet"/></symbol>
+<symbol id="item-propeller-block" viewBox="0 0 512 620"><image href="https://www.mariowiki.com/images/9/9b/Artwork_-_PROPELLER_BLOCK_%28Simple%29.svg" x="0" y="0" width="512" height="620" preserveAspectRatio="xMidYMid meet"/></symbol>
+<symbol id="item-question-box" viewBox="0 0 512 512"><image href="https://www.mariowiki.com/images/e/e8/Artwork_-_QUESTION_BOX_%28Simple%29.svg" x="0" y="0" width="512" height="512" preserveAspectRatio="xMidYMid meet"/></symbol>
+<symbol id="item-super-guide-block" viewBox="0 0 512 512"><image href="https://www.mariowiki.com/images/b/bb/Artwork_-_SUPER_GUIDE_BLOCK_%28Simple%29.svg" x="0" y="0" width="512" height="512" preserveAspectRatio="xMidYMid meet"/></symbol>
+<symbol id="item-super-leaf" viewBox="0 0 512 603"><image href="https://www.mariowiki.com/images/3/3c/Artwork_-_SUPER_LEAF_%28Simple%29.svg" x="0" y="0" width="512" height="603" preserveAspectRatio="xMidYMid meet"/></symbol>
+<symbol id="item-super-mushroom" viewBox="0 0 512 505"><image href="https://www.mariowiki.com/images/9/9c/Artwork_-_SUPER_MUSHROOM_%28Simple%29.svg" x="0" y="0" width="512" height="505" preserveAspectRatio="xMidYMid meet"/></symbol>
+<symbol id="item-super-star" viewBox="0 0 512 489"><image href="https://www.mariowiki.com/images/0/0d/Artwork_-_SUPER_STAR_%28Simple%29.svg" x="0" y="0" width="512" height="489" preserveAspectRatio="xMidYMid meet"/></symbol>
+<symbol id="item-used-block" viewBox="0 0 512 512"><image href="https://www.mariowiki.com/images/7/7a/Artwork_-_USED_BLOCK_%28Simple%29.svg" x="0" y="0" width="512" height="512" preserveAspectRatio="xMidYMid meet"/></symbol>
+<symbol id="item-warp-pipe" viewBox="0 0 512 512"><image href="https://www.mariowiki.com/images/3/38/Artwork_-_WARP_PIPE_%28Simple%29.svg" x="0" y="0" width="512" height="512" preserveAspectRatio="xMidYMid meet"/></symbol>
 </svg>
