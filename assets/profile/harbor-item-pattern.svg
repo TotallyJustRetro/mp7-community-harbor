@@ -1,12 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
-  <g opacity=".25">
-    <image href="https://www.mariowiki.com/images/0/0d/Artwork_-_SUPER_STAR_%28Simple%29.svg" x="13" y="5" width="42" height="40" transform="rotate(-12 34 25)" preserveAspectRatio="xMidYMid meet"/>
-    <image href="https://www.mariowiki.com/images/d/d7/Artwork_-_COIN_%28Alt._color%29.svg" x="111" y="8" width="38" height="48" transform="rotate(10 130 32)" preserveAspectRatio="xMidYMid meet"/>
-    <image href="https://www.mariowiki.com/images/9/9c/Artwork_-_SUPER_MUSHROOM_%28Simple%29.svg" x="8" y="104" width="48" height="47" transform="rotate(8 32 127)" preserveAspectRatio="xMidYMid meet"/>
-    <image href="https://www.mariowiki.com/images/3/3c/Artwork_-_SUPER_LEAF_%28Simple%29.svg" x="111" y="103" width="43" height="56" transform="rotate(-9 132 132)" preserveAspectRatio="xMidYMid meet"/>
-    <image href="https://www.mariowiki.com/images/d/d6/Artwork_-_FIRE_FLOWER_%28Simple%29.svg" x="65" y="65" width="44" height="43" transform="rotate(5 87 86)" preserveAspectRatio="xMidYMid meet"/>
-    <image href="https://www.mariowiki.com/images/e/e8/Artwork_-_QUESTION_BOX_%28Simple%29.svg" x="67" y="116" width="31" height="31" opacity=".58" preserveAspectRatio="xMidYMid meet"/>
-    <image href="https://www.mariowiki.com/images/3/38/Artwork_-_WARP_PIPE_%28Simple%29.svg" x="150" y="63" width="25" height="25" opacity=".55" preserveAspectRatio="xMidYMid meet"/>
-  </g>
-  <g fill="#fff7ce" opacity=".56"><circle cx="87" cy="26" r="2"/><circle cx="95" cy="80" r="2.5"/><circle cx="72" cy="147" r="2"/><circle cx="163" cy="81" r="2"/><circle cx="8" cy="78" r="2"/></g>
-</svg>
+<defs><linearGradient id="coin" x2=".2" y2="1"><stop stop-color="#fff2a7"/><stop offset=".55" stop-color="#f4c94f"/><stop offset="1" stop-color="#dca02e"/></linearGradient><linearGradient id="mush" x2="0" y2="1"><stop stop-color="#ff9a8b"/><stop offset="1" stop-color="#d94e5d"/></linearGradient><linearGradient id="leaf" x2="0" y2="1"><stop stop-color="#9cdaa2"/><stop offset="1" stop-color="#45a975"/></linearGradient></defs>
+<g opacity=".28" stroke="#8c642f" stroke-width="2" stroke-linejoin="round">
+<g transform="translate(16 8) rotate(-12 20 20)"><path d="m20 2 6 12 14 2-10 10 2 14-12-7-12 7 2-14L0 16l14-2z" fill="#ffd85f"/><path d="m20 9 4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#fff4bf" stroke-width="1.2"/></g>
+<g transform="translate(112 14) rotate(10 20 20)"><circle cx="20" cy="20" r="16" fill="url(#coin)" stroke="#9d6a28" stroke-width="3"/><circle cx="20" cy="20" r="11" fill="none" stroke="#fff5c4" stroke-width="2"/><path d="M20 10v20m-4-15c8-4 12 2 6 5-6 2-8 7-1 9" fill="none" stroke="#a36e2a" stroke-width="2.5" stroke-linecap="round"/></g>
+<g transform="translate(12 105) rotate(8 22 22)"><path d="M3 25C3 11 12 4 24 4s21 7 21 21z" fill="url(#mush)"/><path d="M16 25h16v18c0 8-4 11-8 11s-8-3-8-11z" fill="#fff2d5"/><circle cx="15" cy="17" r="6" fill="#fff8e2" stroke-width="1.2"/><circle cx="33" cy="17" r="6" fill="#fff8e2" stroke-width="1.2"/><circle cx="21" cy="34" r="1.8" fill="#66452f" stroke="none"/><circle cx="28" cy="34" r="1.8" fill="#66452f" stroke="none"/></g>
+<g transform="translate(112 105) rotate(-9 23 23)"><path d="M23 4c-3 10-13 12-17 21 9 2 14-1 17-8 3 7 8 10 17 8-4-9-14-11-17-21z" fill="url(#leaf)"/><path d="M23 18v31" fill="none" stroke="#327f58" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="26" r="8" fill="#ffe47b" stroke="#aa7932" stroke-width="2"/><circle cx="23" cy="10" r="4" fill="#fff5be" stroke="#ae7933" stroke-width="1.5"/></g></g>
+<g fill="#fff7ce" opacity=".56"><circle cx="87" cy="26" r="2"/><circle cx="95" cy="80" r="2.5"/><circle cx="72" cy="147" r="2"/><circle cx="163" cy="81" r="2"/><circle cx="8" cy="78" r="2"/></g></svg>
