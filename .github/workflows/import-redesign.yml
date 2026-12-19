@@ -1,0 +1,65 @@
+name: Import Community Harbor redesign bundle
+
+on:
+  push:
+    branches:
+      - community-harbor/redesign-import-2026-12-18
+
+permissions:
+  contents: write
+
+jobs:
+  import-redesign:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out redesign branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Unpack and validate redesign files
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64, gzip, json, pathlib
+          part_paths = [
+              ".harbor-redesign-parts/part-01.txt",
+              ".harbor-redesign-parts/part-02.txt",
+              ".harbor-redesign-parts/part-03.txt",
+              ".harbor-redesign-parts/part-04.txt",
+              ".harbor-redesign-parts/part-05.txt",
+          ]
+          encoded = "".join(pathlib.Path(p).read_text(encoding="ascii").strip() for p in part_paths)
+          if len(encoded) != 48016:
+              raise SystemExit(f"Unexpected bundle length: {len(encoded)}")
+          files = json.loads(gzip.decompress(base64.b64decode(encoded, validate=True)).decode("utf-8"))
+          required = {"index.html", "site.css", "profile-experience.css", "social.js", "assets/brand/super-mario-party-7.svg"}
+          if set(files) != required:
+              raise SystemExit(f"Unexpected bundle paths: {sorted(files)}")
+          for name, content in files.items():
+              path = pathlib.PurePosixPath(name)
+              if path.is_absolute() or ".." in path.parts:
+                  raise SystemExit(f"Unsafe path: {name}")
+              destination = pathlib.Path(*path.parts)
+              destination.parent.mkdir(parents=True, exist_ok=True)
+              destination.write_text(content, encoding="utf-8")
+          # The source ZIP's PNG logo is replaced by the text-based SVG fallback.
+          # Update every page imported separately so there are no stale .png references.
+          for name in ("profile.html", "harbor.html", "community-guidelines.html", "privacy.html"):
+              path = pathlib.Path(name)
+              if path.exists():
+                  content = path.read_text(encoding="utf-8")
+                  content = content.replace("assets/brand/super-mario-party-7.png", "assets/brand/super-mario-party-7.svg")
+                  path.write_text(content, encoding="utf-8")
+          print("Imported:", ", ".join(sorted(files)))
+          PY
+
+      - name: Commit imported redesign
+        shell: bash
+        run: |
+          rm -rf .harbor-redesign-parts .github/workflows/import-redesign.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Import Community Harbor redesign"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
