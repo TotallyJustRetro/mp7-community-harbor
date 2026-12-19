@@ -1,0 +1,98 @@
+/* Harbor + player card: GameCube indigo room, Mario Party colors, Miiverse-style speech-bubble posts.
+   Loaded after site.css on harbor.html and profile.html. Markup and behavior are untouched. */
+body:has(.harbor-social){background:radial-gradient(rgba(255,255,255,.12) 1.5px,transparent 2px) 0 0/16px 16px,linear-gradient(180deg,#4b3f9e 0,#3b66cc 45%,#35b6e8 100%);background-color:#35b6e8;min-height:100vh;color:var(--ink)}
+body:has(.harbor-social)::before,body:has(.harbor-social)::after{display:none}
+body .harbor-social{padding:0 20px 28px;background:none;overflow-x:hidden;overflow-x:clip}
+body .hs-profile-room{padding:0;background:none}
+.harbor-social{--c:var(--indigo)}
+
+/* Shells */
+body .harbor-social .hs-shell,body .harbor-social .hs-profile-experience{max-width:1240px;margin:28px auto 0;background:#fff;border:4px solid var(--indigo-d);border-radius:28px;box-shadow:0 8px 0 var(--indigo-d),0 28px 60px rgba(10,5,50,.35);color:var(--ink);overflow:hidden}
+body .hs-top,body .hs-profile-top{background:linear-gradient(180deg,#5546b4,#3d2f8f);border-bottom:4px solid var(--indigo-d)}
+.hs-brand,.hs-profile-wordmark{color:#fff}
+body .hs-brand b,body .hs-profile-wordmark b{font-family:var(--display);font-weight:400;letter-spacing:.8px;color:#fff;text-shadow:2px 2px 0 var(--indigo-d)}
+.hs-brand small,.hs-profile-wordmark small{color:var(--yel);font-weight:800;letter-spacing:1px}
+.hs-top-link,.hs-profile-top-actions a{background:var(--yel)!important;color:var(--indigo-d)!important;border:3px solid var(--indigo-d)!important;border-radius:12px!important;box-shadow:0 3px 0 var(--indigo-d)!important;font-family:var(--display)!important;font-weight:400!important;letter-spacing:.4px}
+.hs-top-link+.hs-top-link,.hs-profile-top-actions a.current{background:var(--red)!important;color:#fff!important}
+.hs-profile-top-nav a{color:#e6e0ff;font-family:var(--display);font-weight:400;letter-spacing:.4px;border-radius:999px;padding:6px 12px;text-shadow:none}
+.hs-profile-top-nav a:hover{background:rgba(255,255,255,.14);color:#fff}
+.hs-profile-top-nav a.current{background:var(--yel)!important;color:var(--indigo-d)!important;border:0!important;box-shadow:0 3px 0 var(--indigo-d)!important}
+
+/* Sidebars: five chunky menu buttons in the logo colors */
+body .hs-sidebar,body .hs-profile-sidebar,body .hs-right,body .hs-profile-right{background:linear-gradient(180deg,#e7e2fb,#d8ecfb)}
+.hs-sidebar{border-right:4px solid var(--indigo-d)}.hs-right{border-left:4px solid var(--indigo-d)}
+.hs-profile-sidebar-title{font-family:var(--display);color:var(--indigo);letter-spacing:.8px}
+body .hs-nav,body .hs-profile-nav{--c:var(--red);background:var(--c)!important;background-image:none!important;color:#fff!important;border:3px solid var(--indigo-d)!important;border-radius:16px!important;box-shadow:0 4px 0 var(--indigo-d)!important;font-family:var(--display)!important;font-weight:400!important;font-size:15px;letter-spacing:.5px;text-shadow:0 2px 0 rgba(36,26,99,.55)!important;transition:transform .12s}
+.hs-sidebar>.hs-nav:nth-child(5n+2),body .hs-nav-friends{--c:var(--grn)}.hs-sidebar>.hs-nav:nth-child(5n+3),body .hs-nav-search{--c:var(--sky)}.hs-sidebar>.hs-nav:nth-child(5n+4),body .hs-nav-achievements{--c:var(--yel);color:var(--indigo-d)!important;text-shadow:none!important}.hs-sidebar>.hs-nav:nth-child(5n+5),body .hs-nav-account{--c:var(--pur)}body .hs-nav-moderation{--c:var(--org)}
+.hs-nav:hover,.hs-profile-nav:hover{transform:translateY(-2px) rotate(-.6deg)}
+.hs-nav.active,.hs-profile-nav.active{outline:4px solid var(--yel);outline-offset:2px;transform:translateX(6px)}
+body .hs-side-note,body .hs-profile-sidebar-note{background:#fff;border:3px dashed var(--indigo);border-radius:16px;color:var(--indigo);font-weight:800}
+
+/* Main stage */
+body .hs-main,body .hs-profile-main{background:#f6f4ff radial-gradient(rgba(75,63,158,.08) 1.4px,transparent 1.9px) 0 0/16px 16px}
+.hs-heading h1,.hs-heading h2{font-family:var(--display);font-weight:400;letter-spacing:.8px;color:var(--indigo);text-shadow:3px 3px 0 var(--yel)}
+.hs-heading p{color:#5d5890;font-weight:700}
+.hs-kicker,.hs-card-kicker,.hs-pass-kicker,.hs-pass-deck-heading{font-family:var(--display);font-weight:400;letter-spacing:1px;color:var(--red)}
+body .hs-pill{background:var(--grn);color:#fff;border:2px solid var(--indigo-d);border-radius:999px;font-family:var(--display);font-weight:400}
+body .hs-compose,body .hs-card,body .hs-profile-card,body .hs-post,body .hs-profile-post,body .hs-voyage-card,body .hs-profile-notice,body .hs-trophy-room{background:#fff!important;color:var(--ink)!important;border:3px solid var(--indigo-d)!important;border-radius:22px!important;box-shadow:0 5px 0 var(--c)!important}
+.hs-compose{--c:var(--yel)}.hs-voyage-card{--c:var(--sky)}.hs-guidelines,.hs-profile-notice{--c:var(--grn)}.hs-trophy-room{--c:var(--org)}
+.hs-feed{display:grid;gap:30px}
+
+/* Miiverse-style speech-bubble posts */
+.hs-feed>.hs-post:nth-child(5n+1),.hs-profile-post-list>*:nth-child(5n+1){--c:var(--red)}.hs-feed>.hs-post:nth-child(5n+2),.hs-profile-post-list>*:nth-child(5n+2){--c:var(--grn)}.hs-feed>.hs-post:nth-child(5n+3),.hs-profile-post-list>*:nth-child(5n+3){--c:var(--pur)}.hs-feed>.hs-post:nth-child(5n+4),.hs-profile-post-list>*:nth-child(5n+4){--c:var(--org)}.hs-feed>.hs-post:nth-child(5n+5),.hs-profile-post-list>*:nth-child(5n+5){--c:var(--sky)}
+body .hs-post,body .hs-profile-post{position:relative;border-radius:24px 24px 24px 8px!important}
+.hs-post:before{content:"";position:absolute;left:36px;bottom:-17px;border:11px solid transparent;border-top:15px solid var(--indigo-d);border-bottom:0}
+.hs-post:after{content:"";position:absolute;left:39px;bottom:-11px;border:8px solid transparent;border-top:11px solid #fff;border-bottom:0}
+.hs-author{font-family:var(--display);color:var(--indigo)}.hs-muted{color:#6b66a0}
+body .hs-post-body{color:#2a2252;font-weight:700;border-color:#ddd6f7}
+.hs-post-head{border-color:#ddd6f7}
+body .hs-post-type{background:var(--yel);color:var(--indigo-d);border:2px solid var(--indigo-d);border-radius:8px;font-family:var(--display);font-weight:400}
+body .hs-report{background:var(--red);color:#fff;border:2px solid var(--indigo-d);border-radius:10px}
+body .hs-post-actions button{background:#fff3c4;color:var(--indigo-d);border:3px solid var(--indigo-d);border-radius:999px;box-shadow:0 3px 0 var(--indigo-d);font-family:var(--display);font-weight:400}
+body .hs-post-actions button:first-child{background:#e6f8cf}
+body .hs-post-actions .reacted{background:var(--grn);color:#fff}
+
+/* Avatars, buttons, inputs */
+body .hs-avatar,body .hs-profile-avatar,body .hs-pass-avatar-frame{border:3px solid var(--indigo-d)!important;border-radius:50%!important;background:#fff4c4!important;box-shadow:0 3px 0 var(--indigo-d)!important}
+body .hs-button{background:var(--red)!important;color:#fff!important;border:3px solid var(--indigo-d)!important;border-radius:14px!important;box-shadow:0 4px 0 var(--indigo-d)!important;font-family:var(--display)!important;font-weight:400!important;letter-spacing:.5px}
+body .hs-button:hover{transform:translateY(-2px)}body .hs-button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--indigo-d)!important}
+body .hs-secondary,body .hs-mini,body .hs-pass-action,body .hs-pass-flip-button,body .hs-pass-copy-button{background:#fff!important;color:var(--indigo-d)!important;border:3px solid var(--indigo-d)!important;border-radius:14px!important;box-shadow:0 3px 0 var(--indigo-d)!important;font-family:var(--display)!important;font-weight:400!important}
+.hs-mini-link,.hs-card a{color:var(--indigo);font-weight:800}
+.harbor-social textarea,.harbor-social input[type=text],.harbor-social input[type=search],.harbor-social select{border:3px solid var(--indigo-d);border-radius:14px;background:#f6f3ff;color:var(--ink)}
+body .hs-feedback{color:var(--indigo)}
+
+/* Player card page */
+.hs-profile-cover{border-bottom:4px solid var(--indigo-d)}
+.hs-profile-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(61,47,143,.1),rgba(36,26,99,.75));pointer-events:none}
+.hs-profile-cover-title,.hs-profile-cover-sticker{z-index:2}
+.hs-profile-cover-title{font-family:var(--display);color:#fff;text-shadow:3px 3px 0 var(--indigo-d)}
+body .hs-profile-cover-sticker{background:var(--yel)!important;color:var(--indigo-d)!important;border:3px solid var(--indigo-d)!important;font-family:var(--display)}
+.hs-profile-title,.hs-profile-identity h1,.hs-profile-identity h2{font-family:var(--display);font-weight:400;color:var(--indigo);text-shadow:3px 3px 0 var(--yel)}
+body .hs-stats>*{border:3px solid var(--indigo-d)!important;border-radius:999px!important;font-family:var(--display);box-shadow:0 3px 0 var(--indigo-d)!important}
+.hs-stats>*:nth-child(1){background:#e6f8cf!important}.hs-stats>*:nth-child(2){background:#fff3c4!important}.hs-stats>*:nth-child(3){background:#e9e1fb!important}
+.hs-section-ribbon{background:var(--yel)!important;color:var(--indigo-d)!important;border:3px solid var(--indigo-d)!important;font-family:var(--display)}
+body .hs-profile-avatar-frame{border-radius:50%!important}
+.hs-profile-identity :is(p,small,span,.hs-muted){text-shadow:none}
+/* Harbor Pass: GameCube-purple boarding pass */
+body .hs-pass-front,body .hs-pass-back{background:radial-gradient(rgba(255,255,255,.1) 1.5px,transparent 2px) 0 0/14px 14px,linear-gradient(135deg,#5546b4,#3b2f8f 55%,#2b6fd0)!important;color:#fff!important;border:4px solid var(--indigo-d)!important;border-radius:22px!important;box-shadow:0 8px 0 var(--indigo-d)!important}
+.hs-pass-front :is(span,b,strong,small,p,h2,h3,div),.hs-pass-back :is(span,b,strong,small,p,h2,h3){color:#fff}
+.hs-pass-front :is(.hs-pass-kicker,.hs-pass-ship-label,.hs-pass-all-aboard,.hs-pass-role),.hs-pass-back :is(.hs-pass-kicker){color:var(--yel)}
+.hs-pass-front-pattern{opacity:.25}
+.hs-profile-post-list>*{border-radius:24px 24px 24px 8px}
+.hs-profile-foot{background:var(--indigo-d);color:#cfc8f5;border-top:4px solid var(--indigo-d)}
+.hs-voyage-progress-track{border:2px solid var(--indigo-d);background:#fff}
+
+@media(max-width:900px){
+ body .harbor-social{padding:0 10px 24px}
+ body .harbor-social .hs-shell,body .harbor-social .hs-profile-experience{margin-top:16px;border-radius:20px}
+ .hs-sidebar,.hs-right{border:0}
+}
+@media(prefers-reduced-motion:reduce){.hs-nav:hover,.hs-profile-nav:hover,body .hs-button:hover{transform:none}}
+
+/* Small-screen polish */
+body .hs-pill{white-space:nowrap;padding:4px 12px;height:auto;width:auto;align-self:flex-start}
+@media(max-width:900px){
+ .hs-profile-top-nav{display:none} /* same links live in the site menu above */
+ .hs-compose-bottom{flex-wrap:wrap;gap:10px}.hs-compose-bottom select{flex:1 1 140px}.hs-compose-bottom .hs-button{flex:1 1 140px}
+ .hs-compose-bottom .hs-muted,.hs-compose-bottom small{flex:1 1 100%}
+}
